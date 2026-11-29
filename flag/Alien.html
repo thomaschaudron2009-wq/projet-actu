@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../style/Alien.css">
+    <link rel="stylesheet" href="../style/quintesson-tribunal.css">
+    <link rel="stylesheet" href="../style/alien-species.css">
+    <script src="../js/quintesson-tribunal.js" defer></script>
+    <script src="../js/alien-species.js" defer></script>
+    <title>Les aliens - Transformers</title>
+</head>
+<body>
+    <div class="site-intro" aria-hidden="true">
+ <div class="intro-content">
+<span class="intro-beam"></span>
+ <img src="https://i.pinimg.com/1200x/c7/b3/e2/c7b3e2a52deb72ed7008c019f77e4c50.jpg" alt="" class="intro-img">
+ <h1 class="intro-tagline">GUILTY OR INNOCENT</h1>
+</div>
+</div>
+    <header>
+        <nav>
+            <div class="tr">
+            <h1 href="" class="logo"> TRANSFROMERS</h1>
+            <audio src="../music/slogan.mp3" preload="auto"></audio>
+            </div>
+            <div class="menu">
+                <ul class="link">
+                    <li><a href="../index.html"><button class="h">Accueil</button></a></li>
+                    <li><a href="#footer"><button  class="h">Contacts</button></a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+
+
+
+
+    <main class="quintesson-selection">
+        <section class="alien-archive-carousel" aria-label="Archives des peuples extraterrestres">
+            <div class="alien-archive__controls">
+                <button class="alien-archive__button" type="button" data-archive-prev aria-controls="alien-archive-track" aria-label="Afficher le tribunal Quintesson" disabled>
+                    <span aria-hidden="true">←</span> Tribunal Quintesson
+                </button>
+                <p class="alien-archive__status" id="alien-archive-status" aria-live="polite">01 / 02 · Tribunal Quintesson</p>
+                <button class="alien-archive__button" type="button" data-archive-next aria-controls="alien-archive-track" aria-label="Afficher l’archive galactique">
+                    Archive galactique <span aria-hidden="true">→</span>
+                </button>
+            </div>
+            <div class="alien-archive__track" id="alien-archive-track" tabindex="0" aria-label="Faites défiler horizontalement pour passer d’une archive à l’autre">
+                <section class="alien-archive__slide" aria-label="Tribunal Quintesson">
+                    <section class="quintesson-tribunal" id="quintesson-tribunal" aria-label="Sélection des castes quintessonnes">
+                        <p class="quintesson-tribunal__eyebrow">QUINTESSA · ARCHIVES DU TRIBUNAL</p>
+                        <div class="quintesson-tribunal__faces" id="quintesson-tribunal-faces"></div>
+                        <section class="quintesson-tribunal__details" id="quintesson-role-details" aria-labelledby="quintesson-role-name">
+                            <p class="quintesson-tribunal__verdict" id="quintesson-role-verdict"></p>
+                            <h2 class="quintesson-tribunal__name" id="quintesson-role-name"></h2>
+                            <p class="quintesson-tribunal__count" id="quintesson-role-count"></p>
+                            <p class="quintesson-tribunal__description" id="quintesson-role-description"></p>
+                            <ul class="quintesson-tribunal__duties" id="quintesson-role-duties"></ul>
+                        </section>
+                    </section>
+                </section>
+                <section class="alien-archive__slide" aria-label="Archive galactique">
+                    <section id="alien-species-catalog" aria-labelledby="alien-species-title">
+                        <header class="alien-species__header">
+                            <div>
+                                <p class="alien-species__kicker">ARCHIVES GALACTIQUES</p>
+                                <h2 class="alien-species__title" id="alien-species-title">Peuples extraterrestres</h2>
+                                <p class="alien-species__intro">Des mondes de ferraille aux civilisations organiques, explorez des peuples et espèces de différentes continuités Transformers.</p>
+                            </div>
+                            <p class="alien-species__archive-note">
+                                <strong>Note d’archives</strong>
+                                Les détails et les liens entre personnages peuvent varier selon les continuités.
+                            </p>
+                        </header>
+                        <div id="alien-species-grid"></div>
+                    </section>
+                </section>
+            </div>
+        </section>
+    </main>
+
+
+
+ <section id="footer">
+    <footer class="site-footer" id="contact">
+        <div class="footer-main">
+            <div class="footer-brand">
+                <a class="footer-logo" href="#">TRANSFORMERS</a>
+                <p class="lati">NUMBER 0777202049</p>
+            </div>
+            <nav class="footer-nav" aria-label="Navigation de pied de page">
+                <a href="../index.html#medias">Médias</a>
+                <a href="../index.html#factions">Les factions</a>
+                <a href="../transition/ensavoirplus.html">En savoir plus</a>
+            </nav>
+            <a class="footer-top" href="#">Retour en haut <span aria-hidden="true">↑</span></a>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy;  TRANSFORMERS — MORE THAN MEETS THE EYE - Tous droits réservés. - Dernière mise à jour le 29/11/2026</span>
+            <span>Site fan non officiel</span>
+        </div>
+    </footer>
+</body>
+</html>

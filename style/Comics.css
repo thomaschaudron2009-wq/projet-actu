@@ -1,0 +1,299 @@
+body {
+   min-height: 100vh;
+   background: linear-gradient(to bottom  , #B71C1C, #FF8F00 70%);
+
+}
+
+* {
+   margin: 0;
+   border: 0;
+   box-sizing: border-box;
+}
+
+@font-face {
+    font-family: "Modern Cybertronic";
+    src: url("../modern_cybertronic/Modern%20Cybertronic.otf") format("opentype");
+    font-style: normal;
+    font-weight: normal;
+    font-display: swap;
+}
+
+.lati {
+    font-family: "Modern Cybertronic", sans-serif;
+}
+
+.lati:hover {
+    font-family: 'Courier New', Courier, monospace;
+    color: pink;
+}
+
+
+header{
+    padding: 3rem 7rem 1.25rem;
+    color: #f4f2f2;
+    background: rgb(0, 145, 255);
+    border-top: 3px solid rgb(0, 145, 255);
+    padding: 2rem 0;
+
+}
+.logo{
+    position: relative;
+    display: inline-block;
+    font-family: "Modern Cybertronic", sans-serif;
+    font-size: 50px;
+    color: rgb(255, 252, 252);
+    transform-origin: left center;
+    transition: transform 250ms ease, text-shadow 250ms ease;
+}
+
+.logo::after {
+    position: absolute;
+    right: 0;
+    bottom: -0.15em;
+    left: 0;
+    height: 2px;
+    background: currentColor;
+    content: "";
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 250ms ease;
+}
+
+.logo:hover,
+.logo:focus-visible {
+    font-family: 'Courier New', Courier, monospace;
+    transform: scale(1.05);
+    text-shadow: 0 0 12px rgb(255 0 0/ 70%);
+}
+
+.logo:hover::after,
+.logo:focus-visible::after {
+    transform: scaleX(1);
+}
+.menu > .link{
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    list-style-type: none;
+}
+
+nav{
+    padding: 0 7rem;
+    display: flex;
+    justify-content:space-between;
+    align-items: center;
+}
+a{
+    color: white;
+    text-decoration: none;
+}
+.h{
+
+    background-color:  rgb(251, 248, 248);
+    color:rgb(0, 0, 0);
+    font-size: 25px;
+    border: none;
+    border-radius: 1rem;
+    font-family: "Modern Cybertronic", sans-serif;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+.h:hover{
+    transform: scale(1.1);
+    font-family: 'Courier New', Courier, monospace;
+
+}
+
+
+.hero-carousel{
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-track{
+    display: flex;
+    transition: transform 700ms ease-in-out;
+}
+
+main .hero-section{
+    flex: 0 0 100%;
+    min-width: 0;
+    height: 80vh;
+    padding: 0 7rem;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+}
+
+.hero-section-1{
+    background-image: url("https://i.pinimg.com/736x/eb/98/63/eb98630d29ccc6b5343fdec2085f7f02.jpg");
+}
+
+.hero-section-2{
+    background-image: url("https://static0.cbrimages.com/wordpress/wp-content/uploads/2023/10/optimus-prime-kneeling-from-dreamweave-comics-transformers.jpg?w=1200&h=675&fit=crop");
+}
+
+.hero-section-3{
+    background-image: url("https://i.pinimg.com/1200x/c9/82/7b/c9827b8efa881422d4ff9b6577936a06.jpg");
+}
+.hero-section-4{
+    background-image: url("https://i.pinimg.com/1200x/bd/69/53/bd6953938d3ea7e31cb64f8d53c9d704.jpg");
+}
+
+.carousel-control{
+    position: absolute;
+    top: 50%;
+    z-index: 1;
+    width: 3rem;
+    height: 3rem;
+    padding: 0;
+    border: 1px solid #fff;
+    border-radius: 50%;
+    background: rgb(255, 4, 4);
+    color: #010101;
+    font-size: 2rem;
+    line-height: 1;
+    transform: translateY(-50%);
+}
+
+.carousel-control:hover{
+    background: rgba(252, 0, 0 , 80%);
+}
+
+.carousel-previous{
+    left: 1.5rem;
+}
+
+.carousel-next{
+    right: 1.5rem;
+}
+
+@media (prefers-reduced-motion: reduce){
+    .hero-track{
+        transition: none;
+    }
+}
+.hero{
+    width: 45%;
+    padding: 2rem 0;
+
+}
+
+.btn-hero-action{
+    margin-top: 2rem;
+    display: flex;
+    gap: 2rem;
+    transition: transform 0.3s ease;
+  
+}
+.btn-hero-action:hover{
+    transform: scale(1.1);
+
+}
+
+button{
+    width: 175px;
+    padding: 0.5rem 1rem;
+    border-radius: 3px;
+    cursor: pointer;
+   background-color: red;
+}
+h1{
+    color: red;
+    font-size: 25px;
+    color: #0011d0;
+}
+
+main .hero-section .hero h1 {
+    display: inline-block;
+    padding: 0.75rem 1rem;
+    border: 2px solid #0008ff;
+    background-color: #fff;
+}
+
+p{
+    color: white;
+    font-size:40px;
+}
+
+.site-footer {
+    padding: 3rem 7rem 1.25rem;
+    color: #f4f2f2;
+    background: #101010;
+    border-top: 3px solid #d71920;
+}
+
+.footer-main {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 2rem;
+    padding-bottom: 2.5rem;
+}
+
+.footer-brand {
+    max-width: 340px;
+}
+
+.footer-logo {
+    color: #f02a32;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+}
+
+.footer-brand p {
+    margin-top: 0.75rem;
+    color: #c6c3c3;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.footer-nav {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.footer-nav a,
+.footer-top {
+    color: #f4f2f2;
+    font-size: 0.95rem;
+}
+
+.footer-nav a:hover,
+.footer-top:hover {
+    color: #f02a32;
+}
+
+.footer-top span {
+    color: #f02a32;
+    font-size: 1.2rem;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #393939;
+    color: #9d9999;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+}
+
+@media (max-width: 700px) {
+    .site-footer {
+        padding: 2.5rem 1.5rem 1rem;
+    }
+
+    .footer-main {
+        flex-direction: column;
+        gap: 1.75rem;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+}

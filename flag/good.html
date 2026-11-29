@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../style/good.css">
+    <link rel="stylesheet" href="../style/cosmic-carousel.css">
+    <script src="../js/good-carousel.js" defer></script>
+    <script src="../js/cosmic-carousel.js" defer></script>
+    <title>Les héros - Transformers</title>
+</head>
+<body>
+    <div class="site-intro" aria-hidden="true">
+        <div class="intro-sun"></div>
+        <div class="intro-content">
+            <p class="intro-kicker">TRANSMISSION DU COMMANDEMANT</p>
+            <h1>THE WORTHY ONES</h1>
+            <span class="intro-horizon"></span>
+        </div>
+    </div>
+    <header>
+        <nav>
+            <div class="tr">
+            <h1 href="" class="logo"> TRANSFROMERS</h1>
+            <audio src="../music/slogan.mp3" preload="auto"></audio>
+            </div>
+            <div class="menu">
+                <ul class="link">
+                    <li><a href="../flag/Evils.html"><button class="h">TO THE DARK</button></a></li>
+                    <li><a href="../index.html"><button href="" class="h">Accueil</button></a></li>
+                    <li><a href="#footer"><button  class="h">Contacts</button></a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <section class="cosmic-carousel" aria-label="Primus">
+        <div class="cosmic-carousel__stage" id="cosmic-carousel" data-figure="primus">
+            <div class="cosmic-carousel__controls">
+                <button class="cosmic-carousel__button cosmic-carousel__previous" type="button" aria-label="Afficher le personnage précédent"><span aria-hidden="true">&larr;</span></button>
+                <button class="cosmic-carousel__button cosmic-carousel__next" type="button" aria-label="Afficher le personnage suivant"><span aria-hidden="true">&rarr;</span></button>
+            </div>
+        </div>
+        <p class="cosmic-carousel__counter" id="cosmic-counter" aria-live="polite" aria-atomic="true"></p>
+    </section>
+    <dialog class="cosmic-details-dialog" id="cosmic-details-dialog" aria-labelledby="cosmic-details-title">
+        <div class="cosmic-details-header">
+            <h2 class="cosmic-details-title" id="cosmic-details-title"></h2>
+            <button class="cosmic-details-close" type="button" data-cosmic-dialog-close aria-label="Fermer">&times;</button>
+        </div>
+        <div class="cosmic-details-body">
+            <iframe class="cosmic-details-video" id="cosmic-details-video" title="Vidéo de Primus" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <p class="cosmic-details-description" id="cosmic-details-description"></p>
+            <section class="cosmic-details-abilities" aria-labelledby="cosmic-details-abilities-title">
+                <h3 id="cosmic-details-abilities-title">Capacités</h3>
+                <ul id="cosmic-details-abilities"></ul>
+            </section>
+        </div>
+        <div class="cosmic-details-footer">
+            <button class="cosmic-carousel__button" type="button" data-cosmic-dialog-close>Fermer</button>
+        </div>
+    </dialog>
+
+    
+    <main class="selection-pers">
+        <section class="prime-carousel" aria-label="Les douze Primes">
+            <h2 class="prime-carousel__title">LES DOUZE PRIMES</h2>
+            <div class="prime-carousel__viewport" id="prime-carousel">
+                <div class="prime-carousel__controls">
+                    <button class="prime-carousel__button prime-carousel__previous" type="button" aria-label=""><span aria-hidden="true">&larr;</span></button>
+                    <button class="prime-carousel__button prime-carousel__next" type="button" aria-label=">"><span aria-hidden="true">&rarr;</span></button>
+                </div>
+            </div>
+            <p class="prime-carousel__counter" id="prime-counter" aria-live="polite" aria-atomic="true"></p>
+            <div class="prime-carousel__actions">
+                <button class="prime-carousel__button prime-carousel__details" id="prime-details-button" type="button" aria-haspopup="dialog" aria-controls="prime-details-dialog">En savoir plus</button>
+            </div>
+        </section>
+    </main>
+
+    <dialog class="prime-details-dialog" id="prime-details-dialog" aria-labelledby="prime-details-title">
+        <div class="prime-details-header">
+            <h2 class="prime-details-title" id="prime-details-title"></h2>
+            <button class="prime-details-close" type="button" data-prime-dialog-close aria-label="Fermer">&times;</button>
+        </div>
+        <div class="prime-details-body">
+            <div class="prime-details-summary">
+                <div class="prime-details-image" id="prime-details-image"></div>
+                <p class="prime-details-description" id="prime-details-description"></p>
+            </div>
+            <section class="prime-details-abilities" aria-labelledby="prime-details-abilities-title">
+                <h3 id="prime-details-abilities-title">Capacités</h3>
+                <ul id="prime-details-abilities"></ul>
+            </section>
+        </div>
+        <div class="prime-details-footer">
+            <button class="prime-carousel__button" type="button" data-prime-dialog-close>Fermer</button>
+        </div>
+    </dialog>
+
+
+
+
+
+ <section id="footer">
+    <footer class="site-footer" id="contact">
+        <div class="footer-main">
+            <div class="footer-brand">
+                <a class="footer-logo" href="#">TRANSFORMERS</a>
+                <p class="lati">NUMBER 0777202049</p>
+            </div>
+            <nav class="footer-nav" aria-label="Navigation de pied de page">
+                <a href="../index.html#medias">Médias</a>
+                <a href="../index.html#factions">Les factions</a>
+                <a href="../transition/ensavoirplus.html">En savoir plus</a>
+            </nav>
+            <a class="footer-top" href="#">Retour en haut <span aria-hidden="true">↑</span></a>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy;  TRANSFORMERS — MORE THAN MEETS THE EYE - Tous droits réservés. - Dernière mise à jour le 29/11/2026</span>
+            <span>Site fan non officiel</span>
+        </div>
+    </footer>
+
+ </section>
+
+</body>
+</html>

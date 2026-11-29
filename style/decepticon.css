@@ -1,0 +1,727 @@
+
+body {
+  min-height: 100vh;
+  background: #100d16;
+}
+* {
+   margin: 0;
+   border: 0;
+   box-sizing: border-box;
+}
+.site-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    color: #f1eafa;
+    background: radial-gradient(ellipse at 50% 42%, #281339, #080b13 68%);
+    font-family: "Modern Cybertronic", sans-serif;
+    animation: decepticon-exit 500ms ease-in 2s forwards;
+    pointer-events: none;
+}
+
+.site-intro::before {
+    position: absolute;
+    inset: 12px;
+    border: 1px solid #9b42c866;
+    content: "";
+    clip-path: polygon(0 0, 33% 0, 38% 5px, 62% 5px, 67% 0, 100% 0, 100% 100%, 67% 100%, 62% calc(100% - 5px), 38% calc(100% - 5px), 33% 100%, 0 100%);
+}
+
+.intro-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    animation: decepticon-glitch 850ms steps(2, end) both;
+}
+
+.intro-emblem {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    width: min(48vw, 260px);
+    aspect-ratio: 1;
+    place-items: center;
+    transform: translate(-50%, -50%);
+}
+
+.intro-emblem img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0.24;
+}
+
+.intro-signal,
+.intro-subtitle {
+    margin: 0;
+    font: 600 0.7rem/1.5 Arial, sans-serif;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.intro-signal { color: #cb87ef; }
+
+.intro-content h1 {
+    margin: 18px 0 12px;
+    color: #fff;
+    font-size: clamp(1.8rem, 7vw, 4.4rem);
+    letter-spacing: 0.04em;
+    text-shadow: 3px 0 #b12be0, -3px 0 #342f8a;
+}
+
+.intro-subtitle { color: #b6a9c3; letter-spacing: 0.06em; }
+
+@keyframes decepticon-exit { to { opacity: 0; visibility: hidden; } }
+@keyframes decepticon-glitch {
+    0% { opacity: 0; transform: skewX(12deg) translateX(-16px); clip-path: inset(0 100% 0 0); }
+    25% { opacity: 1; transform: skewX(-5deg); clip-path: inset(0 0 60% 0); }
+    50% { clip-path: inset(40% 0 0 0); }
+    100% { opacity: 1; transform: none; clip-path: inset(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .site-intro { display: none; animation: none; }
+}
+
+header{
+    padding: 3rem 7rem 1.25rem;
+    color: #f4f2f2;
+    background: #000000;
+    border-bottom: 3px solid #b12be0;
+    padding: 2rem 0;
+
+}
+.logo{
+    position: relative;
+    display: inline-block;
+    font-family: "Modern Cybertronic", sans-serif;
+    font-size: 50px;
+    color: #b12be0;
+    transform-origin: left center;
+    transition: transform 250ms ease, text-shadow 250ms ease;
+}
+
+.logo::after {
+    position: absolute;
+    right: 0;
+    bottom: -0.15em;
+    left: 0;
+    height: 2px;
+    background: currentColor;
+    content: "";
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 250ms ease;
+}
+
+.logo:hover,
+.logo:focus-visible {
+    font-family: 'Courier New', Courier, monospace;
+    transform: scale(1.05);
+    text-shadow: 0 0 12px rgb(177 43 224 / 70%);
+}
+
+.logo:hover::after,
+.logo:focus-visible::after {
+    transform: scaleX(1);
+}
+.menu > .link{
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    list-style-type: none;
+}
+
+nav{
+    padding: 0 7rem;
+    display: flex;
+    justify-content:space-between;
+    align-items: center;
+}
+a{
+    color: #cb87ef;
+    text-decoration: none;
+}
+.h{
+
+    background-color: #7e2ca3;
+    color: #ffffff;
+    font-size: 25px;
+    border: none;
+    border-radius: 1rem;
+    font-family: "Modern Cybertronic", sans-serif;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+.h:hover{
+    transform: scale(1.1);
+    font-family: 'Courier New', Courier, monospace;
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.site-footer {
+    padding: 3rem 7rem 1.25rem;
+    color: #f4f2f2;
+    background: #000000;
+    border-top: 3px solid #b12be0;
+}
+
+.footer-main {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 2rem;
+    padding-bottom: 2.5rem;
+}
+
+.footer-brand {
+    max-width: 340px;
+}
+
+.footer-logo {
+    color: #b12be0;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+}
+
+.footer-brand p {
+    margin-top: 0.75rem;
+    color: #c6c3c3;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.footer-nav {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.footer-nav a,
+.footer-top {
+    color: #f4f2f2;
+    font-size: 0.95rem;
+}
+
+.footer-nav a:hover,
+.footer-top:hover {
+    color: #cb87ef;
+}
+
+.footer-top span {
+    color: #b12be0;
+    font-size: 1.2rem;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #393939;
+    color: #9d9999;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+}
+
+@media (max-width: 700px) {
+    .site-footer {
+        padding: 2.5rem 1.5rem 1rem;
+    }
+
+    .footer-main {
+        flex-direction: column;
+        gap: 1.75rem;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+}
+@font-face {
+    font-family: "Modern Cybertronic";
+    src: url("../modern_cybertronic/Modern%20Cybertronic.otf") format("opentype");
+    font-style: normal;
+    font-weight: normal;
+    font-display: swap;
+}
+
+.lati {
+    font-family: "Modern Cybertronic", sans-serif;
+}
+
+.lati:hover {
+    font-family: 'Courier New', Courier, monospace;
+    color: #cb87ef;
+}
+
+.decepticon-main {
+    width: min(1200px, calc(100% - 3rem));
+    margin: 0 auto;
+    padding: clamp(2.5rem, 7vw, 5.5rem) 0 4rem;
+}
+
+.decepticon-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(1.5rem, 5vw, 3.5rem);
+    background: linear-gradient(110deg, rgb(43 20 61 / 96%), rgb(10 15 26 / 96%) 72%);
+    border: 1px solid rgb(190 107 228 / 35%);
+    border-left: 4px solid #b12be0;
+    border-radius: 0.8rem;
+    box-shadow: 0 24px 60px rgb(0 0 0 / 35%);
+}
+
+.decepticon-hero::before {
+    position: absolute;
+    z-index: 0;
+    top: 50%;
+    left: clamp(0rem, 2vw, 2rem);
+    width: clamp(15rem, 34vw, 25rem);
+    aspect-ratio: 1;
+    background: url("https://tfwiki.net/mediawiki/images2/8/8d/Symbol_decept_reg.png") center / contain no-repeat;
+    content: "";
+    opacity: 0.3;
+    pointer-events: none;
+    transform: translateY(-50%);
+}
+
+.decepticon-hero > * {
+    position: relative;
+    z-index: 1;
+    max-width: 58%;
+    margin-left: auto;
+    text-align: right;
+}
+
+.decepticon-hero__eyebrow {
+    margin: 0 0 0.8rem;
+    color: #cb87ef;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.decepticon-hero h2 {
+    margin: 0;
+    color: #fff;
+    font-family: "Modern Cybertronic", "Courier New", monospace;
+    font-size: clamp(2.2rem, 7vw, 5rem);
+    line-height: 1.05;
+}
+
+.decepticon-hero h2:hover {
+    font-family: "Courier New", Courier, monospace;
+}
+
+.decepticon-hero__intro {
+    max-width: 700px;
+    margin: 1rem 0 0;
+    color: #e1d7e8;
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    line-height: 1.7;
+}
+
+@media (max-width: 520px) {
+    .decepticon-main {
+        width: min(100% - 1.25rem, 1200px);
+        padding-top: 1.5rem;
+    }
+
+    .decepticon-hero {
+        padding: 1.3rem 1rem;
+    }
+
+    .decepticon-hero::before {
+        left: -0.5rem;
+        width: min(64vw, 17rem);
+        opacity: 0.22;
+    }
+
+    .decepticon-hero > * {
+        max-width: 62%;
+    }
+}
+
+.decepticon-category-nav {
+    display: flex;
+    margin-bottom: 3rem;
+    padding: 0.55rem;
+    overflow-x: auto;
+    gap: 0.45rem;
+    background: rgb(13 10 20 / 92%);
+    border: 1px solid rgb(190 107 228 / 22%);
+    border-radius: 0.65rem;
+    scrollbar-color: #7e2ca3 #111018;
+    scrollbar-width: thin;
+}
+
+.decepticon-category-nav__link {
+    display: inline-flex;
+    min-height: 2.8rem;
+    padding: 0.55rem 0.85rem;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 0.55rem;
+    color: #d9c9e2;
+    border-radius: 0.4rem;
+    font-size: 0.83rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 160ms ease, color 160ms ease;
+}
+
+.decepticon-category-nav__link:hover,
+.decepticon-category-nav__link:focus-visible {
+    color: #fff;
+    background: rgb(177 43 224 / 24%);
+}
+
+.decepticon-category-nav__index {
+    color: #cb87ef;
+    font: 700 0.68rem/1 "Courier New", monospace;
+}
+
+.decepticon-team {
+    --team-accent: #bb55e8;
+    margin-top: 3.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgb(255 255 255 / 13%);
+    scroll-margin-top: 6rem;
+}
+
+.decepticon-team--commandants { --team-accent: #7d9fff; }
+.decepticon-team--combineurs { --team-accent: #f0ad57; }
+.decepticon-team--seekers { --team-accent: #5dc9dc; }
+.decepticon-team--soldats { --team-accent: #e36a71; }
+
+.decepticon-team__title {
+    margin: 0;
+    color: #f5f2f8;
+    font-family: "Modern Cybertronic", "Courier New", monospace;
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    line-height: 1.3;
+    text-align: left;
+}
+
+.decepticon-team__title:hover,
+.decepticon-card__button:hover .decepticon-card__name,
+.decepticon-card__button:focus-visible .decepticon-card__name,
+.decepticon-dialog__title:hover {
+    font-family: "Courier New", Courier, monospace;
+}
+
+.decepticon-team__intro {
+    max-width: 760px;
+    margin: 0.55rem 0 1.25rem;
+    color: #bdb1c8;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.decepticon-team__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.decepticon-card {
+    min-width: 0;
+    overflow: hidden;
+    background: linear-gradient(155deg, rgb(36 24 48 / 96%), rgb(15 14 24 / 98%));
+    border: 1px solid rgb(190 107 228 / 22%);
+    border-top: 2px solid var(--team-accent);
+    border-radius: 0.7rem;
+    transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.decepticon-card:hover,
+.decepticon-card:focus-within {
+    border-color: color-mix(in srgb, var(--team-accent) 65%, white);
+    box-shadow: 0 18px 36px rgb(0 0 0 / 32%);
+    transform: translateY(-4px);
+}
+
+.decepticon-card__button {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    flex-direction: column;
+    color: inherit;
+    background: transparent;
+    cursor: pointer;
+    font: inherit;
+    text-align: left;
+}
+
+.decepticon-card__button:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: -4px;
+}
+
+.decepticon-card__portrait {
+    position: relative;
+    display: grid;
+    width: 100%;
+    min-height: 165px;
+    overflow: hidden;
+    place-items: center;
+    background:
+        linear-gradient(135deg, rgb(116 42 150 / 42%), transparent 58%),
+        repeating-linear-gradient(135deg, transparent 0 18px, rgb(255 255 255 / 3%) 18px 19px),
+        #171220;
+}
+
+.decepticon-card__portrait::after {
+    position: absolute;
+    inset: 45% 0 0;
+    background: linear-gradient(transparent, rgb(8 7 12 / 78%));
+    content: "";
+}
+
+.decepticon-card__mark {
+    position: absolute;
+    z-index: 1;
+    color: var(--team-accent);
+    font: 800 clamp(2.8rem, 6vw, 4.5rem)/1 "Courier New", monospace;
+    letter-spacing: -0.08em;
+    text-shadow: 0 4px 24px rgb(0 0 0 / 45%);
+}
+
+.decepticon-card__details {
+    display: flex;
+    width: 100%;
+    padding: 1rem 1.1rem 1.1rem;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.decepticon-card__role {
+    color: var(--team-accent);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    line-height: 1.45;
+    text-transform: uppercase;
+}
+
+.decepticon-card__name {
+    margin-top: 0.45rem;
+    color: #fff;
+    font-family: "Modern Cybertronic", "Courier New", monospace;
+    font-size: 1.2rem;
+    line-height: 1.3;
+}
+
+.decepticon-card__summary {
+    display: -webkit-box;
+    margin-top: 0.6rem;
+    overflow: hidden;
+    color: #c9c1d1;
+    font-size: 0.86rem;
+    line-height: 1.55;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+}
+
+.decepticon-card__action {
+    margin-top: auto;
+    padding-top: 0.9rem;
+    color: #f4edf8;
+    font-size: 0.76rem;
+    font-weight: 700;
+}
+
+.decepticon-card__action::after {
+    margin-left: 0.4rem;
+    color: var(--team-accent);
+    content: "\2192";
+}
+
+.decepticon-source-note {
+    margin: 2rem 0 0;
+    padding: 0.9rem 1rem;
+    color: #bdb1c8;
+    background: rgb(12 10 18 / 75%);
+    border-left: 3px solid #b12be0;
+    font-size: 0.8rem;
+}
+
+.decepticon-dialog {
+    width: min(720px, calc(100% - 2rem));
+    max-height: min(88vh, 900px);
+    margin: auto;
+    padding: 0;
+    overflow: auto;
+    color: #f3edf7;
+    background: #100d16;
+    border: 1px solid rgb(190 107 228 / 35%);
+    border-top: 3px solid #b12be0;
+    border-radius: 0.8rem;
+    box-shadow: 0 28px 90px rgb(0 0 0 / 55%);
+}
+
+.decepticon-dialog::backdrop {
+    background: rgb(0 0 0 / 78%);
+    backdrop-filter: blur(4px);
+}
+
+.decepticon-dialog__header,
+.decepticon-dialog__footer {
+    display: flex;
+    padding: 1rem 1.25rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.decepticon-dialog__header {
+    border-bottom: 1px solid rgb(255 255 255 / 12%);
+}
+
+.decepticon-dialog__category {
+    margin: 0 0 0.35rem;
+    color: #cb87ef;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+}
+
+.decepticon-dialog__title {
+    margin: 0;
+    color: #fff;
+    font-family: "Modern Cybertronic", "Courier New", monospace;
+    font-size: clamp(1.4rem, 4vw, 2rem);
+}
+
+.decepticon-dialog__close {
+    width: 2.5rem;
+    height: 2.5rem;
+    flex: 0 0 auto;
+    color: #fff;
+    background: #30243a;
+    border: 1px solid rgb(255 255 255 / 18%);
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.6rem;
+    line-height: 1;
+}
+
+.decepticon-dialog__body {
+    padding: 1.25rem;
+}
+
+.decepticon-dialog__role {
+    margin: 0;
+    color: #d194ec;
+    font-weight: 700;
+}
+
+.decepticon-dialog__continuity {
+    margin: 0.55rem 0 0;
+    color: #b4a9be;
+    font-size: 0.82rem;
+}
+
+.decepticon-dialog__description {
+    margin: 1rem 0;
+    color: #e4dfea;
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+.decepticon-dialog__abilities h3 {
+    margin: 1.25rem 0 0.65rem;
+    color: #fff;
+    font-size: 1rem;
+}
+
+.decepticon-dialog__abilities ul {
+    display: grid;
+    margin: 0;
+    padding-left: 1.2rem;
+    gap: 0.5rem;
+    color: #d0c6d8;
+    font-size: 0.9rem;
+    line-height: 1.55;
+}
+
+.decepticon-dialog__abilities li::marker {
+    color: #cb87ef;
+}
+
+.decepticon-dialog__source {
+    display: inline-flex;
+    margin-top: 1rem;
+    color: #c394e0;
+    font-size: 0.82rem;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.decepticon-dialog__footer {
+    justify-content: flex-end;
+    border-top: 1px solid rgb(255 255 255 / 12%);
+}
+
+.decepticon-dialog__dismiss {
+    padding: 0.7rem 1rem;
+    color: #fff;
+    background: #6f258d;
+    border: 1px solid #b12be0;
+    border-radius: 0.4rem;
+    cursor: pointer;
+    font: 700 0.9rem/1.2 Arial, sans-serif;
+}
+
+@media (max-width: 760px) {
+    .decepticon-team__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 520px) {
+    .decepticon-team__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .decepticon-dialog__header,
+    .decepticon-dialog__body,
+    .decepticon-dialog__footer {
+        padding: 1rem;
+    }
+}
+
+@media (hover: none) {
+    .decepticon-hero h2,
+    .decepticon-team__title,
+    .decepticon-card__name,
+    .decepticon-dialog__title {
+        font-family: "Courier New", Courier, monospace;
+    }
+}

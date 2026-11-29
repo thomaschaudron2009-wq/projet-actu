@@ -1,0 +1,293 @@
+.quintesson-tribunal {
+    --tribunal-ink: #e8eddd;
+    --tribunal-muted: #a4ad97;
+    --tribunal-line: rgba(215, 231, 191, 0.2);
+    --tribunal-accent: #c5ff42;
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    width: min(100%, 900px);
+    min-height: 690px;
+    margin-inline: auto;
+    overflow: hidden;
+    color: var(--tribunal-ink);
+    background:
+        radial-gradient(ellipse at center, rgba(89, 107, 62, 0.24), transparent 49%),
+        linear-gradient(145deg, #171c14 0%, #0c100b 72%);
+    border: 1px solid rgba(220, 237, 197, 0.14);
+    border-radius: 30px;
+    font-family: inherit;
+}
+
+.quintesson-tribunal::before,
+.quintesson-tribunal::after {
+    position: absolute;
+    z-index: -1;
+    content: "";
+    pointer-events: none;
+}
+
+.quintesson-tribunal::before {
+    inset: 9%;
+    border: 1px solid var(--tribunal-line);
+    border-radius: 50%;
+    box-shadow: 0 0 0 22px rgba(215, 231, 191, 0.025), inset 0 0 60px rgba(197, 255, 66, 0.035);
+}
+
+.quintesson-tribunal::after {
+    inset: 0;
+    opacity: 0.22;
+    background-image: linear-gradient(rgba(230, 245, 204, 0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(230, 245, 204, 0.045) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse at center, black 5%, transparent 76%);
+}
+
+.quintesson-tribunal__eyebrow {
+    position: absolute;
+    top: 26px;
+    left: 32px;
+    margin: 0;
+    color: var(--tribunal-muted);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+}
+
+.quintesson-tribunal__faces {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+}
+
+.quintesson-tribunal__face {
+    --face-x: 0px;
+    --face-y: 0px;
+    --quintesson-accent: #c5ff42;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    width: 126px;
+    min-height: 142px;
+    padding: 11px 9px 10px;
+    place-items: center;
+    gap: 7px;
+    color: var(--tribunal-muted);
+    background: linear-gradient(150deg, rgba(37, 45, 32, 0.96), rgba(16, 21, 14, 0.97));
+    border: 1px solid rgba(215, 231, 191, 0.2);
+    border-radius: 64px 64px 20px 20px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    cursor: pointer;
+    transform: translate(calc(-50% + var(--face-x)), calc(-50% + var(--face-y)));
+    transition: color 180ms ease, border-color 180ms ease, background 180ms ease, box-shadow 180ms ease, scale 180ms ease;
+}
+
+.quintesson-tribunal__face:nth-child(1) { --face-x: 0px; --face-y: -250px; }
+.quintesson-tribunal__face:nth-child(2) { --face-x: 238px; --face-y: -78px; }
+.quintesson-tribunal__face:nth-child(3) { --face-x: 148px; --face-y: 202px; }
+.quintesson-tribunal__face:nth-child(4) { --face-x: -148px; --face-y: 202px; }
+.quintesson-tribunal__face:nth-child(5) { --face-x: -238px; --face-y: -78px; }
+
+.quintesson-tribunal__face:hover {
+    color: var(--tribunal-ink);
+    border-color: var(--quintesson-accent);
+}
+
+.quintesson-tribunal__face[aria-pressed="true"] {
+    z-index: 1;
+    color: var(--tribunal-ink);
+    background: linear-gradient(150deg, color-mix(in srgb, var(--quintesson-accent) 20%, #252d20), #10150e 76%);
+    border-color: var(--quintesson-accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--quintesson-accent) 20%, transparent), 0 0 34px color-mix(in srgb, var(--quintesson-accent) 24%, transparent);
+    scale: 1.06;
+}
+
+.quintesson-tribunal__face:focus-visible {
+    outline: 3px solid var(--quintesson-accent);
+    outline-offset: 5px;
+}
+
+.quintesson-tribunal__mask {
+    display: block;
+    width: 66px;
+    height: 66px;
+    overflow: visible;
+}
+
+.quintesson-tribunal__face-label {
+    font-size: 0.76rem;
+    font-weight: 750;
+    line-height: 1.15;
+    text-align: center;
+}
+
+.quintesson-tribunal__face-number {
+    color: var(--quintesson-accent);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+}
+
+.quintesson-tribunal__details {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    width: min(100% - 48px, 430px);
+    min-height: 365px;
+    padding: 34px 32px 28px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: radial-gradient(ellipse, rgba(25, 32, 21, 0.97) 0%, rgba(15, 20, 13, 0.98) 66%, rgba(15, 20, 13, 0.86) 100%);
+    border: 1px solid var(--tribunal-line);
+    border-radius: 50%;
+    box-shadow: 0 0 0 12px rgba(215, 231, 191, 0.025), 0 18px 60px rgba(0, 0, 0, 0.42);
+}
+
+.quintesson-tribunal__verdict {
+    margin: 0 0 9px;
+    color: var(--tribunal-accent);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+}
+
+.quintesson-tribunal__name {
+    margin: 0;
+    color: var(--tribunal-ink);
+    font-size: clamp(1.7rem, 4vw, 2.45rem);
+    line-height: 1.05;
+}
+
+.quintesson-tribunal__count {
+    margin: 10px 0 15px;
+    color: var(--tribunal-muted);
+    font-size: 0.72rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.18em;
+}
+
+.quintesson-tribunal__description {
+    max-width: 330px;
+    margin: 0;
+    color: #c2cbb7;
+    font-size: 0.88rem;
+    line-height: 1.55;
+}
+
+.quintesson-tribunal__duties {
+    display: flex;
+    margin: 17px 0 0;
+    padding: 0;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px;
+    list-style: none;
+}
+
+.quintesson-tribunal__duties li {
+    padding: 6px 9px;
+    color: var(--tribunal-ink);
+    background: rgba(220, 237, 197, 0.07);
+    border: 1px solid rgba(220, 237, 197, 0.12);
+    border-radius: 999px;
+    font-size: 0.67rem;
+    line-height: 1.2;
+}
+
+@media (max-width: 680px) {
+    .quintesson-tribunal {
+        display: flex;
+        min-height: 0;
+        padding: 66px 18px 24px;
+        flex-direction: column;
+        gap: 20px;
+        overflow: visible;
+        border-radius: 22px;
+    }
+
+    .quintesson-tribunal::before {
+        inset: 54px 7% 24px;
+        border-radius: 24px;
+    }
+
+    .quintesson-tribunal__eyebrow {
+        top: 23px;
+        left: 22px;
+    }
+
+    .quintesson-tribunal__faces {
+        position: relative;
+        inset: auto;
+        display: grid;
+        width: 100%;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+    .quintesson-tribunal__face,
+    .quintesson-tribunal__face:nth-child(n) {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: 100%;
+        min-height: 0;
+        padding: 8px 3px;
+        gap: 5px;
+        border-radius: 18px;
+        transform: none;
+    }
+
+    .quintesson-tribunal__face[aria-pressed="true"] {
+        scale: 1;
+    }
+
+    .quintesson-tribunal__mask {
+        width: clamp(30px, 9vw, 52px);
+        height: auto;
+    }
+
+    .quintesson-tribunal__face-label {
+        font-size: clamp(0.52rem, 2.2vw, 0.7rem);
+        overflow-wrap: anywhere;
+    }
+
+    .quintesson-tribunal__face-number {
+        font-size: 0.55rem;
+    }
+
+    .quintesson-tribunal__details {
+        width: 100%;
+        min-height: 0;
+        padding: 28px 20px;
+        border-radius: 20px;
+    }
+}
+
+@media (max-width: 380px) {
+    .quintesson-tribunal__faces {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .quintesson-tribunal__face:nth-child(4) {
+        grid-column: 1 / 2;
+        margin-left: 52%;
+        width: 100%;
+    }
+
+    .quintesson-tribunal__face:nth-child(5) {
+        grid-column: 2 / 3;
+        margin-left: 52%;
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .quintesson-tribunal__face {
+        transition: none;
+    }
+}

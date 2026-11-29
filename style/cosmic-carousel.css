@@ -1,0 +1,365 @@
+.cosmic-carousel {
+    width: min(100% - 2rem, 1200px);
+    margin: 2rem auto 0;
+}
+
+.cosmic-carousel__stage {
+    position: relative;
+    min-height: clamp(390px, 48vw, 560px);
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / 28%);
+    border-radius: 1.5rem;
+    background:
+        radial-gradient(ellipse at 75% 48%, var(--cosmic-glow, #282047), transparent 42%),
+        linear-gradient(125deg, #090a12, #15121e 57%, #080910);
+    box-shadow: 0 24px 70px rgb(0 0 0 / 38%);
+    isolation: isolate;
+}
+
+.cosmic-carousel__stage::before,
+.cosmic-carousel__stage::after {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    content: "";
+    pointer-events: none;
+}
+
+.cosmic-carousel__stage::before {
+    opacity: 0.3;
+    background-image:
+        radial-gradient(1px 1px at 12% 21%, #fff 50%, transparent 100%),
+        radial-gradient(2px 2px at 34% 72%, #fff 50%, transparent 100%),
+        radial-gradient(1px 1px at 63% 18%, #fff 50%, transparent 100%),
+        radial-gradient(2px 2px at 88% 63%, #fff 50%, transparent 100%),
+        radial-gradient(1px 1px at 78% 85%, #fff 50%, transparent 100%);
+}
+
+.cosmic-carousel__stage::after {
+    opacity: 0.55;
+    background: linear-gradient(90deg, #070810 0%, transparent 65%), linear-gradient(0deg, #070810 0%, transparent 22%);
+}
+
+.cosmic-slide-wrapper {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(1.025);
+    transition: opacity 500ms ease, transform 700ms ease;
+}
+
+.cosmic-slide-wrapper.is-active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1);
+}
+
+.cosmic-slide {
+    position: relative;
+    display: flex;
+    width: 100%;
+    min-height: clamp(390px, 48vw, 560px);
+    align-items: center;
+    padding: clamp(2rem, 7vw, 5rem);
+    overflow: hidden;
+    color: #fff;
+}
+
+.cosmic-slide::before {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    content: "";
+    background-image:
+        linear-gradient(90deg, rgb(5 7 13 / 94%) 0%, rgb(5 7 13 / 78%) 38%, rgb(5 7 13 / 20%) 100%),
+        linear-gradient(0deg, rgb(5 7 13 / 45%), transparent 42%),
+        var(--cosmic-image);
+    background-position: center, center, center 38%;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.cosmic-slide__copy {
+    position: relative;
+    z-index: 1;
+    max-width: 580px;
+}
+
+.cosmic-slide__eyebrow {
+    margin: 0 0 1.2rem;
+    color: var(--cosmic-accent);
+    font: 700 0.74rem/1.5 Arial, sans-serif;
+    letter-spacing: 0.2em;
+}
+
+.cosmic-slide__heading {
+    margin: 0;
+}
+
+.cosmic-slide__name {
+    padding: 0;
+    border: 0;
+    color: #fff;
+    background: transparent;
+    font-family: "Modern Cybertronic", "Arial", sans-serif;
+    font-size: clamp(3.2rem, 9vw, 7.5rem);
+    letter-spacing: 0.04em;
+    line-height: 0.95;
+    text-align: left;
+    text-shadow: 0 0 35px color-mix(in srgb, var(--cosmic-accent) 48%, transparent);
+    cursor: pointer;
+    transition: color 180ms ease, font-family 180ms ease, text-shadow 180ms ease;
+}
+
+.cosmic-slide__name:hover,
+.cosmic-slide__name:focus-visible {
+    color: var(--cosmic-accent);
+    font-family: 'Courier New', Courier, monospace;
+    text-shadow: 0 0 10px var(--cosmic-accent), 0 0 28px var(--cosmic-accent);
+}
+
+.cosmic-slide__name:focus-visible {
+    outline: 2px solid var(--cosmic-accent);
+    outline-offset: 0.35rem;
+}
+
+.cosmic-details-dialog {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    overflow-y: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: #f4f2f2;
+    background: #100e16;
+}
+
+.cosmic-details-dialog::backdrop {
+    background: rgb(0 0 0 / 85%);
+}
+
+.cosmic-details-header,
+.cosmic-details-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem clamp(1rem, 4vw, 3rem);
+}
+
+.cosmic-details-header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    border-bottom: 1px solid #38313e;
+    background: #100e16;
+}
+
+.cosmic-details-title {
+    margin: 0;
+    color: var(--cosmic-accent, #ff3b50);
+    font-family: "Modern Cybertronic", "Arial", sans-serif;
+    font-size: clamp(1.4rem, 4vw, 2.4rem);
+}
+
+.cosmic-details-close {
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid #aaa2b2;
+    border-radius: 50%;
+    color: #fff;
+    background: transparent;
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+
+.cosmic-details-close:hover,
+.cosmic-details-close:focus-visible {
+    border-color: var(--cosmic-accent, #ff3b50);
+    color: var(--cosmic-accent, #ff3b50);
+}
+
+.cosmic-details-body {
+    width: min(100% - 2rem, 1100px);
+    margin: 0 auto;
+    padding: 1.5rem 0 2rem;
+}
+
+.cosmic-details-video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 1px solid #38313e;
+    border-radius: 0.75rem;
+    background: #050507;
+}
+
+.cosmic-details-description {
+    margin: 1.5rem 0 0;
+    color: #e5e0e8;
+    font: 1rem/1.7 Arial, sans-serif;
+}
+
+.cosmic-details-abilities {
+    margin-top: 1.5rem;
+}
+
+.cosmic-details-abilities h3 {
+    margin: 0 0 0.75rem;
+    color: var(--cosmic-accent, #ff3b50);
+    font-family: "Modern Cybertronic", "Arial", sans-serif;
+    font-size: 1.2rem;
+}
+
+.cosmic-details-abilities ul {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding-left: 1.25rem;
+    color: #e5e0e8;
+    font: 1rem/1.6 Arial, sans-serif;
+}
+
+.cosmic-details-footer {
+    justify-content: flex-end;
+    border-top: 1px solid #38313e;
+}
+
+.cosmic-slide__name {
+    margin: 0;
+}
+
+.cosmic-slide__title {
+    margin: 1.5rem 0 0;
+    color: var(--cosmic-accent);
+    font: 700 clamp(0.9rem, 2vw, 1.2rem)/1.5 Arial, sans-serif;
+    letter-spacing: 0.12em;
+}
+
+.cosmic-slide__description {
+    max-width: 440px;
+    margin: 0.8rem 0 0;
+    color: #d3d5df;
+    font: 1rem/1.7 Arial, sans-serif;
+    text-shadow: 0 2px 12px rgb(0 0 0 / 80%);
+}
+
+.cosmic-carousel__controls {
+    position: absolute;
+    inset: 50% 1.25rem auto;
+    z-index: 3;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+    transform: translateY(-50%);
+}
+
+.cosmic-carousel__button {
+    display: grid;
+    width: 3.25rem;
+    height: 3.25rem;
+    place-items: center;
+    border: 1px solid rgb(255 255 255 / 55%);
+    border-radius: 50%;
+    color: #fff;
+    background: rgb(5 7 14 / 62%);
+    font-size: 1.7rem;
+    cursor: pointer;
+    pointer-events: auto;
+    backdrop-filter: blur(8px);
+    transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.cosmic-carousel__button:hover,
+.cosmic-carousel__button:focus-visible {
+    border-color: var(--cosmic-accent);
+    background: color-mix(in srgb, var(--cosmic-accent) 35%, #080a12);
+    transform: scale(1.08);
+}
+
+.cosmic-carousel__button:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+}
+
+.cosmic-carousel__counter {
+    min-height: 1.25rem;
+    margin: 0.75rem 0 0;
+    color: #c9cbd5;
+    font: 600 0.78rem/1.4 Arial, sans-serif;
+    letter-spacing: 0.15em;
+    text-align: center;
+}
+
+.cosmic-carousel.is-single .cosmic-carousel__controls,
+.cosmic-carousel.is-single .cosmic-carousel__counter {
+    display: none;
+}
+
+@media (max-width: 650px) {
+    .cosmic-carousel {
+        width: min(100% - 1rem, 1200px);
+        margin-top: 1rem;
+    }
+
+    .cosmic-carousel__stage,
+    .cosmic-slide {
+        min-height: 500px;
+    }
+
+    .cosmic-slide {
+        padding: 2rem 1.4rem 1rem;
+    }
+
+    .cosmic-slide__copy {
+        max-width: 100%;
+        padding: 0 1.25rem 3.5rem;
+    }
+
+    .cosmic-slide__eyebrow {
+        margin-bottom: 0.8rem;
+        font-size: 0.6rem;
+    }
+
+    .cosmic-slide__name {
+        font-size: clamp(3rem, 16vw, 5rem);
+    }
+
+    .cosmic-slide__title {
+        margin-top: 0.8rem;
+        font-size: 0.82rem;
+    }
+
+    .cosmic-slide__description {
+        margin-top: 0.4rem;
+        font-size: 0.88rem;
+    }
+
+    .cosmic-slide::before {
+        background-image:
+            linear-gradient(90deg, rgb(5 7 13 / 88%), rgb(5 7 13 / 38%)),
+            linear-gradient(0deg, rgb(5 7 13 / 62%), transparent 65%),
+            var(--cosmic-image);
+        background-position: center, center, 58% center;
+    }
+
+    .cosmic-carousel__controls {
+        inset: auto 0.75rem 0.9rem;
+        transform: none;
+    }
+
+    .cosmic-carousel__button {
+        width: 2.8rem;
+        height: 2.8rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cosmic-slide-wrapper,
+    .cosmic-carousel__button {
+        transition: none;
+    }
+}

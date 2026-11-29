@@ -1,0 +1,652 @@
+
+body {
+  background: linear-gradient(-45deg,#AEEA00, #8aff05 ,#0f4d00,#C0CA33 );
+  background-size: 400% 400%;
+  animation: gradient 15s ease infinite;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+
+* {
+   margin: 0;
+   border: 0;
+   box-sizing: border-box;
+}
+
+@keyframes gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+/* intro */
+.site-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: grid;
+    place-items: center;
+    background: #080808;
+    animation: intro-exit 600ms ease-in 1.8s forwards;
+    pointer-events: none;
+}
+
+.intro-content {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+}
+
+.intro-beam {
+    width: 0;
+    height: 3px;
+    background: #AEEA00;
+    box-shadow: 0 0 18px #AEEA00;
+    animation: intro-beam 650ms ease-out 150ms forwards;
+}
+
+.intro-img{
+     width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+
+}
+
+.intro-tagline {
+    color: #8aff05;
+    font-family: "Modern Cybertronic", sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.2em;
+    opacity: 0;
+    animation: intro-tagline 450ms ease-out 850ms forwards;
+}
+
+@keyframes intro-beam {
+    to { width: min(70vw, 390px); }
+}
+
+@keyframes intro-title {
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes intro-tagline {
+    to { opacity: 1; }
+}
+
+@keyframes intro-exit {
+    to { opacity: 0; visibility: hidden; }
+}
+
+@media (max-width: 500px) {
+    .intro-img {
+        font-size: 2rem;
+        
+    }
+
+    .intro-tagline {
+        font-size: 3rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .site-intro {
+        display: none;
+        animation: none;
+    }
+}
+
+header {
+    padding: 1.25rem 0;
+    color: #e8eddd;
+    background: linear-gradient(135deg, #171c14, #0c100b 72%);
+    border-top: 3px solid #aeea00;
+    border-bottom: 1px solid rgb(197 255 66 / 22%);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 22%);
+}
+
+.logo {
+    position: relative;
+    display: inline-block;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: clamp(1.7rem, 5vw, 3.125rem);
+    color: #c5ff42;
+    text-shadow: 0 0 12px rgb(197 255 66 / 16%);
+    transform-origin: left center;
+    transition: transform 250ms ease, text-shadow 250ms ease;
+}
+
+.logo::after {
+    position: absolute;
+    right: 0;
+    bottom: -0.15em;
+    left: 0;
+    height: 2px;
+    background: currentColor;
+    content: "";
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 250ms ease;
+}
+
+.logo:hover,
+.logo:focus-visible {
+    font-family: 'Courier New', Courier, monospace;
+    transform: scale(1.05);
+    text-shadow: 0 0 12px rgb(197 255 66 / 42%);
+}
+
+.logo:hover::after,
+.logo:focus-visible::after {
+    transform: scaleX(1);
+}
+.menu > .link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style-type: none;
+}
+
+header nav {
+    width: min(100%, 1200px);
+    margin: 0 auto;
+    padding: 0 clamp(1.25rem, 6vw, 5rem);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+header nav a {
+    color: #e8eddd;
+    text-decoration: none;
+}
+
+.h {
+    padding: 0.7rem 1.15rem;
+    border: 1px solid rgb(197 255 66 / 65%);
+    border-radius: 1rem;
+    color: #152006;
+    background: #aeea00;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: clamp(0.95rem, 2vw, 1.25rem);
+    cursor: pointer;
+    box-shadow: 0 3px 12px rgb(174 234 0 / 16%);
+    transition: background-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.h:hover,
+.h:focus-visible {
+    transform: scale(1.05);
+    color: #10150b;
+    background: #c5ff42;
+    box-shadow: 0 0 16px rgb(197 255 66 / 28%);
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.h:focus-visible,
+.footer-nav a:focus-visible,
+.footer-top:focus-visible {
+    outline: 2px solid #e8eddd;
+    outline-offset: 3px;
+}
+
+
+
+.site-footer {
+    padding: 3rem clamp(1.5rem, 7vw, 7rem) 1.25rem;
+    color: #e8eddd;
+    background: linear-gradient(145deg, #171c14, #0c100b 72%);
+    border-top: 3px solid #aeea00;
+}
+
+.footer-main {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 2rem;
+    padding-bottom: 2.5rem;
+}
+
+.footer-brand {
+    max-width: 340px;
+}
+
+.footer-logo {
+    color: #c5ff42;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-shadow: 0 0 12px rgb(197 255 66 / 18%);
+}
+
+.footer-brand p {
+    margin-top: 0.75rem;
+    color: #c2cbb7;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.footer-nav {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.footer-nav a,
+.footer-top {
+    color: #e8eddd;
+    font-size: 0.95rem;
+    transition: color 180ms ease, text-shadow 180ms ease;
+}
+
+.footer-nav a:hover,
+.footer-top:hover,
+.footer-nav a:focus-visible,
+.footer-top:focus-visible {
+    color: #c5ff42;
+    text-shadow: 0 0 10px rgb(197 255 66 / 22%);
+}
+
+.footer-top span {
+    color: #c5ff42;
+    font-size: 1.2rem;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgb(197 255 66 / 22%);
+    color: #b6c1a8;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+}
+
+@media (max-width: 700px) {
+    header {
+        padding: 1rem 0;
+    }
+
+    header nav {
+        flex-direction: column;
+        gap: 1.25rem;
+    }
+
+    .logo {
+        transform-origin: center;
+        text-align: center;
+    }
+
+    .menu > .link {
+        justify-content: center;
+        gap: 0.75rem;
+    }
+
+    .site-footer {
+        padding: 2.5rem 1.5rem 1rem;
+    }
+
+    .footer-main {
+        flex-direction: column;
+        gap: 1.75rem;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .logo,
+    .logo::after,
+    .h,
+    .footer-nav a,
+    .footer-top {
+        transition: none;
+    }
+
+    .logo:hover,
+    .logo:focus-visible,
+    .h:hover,
+    .h:focus-visible {
+        transform: none;
+    }
+}
+@font-face {
+    font-family: "Modern Cybertronic";
+    src: url("../modern_cybertronic/Modern%20Cybertronic.otf") format("opentype");
+    font-style: normal;
+    font-weight: normal;
+    font-display: swap;
+}
+
+.lati {
+    font-family: "Modern Cybertronic", sans-serif;
+}
+
+.lati:hover {
+    font-family: 'Courier New', Courier, monospace;
+    color: #c5ff42;
+}
+
+.quintesson-selection {
+    display: flex;
+    width: 100%;
+    min-height: 590px;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.quintesson-carousel {
+    width: min(100%, 980px);
+    margin: 0 auto;
+}
+
+.quintesson-carousel__title {
+    margin: 0 0 0.6rem;
+    color: #10150b;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: clamp(1.6rem, 4vw, 2.7rem);
+    letter-spacing: 0.08em;
+    text-align: center;
+    text-shadow: 0 0 18px rgb(174 234 0 / 45%);
+}
+
+.quintesson-carousel__intro {
+    margin: 0 0 1.5rem;
+    color: #17210c;
+    font: 1rem/1.6 Arial, sans-serif;
+    text-align: center;
+}
+
+.quintesson-carousel__viewport {
+    position: relative;
+    height: clamp(330px, 42vw, 420px);
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.quintesson-card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(30%, 250px);
+    height: 90%;
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / 70%);
+    border-radius: 1rem;
+    background: linear-gradient(160deg, #10170c, #222b16 65%, #090d07);
+    box-shadow: 0 18px 40px rgb(12 30 5 / 35%), 0 0 22px color-mix(in srgb, var(--quintesson-accent) 28%, transparent);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(0.7);
+    transition: left 450ms ease, opacity 450ms ease, transform 450ms ease;
+}
+
+.quintesson-card.is-previous,
+.quintesson-card.is-next {
+    z-index: 1;
+    opacity: 0.62;
+}
+
+.quintesson-card.is-previous {
+    left: 18%;
+    transform: translate(-50%, -50%) scale(0.76);
+}
+
+.quintesson-card.is-current {
+    z-index: 2;
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.quintesson-card.is-next {
+    left: 82%;
+    transform: translate(-50%, -50%) scale(0.76);
+}
+
+.quintesson-card__portrait {
+    display: block;
+    width: 100%;
+    height: calc(100% - 4.5rem);
+    background: radial-gradient(ellipse at 50% 35%, color-mix(in srgb, var(--quintesson-accent) 25%, #11150d), #10140d 68%);
+}
+
+.quintesson-card__name {
+    display: grid;
+    min-height: 4.5rem;
+    place-items: center;
+    padding: 0.75rem;
+    color: #f7ffe9;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: clamp(0.8rem, 1.7vw, 1.15rem);
+    letter-spacing: 0.04em;
+    text-align: center;
+    text-shadow: 0 0 12px var(--quintesson-accent);
+}
+
+.quintesson-carousel__counter {
+    min-height: 1.25rem;
+    margin: 0.5rem 0 0;
+    color: #1b2412;
+    font: 600 0.85rem/1.4 Arial, sans-serif;
+    letter-spacing: 0.12em;
+    text-align: center;
+}
+
+.quintesson-carousel__actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 0.75rem;
+}
+
+.quintesson-carousel__controls {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    left: 0;
+    z-index: 3;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 0.5rem;
+    pointer-events: none;
+    transform: translateY(-50%);
+}
+
+.quintesson-carousel__controls .quintesson-carousel__button {
+    width: 3.5rem;
+    min-width: 3.5rem;
+    height: 3.5rem;
+    padding: 0;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    line-height: 1;
+    pointer-events: auto;
+}
+
+.quintesson-details-dialog {
+    width: min(900px, calc(100% - 2rem));
+    max-height: min(90vh, 760px);
+    overflow-y: auto;
+    margin: auto;
+    padding: 0;
+    border: 2px solid #aeea00;
+    border-radius: 1rem;
+    color: #f4f2f2;
+    background: #10140d;
+    box-shadow: 0 0 36px rgb(174 234 0 / 25%);
+}
+
+.quintesson-details-dialog::backdrop {
+    background: rgb(0 0 0 / 78%);
+}
+
+.quintesson-details-header,
+.quintesson-details-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+}
+
+.quintesson-details-header {
+    border-bottom: 1px solid #3e4a30;
+}
+
+.quintesson-details-title {
+    margin: 0;
+    color: #c5ff42;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+}
+
+.quintesson-details-close {
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid #c5ff42;
+    border-radius: 50%;
+    color: #fff;
+    background: transparent;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.quintesson-details-body {
+    padding: 1.25rem;
+}
+
+.quintesson-details-image {
+    width: min(100%, 300px);
+    overflow: hidden;
+    margin-bottom: 1.25rem;
+    border: 1px solid var(--quintesson-accent, #aeea00);
+    border-radius: 0.75rem;
+    background: #10140d;
+}
+
+.quintesson-details-image .quintesson-card__portrait {
+    height: auto;
+}
+
+.quintesson-details-description {
+    margin: 0;
+    color: #e5e9dd;
+    font: 1rem/1.7 Arial, sans-serif;
+}
+
+.quintesson-details-abilities {
+    margin-top: 1.5rem;
+}
+
+.quintesson-details-abilities h3 {
+    margin: 0 0 0.75rem;
+    color: #c5ff42;
+    font-family: "Modern Cybertronic", sans-serif;
+    font-size: 1.1rem;
+}
+
+.quintesson-details-abilities ul {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding-left: 1.25rem;
+    color: #e5e9dd;
+    font: 0.95rem/1.5 Arial, sans-serif;
+}
+
+.quintesson-details-footer {
+    justify-content: flex-end;
+    border-top: 1px solid #3e4a30;
+}
+
+.quintesson-carousel__button {
+    width: auto;
+    min-width: 7.5rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid #f7ffe9;
+    border-radius: 0.65rem;
+    color: #152006;
+    background: #aeea00;
+    box-shadow: 0 4px 14px rgb(39 71 0 / 25%);
+    cursor: pointer;
+    transition: background 180ms ease, transform 180ms ease;
+}
+
+.quintesson-carousel__button:hover,
+.quintesson-carousel__button:focus-visible {
+    background: #c5ff42;
+    transform: translateY(-2px);
+}
+
+.quintesson-carousel__button:focus-visible,
+.quintesson-details-close:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .quintesson-selection {
+        min-height: 500px;
+        padding: 1.5rem 0;
+    }
+
+    .quintesson-carousel__viewport {
+        height: 350px;
+    }
+
+    .quintesson-card {
+        width: 58%;
+    }
+
+    .quintesson-card.is-previous {
+        left: 10%;
+        transform: translate(-50%, -50%) scale(0.68);
+    }
+
+    .quintesson-card.is-next {
+        left: 90%;
+        transform: translate(-50%, -50%) scale(0.68);
+    }
+
+    .quintesson-carousel__controls {
+        padding: 0 0.25rem;
+    }
+
+    .quintesson-carousel__button {
+        min-width: 6.5rem;
+        padding: 0.7rem 0.75rem;
+    }
+
+    .quintesson-carousel__controls .quintesson-carousel__button {
+        width: 2.75rem;
+        min-width: 2.75rem;
+        height: 2.75rem;
+        padding: 0;
+        font-size: 1.25rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body {
+        animation: none;
+    }
+
+    .quintesson-card,
+    .quintesson-carousel__button {
+        transition: none;
+    }
+}

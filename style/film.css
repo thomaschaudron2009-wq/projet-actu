@@ -1,0 +1,161 @@
+
+body {
+   background: linear-gradient(110deg ,gray, rgb(78, 74, 74));
+}
+
+* {
+   box-sizing: border-box;
+}
+
+body {
+   min-height: 100vh;
+   margin: 0;
+   color: #fff;
+   font-family: Arial, sans-serif;
+}
+
+body > header {
+   display: flex;
+   min-height: 80vh;
+   flex-direction: column;
+   align-items: center;
+   justify-content: center;
+   gap: 1.25rem;
+   padding: 2rem clamp(1rem, 6vw, 6rem);
+   text-align: center;
+}
+
+header > a,
+header nav a {
+   color: inherit;
+   text-decoration: none;
+}
+
+header > a:first-child {
+   align-self: flex-start;
+   font-size: 1.25rem;
+   font-weight: 800;
+   letter-spacing: 0.12em;
+}
+
+header nav {
+   display: flex;
+   flex-wrap: wrap;
+   justify-content: center;
+   gap: 0.5rem;
+}
+
+header nav a,
+header > a:last-of-type {
+   padding: 0.7rem 1rem;
+   border: 1px solid currentColor;
+   border-radius: 999px;
+   transition: transform 180ms ease, opacity 180ms ease;
+}
+
+header nav a:hover,
+header nav a:focus-visible,
+header > a:last-of-type:hover,
+header > a:last-of-type:focus-visible {
+   opacity: 0.75;
+   transform: translateY(-2px);
+}
+
+header nav a[aria-current="page"] {
+   font-weight: 700;
+   text-decoration: underline;
+   text-underline-offset: 0.25rem;
+}
+
+header > p,
+header h1 {
+   max-width: 48rem;
+   margin: 0;
+}
+
+header > p:first-of-type {
+   font-size: 0.85rem;
+   font-weight: 700;
+   letter-spacing: 0.16em;
+   text-transform: uppercase;
+}
+
+header h1 {
+   font-size: clamp(2.5rem, 8vw, 5.5rem);
+   line-height: 1.05;
+}
+
+header > p:last-child {
+   max-width: 38rem;
+   font-size: clamp(1rem, 2vw, 1.25rem);
+   line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+   body > header {
+      min-height: 90vh;
+   }
+
+   header > a:first-child {
+      align-self: center;
+   }
+}
+
+body > header {
+   position: relative;
+   min-height: 100vh;
+   gap: 1.5rem;
+   overflow: hidden;
+}
+
+body > header::before,
+body > header::after {
+   position: absolute;
+   right: 0;
+   left: 0;
+   height: clamp(1.5rem, 5vh, 3.5rem);
+   background: #000;
+   content: "";
+   pointer-events: none;
+}
+
+body > header::before {
+   top: 0;
+}
+
+body > header::after {
+   bottom: 0;
+}
+
+header > a:first-child {
+   font-family: Georgia, serif;
+   letter-spacing: 0.2em;
+}
+
+header h1 {
+   font-family: Georgia, "Times New Roman", serif;
+   font-weight: 500;
+   letter-spacing: 0.02em;
+   text-transform: uppercase;
+}
+
+header > p:first-of-type {
+   letter-spacing: 0.24em;
+}
+
+header nav a,
+header > a:last-of-type {
+   border-radius: 0.2rem;
+}
+
+header nav a[aria-current="page"] {
+   outline: 1px solid currentColor;
+   outline-offset: 3px;
+   text-decoration: none;
+}
+
+@media (max-width: 600px) {
+   body > header {
+      min-height: 100vh;
+   }
+}

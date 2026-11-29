@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../style/Evils.css">
+    <link rel="stylesheet" href="../style/cosmic-carousel.css">
+    <script src="../js/evil-carousel.js" defer></script>
+    <script src="../js/cosmic-carousel.js" defer></script>
+    <title>Les antagonistes - Transformers</title>
+</head>
+<body>
+    <div class="site-intro" aria-hidden="true">
+        <span class="intro-door intro-door-left"></span>
+        <span class="intro-door intro-door-right"></span>
+        <div class="intro-content">
+            <h1>THE FALLEN</h1>
+            <p class="intro-count">LES DESTRUCTEURS D'ESPOIR</p>
+        </div>
+    </div>
+    <header>
+        <nav>
+            <div class="tr">
+            <h1 href="" class="logo"> TRANSFROMERS</h1>
+            <audio src="../music/slogan.mp3" preload="auto"></audio>
+            </div>
+            <div class="menu">
+                <ul class="link">
+                    <li><a href="../flag/good.html"><button class="h">TO THE LIGHT</button></a></li>
+                    <li><a href="../index.html"><button class="h">Accueil</button></a></li>
+                    <li><a href="#footer"><button  class="h">Contacts</button></a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <section class="cosmic-carousel" aria-label="Unicron">
+        <div class="cosmic-carousel__stage" id="cosmic-carousel" data-figure="unicron">
+            <div class="cosmic-carousel__controls">
+                <button class="cosmic-carousel__button cosmic-carousel__previous" type="button" aria-label="Afficher le personnage précédent"><span aria-hidden="true">&larr;</span></button>
+                <button class="cosmic-carousel__button cosmic-carousel__next" type="button" aria-label="Afficher le personnage suivant"><span aria-hidden="true">&rarr;</span></button>
+            </div>
+        </div>
+        <p class="cosmic-carousel__counter" id="cosmic-counter" aria-live="polite" aria-atomic="true"></p>
+    </section>
+    <dialog class="cosmic-details-dialog" id="cosmic-details-dialog" aria-labelledby="cosmic-details-title">
+        <div class="cosmic-details-header">
+            <h2 class="cosmic-details-title" id="cosmic-details-title"></h2>
+            <button class="cosmic-details-close" type="button" data-cosmic-dialog-close aria-label="Fermer">&times;</button>
+        </div>
+        <div class="cosmic-details-body">
+            <iframe class="cosmic-details-video" id="cosmic-details-video" title="Vidéo d'Unicron" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <p class="cosmic-details-description" id="cosmic-details-description"></p>
+            <section class="cosmic-details-abilities" aria-labelledby="cosmic-details-abilities-title">
+                <h3 id="cosmic-details-abilities-title">Capacités</h3>
+                <ul id="cosmic-details-abilities"></ul>
+            </section>
+        </div>
+        <div class="cosmic-details-footer">
+            <button class="cosmic-carousel__button" type="button" data-cosmic-dialog-close>Fermer</button>
+        </div>
+    </dialog>
+
+    <main class="evil-selection">
+        <section class="evil-carousel" aria-label="Les sept serviteurs d'Unicron">
+            <h2 class="evil-carousel__title">LES SERVITEURS D'UNICRON</h2>
+            <div class="evil-carousel__viewport" id="evil-carousel">
+                <div class="evil-carousel__controls">
+                    <button class="evil-carousel__button evil-carousel__previous" type="button" aria-label="Personnage précédent"><span aria-hidden="true">&larr;</span></button>
+                    <button class="evil-carousel__button evil-carousel__next" type="button" aria-label="Personnage suivant"><span aria-hidden="true">&rarr;</span></button>
+                </div>
+            </div>
+            <p class="evil-carousel__counter" id="evil-counter" aria-live="polite" aria-atomic="true"></p>
+            <div class="evil-carousel__actions">
+                <button class="evil-carousel__button evil-carousel__details" id="evil-details-button" type="button" aria-haspopup="dialog" aria-controls="evil-details-dialog">En savoir plus</button>
+            </div>
+        </section>
+    </main>
+
+    <dialog class="evil-details-dialog" id="evil-details-dialog" aria-labelledby="evil-details-title">
+        <div class="evil-details-header">
+            <h2 class="evil-details-title" id="evil-details-title"></h2>
+            <button class="evil-details-close" type="button" data-evil-dialog-close aria-label="Fermer">&times;</button>
+        </div>
+        <div class="evil-details-body">
+            <div class="evil-details-summary">
+                <div class="evil-details-image" id="evil-details-image"></div>
+                <p class="evil-details-description" id="evil-details-description"></p>
+            </div>
+            <section class="evil-details-abilities" aria-labelledby="evil-details-abilities-title">
+                <h3 id="evil-details-abilities-title">Capacités</h3>
+                <ul id="evil-details-abilities"></ul>
+            </section>
+        </div>
+        <div class="evil-details-footer">
+            <button class="evil-carousel__button" type="button" data-evil-dialog-close>Fermer</button>
+        </div>
+    </dialog>
+
+
+
+
+         <section id="footer">
+    <footer class="site-footer" id="contact">
+        <div class="footer-main">
+            <div class="footer-brand">
+                <a class="footer-logo" href="#">TRANSFORMERS</a>
+                <p class="lati">NUMBER 0777202049</p>
+            </div>
+            <nav class="footer-nav" aria-label="Navigation de pied de page">
+                <a href="../index.html#medias">Médias</a>
+                <a href="../index.html#factions">Les factions</a>
+                <a href="../transition/ensavoirplus.html">En savoir plus</a>
+            </nav>
+            <a class="footer-top" href="#">Retour en haut <span aria-hidden="true">↑</span></a>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy;  TRANSFORMERS — MORE THAN MEETS THE EYE - Tous droits réservés. - Dernière mise à jour le 29/11/2026</span>
+            <span>Site fan non officiel</span>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,401 @@
+.alien-archive-carousel {
+    width: min(1120px, 100%);
+    min-width: 0;
+}
+
+.alien-archive__controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    color: #e8eddd;
+    font-family: "Courier New", Courier, monospace;
+}
+
+.alien-archive__button {
+    display: inline-flex;
+    min-height: 2.8rem;
+    padding: 0.65rem 0.9rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    color: #edf2e4;
+    background: #10150b;
+    border: 1px solid rgba(197, 255, 66, 0.42);
+    border-radius: 0.65rem;
+    cursor: pointer;
+    font: 700 0.8rem/1.3 "Courier New", Courier, monospace;
+    transition: background-color 160ms ease, border-color 160ms ease, opacity 160ms ease;
+}
+
+.alien-archive__button:last-child {
+    justify-self: end;
+}
+
+.alien-archive__button:hover:not(:disabled) {
+    background: #202b14;
+    border-color: #c5ff42;
+}
+
+.alien-archive__button:disabled {
+    cursor: not-allowed;
+    opacity: 0.48;
+}
+
+.alien-archive__button:focus-visible,
+.alien-archive__track:focus-visible {
+    outline: 3px solid #f4ffd8;
+    outline-offset: 4px;
+}
+
+.alien-archive__status {
+    margin: 0;
+    color: #c5ff42;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-align: center;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.alien-archive__track {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scrollbar-color: rgba(197, 255, 66, 0.7) rgba(16, 21, 11, 0.8);
+    scrollbar-width: thin;
+}
+
+.alien-archive__slide {
+    flex: 0 0 100%;
+    min-width: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+}
+
+#alien-species-catalog {
+    --species-ink: #edf2e4;
+    --species-muted: #bdc8ae;
+    --species-dim: #a4b194;
+    --species-line: rgba(215, 231, 191, 0.2);
+    --species-accent: #c5ff42;
+    width: 100%;
+    margin: 0;
+    padding: clamp(1.25rem, 4vw, 3rem);
+    overflow: hidden;
+    color: var(--species-ink);
+    background:
+        radial-gradient(ellipse at 86% 0%, rgba(119, 148, 72, 0.15), transparent 34rem),
+        linear-gradient(145deg, #171c14, #0c100b 72%);
+    border: 1px solid rgba(220, 237, 197, 0.2);
+    border-top: 3px solid var(--species-accent);
+    border-radius: 22px;
+    box-shadow: 0 24px 60px rgba(8, 15, 5, 0.24);
+    font-family: inherit;
+}
+
+#alien-species-catalog *,
+#alien-species-catalog *::before,
+#alien-species-catalog *::after {
+    box-sizing: border-box;
+}
+
+#alien-species-catalog .alien-species__header {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(180px, 250px);
+    align-items: end;
+    gap: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--species-line);
+}
+
+#alien-species-catalog .alien-species__kicker,
+#alien-species-catalog .alien-species__index,
+#alien-species-catalog .alien-species__classification,
+#alien-species-catalog .alien-species__field-label {
+    color: var(--species-accent);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+#alien-species-catalog .alien-species__kicker {
+    margin: 0 0 0.65rem;
+}
+
+#alien-species-catalog .alien-species__title {
+    margin: 0;
+    color: var(--species-ink);
+    font-family: "Courier New", Courier, monospace;
+    font-size: clamp(1.6rem, 4vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1.12;
+    text-wrap: balance;
+}
+
+#alien-species-catalog .alien-species__intro {
+    max-width: 720px;
+    margin: 0.8rem 0 0;
+    color: #d3ddc7;
+    font-size: 0.98rem;
+    line-height: 1.65;
+}
+
+#alien-species-catalog .alien-species__archive-note {
+    margin: 0;
+    padding: 0.9rem 1rem;
+    color: #e2ead7;
+    background: rgba(197, 255, 66, 0.055);
+    border: 1px solid rgba(197, 255, 66, 0.22);
+    border-left: 3px solid var(--species-accent);
+    font-size: 0.79rem;
+    line-height: 1.55;
+}
+
+#alien-species-catalog .alien-species__archive-note strong {
+    display: block;
+    margin-bottom: 0.25rem;
+    color: var(--species-accent);
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+#alien-species-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1.25rem;
+}
+
+#alien-species-catalog .alien-species__entry {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    min-height: 255px;
+    padding: clamp(1rem, 2.5vw, 1.4rem);
+    flex-direction: column;
+    align-items: flex-start;
+    background:
+        linear-gradient(130deg, rgba(197, 255, 66, 0.035), transparent 48%),
+        rgba(20, 26, 17, 0.92);
+    border: 1px solid var(--species-line);
+    border-radius: 14px;
+    box-shadow: inset 0 1px rgba(255, 255, 255, 0.025);
+    grid-column: span 2;
+    transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+
+#alien-species-catalog .alien-species__entry:nth-child(4),
+#alien-species-catalog .alien-species__entry:nth-child(5) {
+    grid-column: span 3;
+}
+
+#alien-species-catalog .alien-species__entry:hover {
+    background-color: rgba(29, 38, 23, 0.98);
+    border-color: rgba(197, 255, 66, 0.5);
+    transform: translateY(-3px);
+}
+
+#alien-species-catalog .alien-species__entry--caution {
+    border-color: rgba(255, 209, 102, 0.52);
+    background:
+        linear-gradient(130deg, rgba(255, 209, 102, 0.075), transparent 48%),
+        rgba(25, 25, 16, 0.96);
+}
+
+#alien-species-catalog .alien-species__entry--caution:hover {
+    border-color: #ffd166;
+}
+
+#alien-species-catalog .alien-species__entry-topline {
+    display: flex;
+    width: 100%;
+    min-height: 2rem;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+#alien-species-catalog .alien-species__index {
+    color: var(--species-dim);
+    font-variant-numeric: tabular-nums;
+}
+
+#alien-species-catalog .alien-species__icon {
+    width: 2.6rem;
+    height: 2.6rem;
+    flex: 0 0 auto;
+    color: var(--species-accent);
+}
+
+#alien-species-catalog .alien-species__entry--caution .alien-species__icon,
+#alien-species-catalog .alien-species__entry--caution .alien-species__classification {
+    color: #ffd166;
+}
+
+#alien-species-catalog .alien-species__classification {
+    display: inline-flex;
+    margin: 0.35rem 0 0.5rem;
+    padding: 0.25rem 0.48rem;
+    color: #d8e6c6;
+    background: rgba(215, 231, 191, 0.075);
+    border: 1px solid rgba(215, 231, 191, 0.17);
+    border-radius: 999px;
+    font-size: 0.59rem;
+    letter-spacing: 0.09em;
+}
+
+#alien-species-catalog .alien-species__name {
+    margin: 0 0 0.55rem;
+    color: var(--species-ink);
+    font-size: clamp(1.18rem, 2.2vw, 1.55rem);
+    line-height: 1.2;
+    text-wrap: balance;
+}
+
+#alien-species-catalog .alien-species__description {
+    margin: 0;
+    color: #d0d9c5;
+    font-size: 0.88rem;
+    line-height: 1.62;
+}
+
+#alien-species-catalog .alien-species__field {
+    margin: 0.85rem 0 0;
+    padding-top: 0.7rem;
+    color: var(--species-muted);
+    border-top: 1px solid rgba(215, 231, 191, 0.12);
+    font-size: 0.77rem;
+    line-height: 1.5;
+}
+
+#alien-species-catalog .alien-species__field-label {
+    display: block;
+    margin-bottom: 0.2rem;
+    color: var(--species-dim);
+    font-size: 0.58rem;
+}
+
+#alien-species-catalog .alien-species__warning {
+    margin: 0.9rem 0 0;
+    padding: 0.75rem 0.85rem;
+    color: #fff0c8;
+    background: rgba(255, 209, 102, 0.09);
+    border-left: 3px solid #ffd166;
+    font-size: 0.8rem;
+    font-weight: 650;
+    line-height: 1.55;
+}
+
+#alien-species-catalog .alien-species__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 1.1rem 0 0;
+    padding-top: 0.9rem;
+    color: var(--species-dim);
+    border-top: 1px solid var(--species-line);
+    font-size: 0.68rem;
+    letter-spacing: 0.05em;
+    line-height: 1.5;
+}
+
+#alien-species-catalog :focus-visible {
+    outline: 3px solid #f4ffd8;
+    outline-offset: 4px;
+}
+
+@media (max-width: 760px) {
+    #alien-species-catalog .alien-species__header {
+        grid-template-columns: 1fr;
+        align-items: start;
+    }
+
+    #alien-species-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #alien-species-catalog .alien-species__entry,
+    #alien-species-catalog .alien-species__entry:nth-child(n) {
+        grid-column: span 1;
+    }
+
+    #alien-species-catalog .alien-species__entry:last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 480px) {
+    .alien-archive__controls {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.6rem;
+    }
+
+    .alien-archive__status {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        font-size: 0.68rem;
+    }
+
+    .alien-archive__button {
+        min-width: 0;
+        padding-inline: 0.45rem;
+        font-size: 0.7rem;
+    }
+
+    .alien-archive__button:last-child {
+        justify-self: stretch;
+    }
+
+    #alien-species-catalog {
+        padding: 1rem;
+        border-radius: 16px;
+    }
+
+    #alien-species-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #alien-species-catalog .alien-species__entry,
+    #alien-species-catalog .alien-species__entry:nth-child(n),
+    #alien-species-catalog .alien-species__entry:last-child {
+        min-height: 0;
+        grid-column: 1;
+    }
+
+    #alien-species-catalog .alien-species__footer {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .alien-archive__track {
+        scroll-behavior: auto;
+    }
+
+    .alien-archive__button {
+        transition: none;
+    }
+
+    #alien-species-catalog .alien-species__entry {
+        transition: none;
+    }
+
+    #alien-species-catalog .alien-species__entry:hover {
+        transform: none;
+    }
+}

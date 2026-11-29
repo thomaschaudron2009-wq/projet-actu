@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../style/autobots.css">
+    <script src="../js/autobots.js" defer></script>
+    <title>Les Autobots - Transformers</title>
+</head>
+<body>
+    <div class="site-intro" aria-hidden="true">
+        <div class="intro-emblem">
+            <img src="https://1000logos.net/wp-content/uploads/2018/04/Autobots-Logo.png" alt="">
+        </div>
+        <span class="intro-scan"></span>
+        <div class="intro-content">
+            <h1>AUTOBOTS</h1>
+            <span class="intro-rule"></span>
+        </div>
+    </div>
+
+    <header class="site-header">
+        <nav class="site-nav" aria-label="Navigation principale">
+            <a class="logo" href="../index.html">TRANSFORMERS</a>
+            <div class="menu">
+                <ul class="link">
+                    <li><a class="h" href="../index.html">Accueil</a></li>
+                    <li><a class="h" href="#footer">Contacts</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="autobot-main" id="main">
+        <section class="autobot-hero" aria-labelledby="autobot-page-title">
+            <p class="autobot-hero__eyebrow">DOSSIERS DE CYBERTRON · FORCE AUTOBOT</p>
+            <h1 id="autobot-page-title">Les Autobots</h1>
+            <p class="autobot-hero__intro">Leaders, éclaireurs, combattants et inventeurs : découvrez les bots qui luttent pour la liberté.</p>
+            <div class="autobot-hero__motto">
+                <span aria-hidden="true"></span>
+                <span>« TILL ALL ARE ONE!! »</span>
+                <span aria-hidden="true"></span>
+            </div>
+        </section>
+
+        <nav class="autobot-category-nav" id="autobot-category-nav" aria-label="Parcourir les unités Autobots"></nav>
+        <div class="autobot-roster" id="autobot-roster"></div>
+        <p class="autobot-source-note">Repères principalement issus de la continuité G1; les fonctions et les histoires peuvent varier selon les séries, films et comics.</p>
+    </main>
+
+    <dialog class="autobot-dialog" id="autobotDialog" aria-labelledby="autobot-dialog-title">
+        <div class="autobot-dialog__header">
+            <div>
+                <p class="autobot-dialog__category" id="autobot-dialog-category"></p>
+                <h2 class="autobot-dialog__title" id="autobot-dialog-title"></h2>
+            </div>
+            <button class="autobot-dialog__close" type="button" data-dialog-dismiss aria-label="Fermer la fiche">&times;</button>
+        </div>
+        <div class="autobot-dialog__body">
+            <p class="autobot-dialog__role" id="autobot-dialog-role"></p>
+            <p class="autobot-dialog__continuity" id="autobot-dialog-continuity"></p>
+            <p class="autobot-dialog__description" id="autobot-dialog-description"></p>
+            <section class="autobot-dialog__abilities" aria-labelledby="autobot-abilities-title">
+                <h3 id="autobot-abilities-title">Atouts et spécialités</h3>
+                <ul id="autobot-dialog-abilities"></ul>
+            </section>
+            <a class="autobot-dialog__source" id="autobot-dialog-source" target="_blank" rel="noopener noreferrer">Consulter la référence (anglais)</a>
+            <div class="autobot-dialog__video-panel" id="autobot-dialog-video-panel" hidden>
+                <h3>Vidéo</h3>
+                <video class="autobot-dialog__video" id="autobot-dialog-video" controls preload="metadata" playsinline></video>
+            </div>
+        </div>
+        <div class="autobot-dialog__footer">
+            <button class="autobot-dialog__dismiss" type="button" data-dialog-dismiss>Fermer</button>
+        </div>
+    </dialog>
+
+    <footer class="site-footer" id="footer">
+        <div class="footer-main">
+            <div class="footer-brand">
+                <a class="footer-logo" href="../index.html">TRANSFORMERS</a>
+                <p class="lati">ALLIANCE AUTOBOT</p>
+            </div>
+            <nav class="footer-nav" aria-label="Navigation de pied de page">
+                <a href="../index.html#medias">Médias</a>
+                <a href="../index.html#factions">Les factions</a>
+                <a href="../transition/ensavoirplus.html">En savoir plus</a>
+            </nav>
+            <a class="footer-top" href="#main">Retour en haut <span aria-hidden="true">↑</span></a>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; TRANSFORMERS — MORE THAN MEETS THE EYE - Tous droits réservés. - Dernière mise à jour le 29/11/2026</span>
+            <span>Site fan non officiel</span>
+        </div>
+    </footer>
+</body>
+</html>
+ 
