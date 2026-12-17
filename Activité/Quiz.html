@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101010">
+    <title>Quiz Transformers</title>
+    <style>
+        :root {
+            color-scheme: light;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #102b49;
+            background: #e7f4ff;
+            font-synthesis: none;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            min-width: 320px;
+            min-height: 100vh;
+            margin: 0;
+            background:
+                radial-gradient(ellipse at 14% 12%, rgb(255 255 255 / 90%) 0 5%, transparent 27%),
+                radial-gradient(ellipse at 88% 25%, rgb(255 255 255 / 75%) 0 4%, transparent 25%),
+                linear-gradient(165deg, #d8efff 0%, #f8fcff 54%, #d7edff 100%);
+        }
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+        .site-header {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 1.1rem clamp(1.25rem, 7vw, 7rem);
+            border-bottom: 1px solid #b5d4eb;
+            background: rgb(255 255 255 / 90%);
+            box-shadow: 0 5px 20px rgb(28 78 122 / 8%);
+        }
+        .site-header::after {
+            position: absolute;
+            right: 0;
+            bottom: -3px;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #d92736 0 12%, #176bb0 12% 88%, #d92736 88%);
+            content: "";
+        }
+        .logo {
+            color: #135c9a;
+            font-weight: 800;
+            font-size: clamp(1.15rem, 3vw, 1.8rem);
+            letter-spacing: 0.07em;
+            text-shadow: 0 1px 0 #fff;
+        }
+        .logo:focus-visible {
+            outline: 3px solid #a41627;
+            outline-offset: 4px;
+        }
+        .back-link {
+            padding: 0.65rem 0.95rem;
+            border: 1px solid #8eafca;
+            border-radius: 999px;
+            color: #173c60;
+            background: #fff;
+            font-size: 0.95rem;
+            font-weight: 700;
+            transition: border-color 180ms ease, color 180ms ease, background 180ms ease;
+        }
+        .back-link:hover,
+        .back-link:focus-visible {
+            border-color: #c51f32;
+            color: #a41627;
+            background: #fff5f5;
+        }
+        main {
+            width: min(100% - 2rem, 760px);
+            margin: clamp(2.5rem, 8vh, 5rem) auto 3rem;
+        }
+        .intro {
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        .eyebrow {
+            margin: 0 0 0.75rem;
+            color: #a41627;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+        .intro .eyebrow::before,
+        .intro .eyebrow::after {
+            display: inline-block;
+            width: 1.5rem;
+            height: 2px;
+            margin: 0 0.65rem 0.25em;
+            background: #c51f32;
+            content: "";
+        }
+        h1 {
+            margin: 0;
+            color: #123b63;
+            font-size: clamp(2rem, 6vw, 3.6rem);
+            line-height: 1.12;
+            text-shadow: 0 2px 0 #fff;
+        }
+        .intro p:not(.eyebrow) {
+            margin: 0.9rem 0 0;
+            color: #36546f;
+            line-height: 1.65;
+        }
+        .intro h1::after {
+            display: block;
+            width: min(9rem, 38%);
+            height: 4px;
+            margin: 0.8rem auto 0;
+            background: linear-gradient(90deg, #d92736 0 20%, #176bb0 20% 80%, #d92736 80%);
+            clip-path: polygon(0 100%, 14% 0, 86% 0, 100% 100%);
+            content: "";
+        }
+        .quiz-panel {
+            position: relative;
+            overflow: hidden;
+            padding: clamp(1.25rem, 5vw, 2.5rem);
+            border: 1px solid #b8d3e8;
+            border-radius: 18px;
+            background:
+                linear-gradient(135deg, transparent 0 94%, rgb(44 125 185 / 7%) 94% 95%, transparent 95%),
+                #fff;
+            box-shadow: 0 22px 55px rgb(28 78 122 / 16%), 0 3px 10px rgb(28 78 122 / 7%);
+        }
+        .quiz-panel::before {
+            position: absolute;
+            top: 0;
+            right: 0;
+            left: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #d92736 0 9%, #176bb0 9% 91%, #d92736 91%);
+            content: "";
+        }
+        .quiz-meta {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 0.8rem;
+            color: #34516b;
+            font-size: 0.95rem;
+        }
+        .quiz-meta strong {
+            color: #123b63;
+        }
+        .progress-track {
+            height: 9px;
+            overflow: hidden;
+            border: 1px solid #b5cee2;
+            border-radius: 20px;
+            background: #e6f0f8;
+        }
+        .progress-bar {
+            width: 0;
+            height: 100%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, #176bb0, #45a5e5 78%, #d92736 78%);
+            transition: width 250ms ease;
+        }
+        h2 {
+            margin: 2rem 0 1.25rem;
+            color: #153b5e;
+            font-size: clamp(1.2rem, 4vw, 1.65rem);
+            line-height: 1.45;
+        }
+        .answers {
+            display: grid;
+            gap: 0.75rem;
+        }
+        .answer {
+            width: 100%;
+            min-height: 54px;
+            padding: 1rem 1.1rem;
+            border: 1px solid #afc8dc;
+            border-radius: 9px;
+            color: #163957;
+            background: #f2f8fd;
+            font: inherit;
+            line-height: 1.45;
+            text-align: left;
+            cursor: pointer;
+            transition: border-color 160ms ease, background 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+        }
+        .answer:hover:not(:disabled),
+        .answer:focus-visible {
+            border-color: #176bb0;
+            background: #e2f2ff;
+            box-shadow: 0 4px 12px rgb(23 107 176 / 12%);
+            transform: translateY(-2px);
+        }
+        .answer:active:not(:disabled) {
+            background: #cce8fb;
+            box-shadow: inset 0 2px 6px rgb(23 107 176 / 18%);
+            transform: translateY(1px) scale(0.99);
+        }
+        .answer:focus-visible,
+        .button:focus-visible,
+        .back-link:focus-visible {
+            outline: 3px solid #a41627;
+            outline-offset: 3px;
+        }
+        .answer:disabled {
+            cursor: default;
+        }
+        .answer.is-correct {
+            border-color: #28774a;
+            color: #16472c;
+            background: #e7f6ec;
+        }
+        .answer.is-wrong {
+            border-color: #b42332;
+            color: #861827;
+            background: #fff0f1;
+        }
+        .quiz-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-top: 1.25rem;
+        }
+        .feedback {
+            min-height: 1.5em;
+            margin: 0;
+            color: #34516b;
+            line-height: 1.5;
+        }
+        .feedback.is-correct {
+            color: #176239;
+            font-weight: 700;
+        }
+        .feedback.is-wrong {
+            color: #a41627;
+            font-weight: 700;
+        }
+        .button {
+            flex: 0 0 auto;
+            min-height: 46px;
+            padding: 0.8rem 1.15rem;
+            border: 1px solid #a41627;
+            border-radius: 7px;
+            color: #fff;
+            background: #b51f30;
+            font: inherit;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 160ms ease, color 160ms ease, transform 160ms ease;
+        }
+        .button:hover {
+            color: #8e1726;
+            background: #fff;
+            transform: translateY(-1px);
+        }
+        .button[hidden] {
+            display: none;
+        }
+        .result {
+            padding: 1rem 0;
+            text-align: center;
+        }
+        .result h2 {
+            margin-top: 0;
+            color: #135c9a;
+        }
+        .result p {
+            color: #34516b;
+            line-height: 1.65;
+        }
+        .site-footer {
+            padding: 1.5rem 1rem;
+            color: #36546f;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-align: center;
+        }
+        @media (max-width: 520px) {
+            .site-header {
+                align-items: flex-start;
+                padding-inline: 1rem;
+            }
+            .back-link {
+                max-width: 58%;
+                padding: 0.55rem 0.7rem;
+                font-size: 0.85rem;
+                text-align: center;
+            }
+            main {
+                width: min(100% - 1.25rem, 760px);
+                margin-top: 2.25rem;
+            }
+            .intro .eyebrow::before,
+            .intro .eyebrow::after {
+                width: 0.8rem;
+                margin-inline: 0.3rem;
+            }
+            .quiz-footer {
+                align-items: stretch;
+                flex-direction: column;
+            }
+            .button {
+                width: 100%;
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="../style/activity-intro.css">
+</head>
+<body class="elite-autobots-page">
+    <div class="site-intro activity-intro activity-intro--elite-autobots" aria-hidden="true">
+        <span class="activity-intro__crest"></span>
+        <span class="activity-intro__scan"></span>
+        <div class="activity-intro__content">
+            <img class="activity-intro__logo activity-intro__logo--elite-autobots" src="https://i.pinimg.com/1200x/5d/76/7f/5d767f9d52447484cce1ac6ac62c01c0.jpg" alt="">
+            <p class="activity-intro__label">ACTIVITÉ 01 · GARDE D'ÉLITE</p>
+            <h1>ELITE AUTOBOTS</h1>
+            <span class="activity-intro__rule"></span>
+            <p class="activity-intro__caption">DÉFENSE DE CYBERTRON · TEST DE CONNAISSANCES</p>
+        </div>
+    </div>
+    <header class="site-header">
+        <a class="logo" href="../index.html">TRANSFORMERS</a>
+        <a class="back-link" href="../index.html#activites">← Retour aux activités</a>
+    </header>
+
+    <main>
+        <section class="intro" aria-labelledby="page-title">
+            <p class="eyebrow">Autobots, à vos postes</p>
+            <h1 id="page-title">Quiz Transformers</h1>
+            <p>Teste tes connaissances sur les héros et l'histoire de Cybertron.</p>
+        </section>
+
+        <section class="quiz-panel" aria-label="Quiz Transformers">
+            <div id="quiz-content">
+                <div class="quiz-meta">
+                    <span id="question-count">Question 1 / 6</span>
+                    <span>Score : <strong id="score">0</strong></span>
+                </div>
+                <div
+                    class="progress-track"
+                    id="progress-track"
+                    role="progressbar"
+                    aria-label="Progression du quiz"
+                    aria-valuemin="0"
+                    aria-valuemax="6"
+                    aria-valuenow="0">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+                <h2 id="question" tabindex="-1"></h2>
+                <div class="answers" id="answers"></div>
+                <div class="quiz-footer">
+                    <p class="feedback" id="feedback" aria-live="polite"></p>
+                    <button class="button" id="next-button" type="button" hidden>Question suivante</button>
+                </div>
+            </div>
+            <div class="result" id="result" aria-live="polite" hidden>
+                <p class="eyebrow">Mission terminée</p>
+                <h2 id="result-title"></h2>
+                <p id="result-message"></p>
+                <button class="button" id="restart-button" type="button">Rejouer</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">TRANSFORMERS — MORE THAN MEETS THE EYE</footer>
+
+    <script>
+        const questions = [
+            {
+                question: "Quelle est la planète d'origine des Transformers ?",
+                answers: ["Vulcan", "Cybertron", "Jupiter"],
+                correct: 1
+            },
+            {
+                question: "Quel est le nom du chef des Autobots ?",
+                answers: ["Megatron", "Starscream", "Optimus Prime"],
+                correct: 2
+            },
+            {
+                question: "En quel véhicule Bumblebee se transforme-t-il souvent ?",
+                answers: ["Une voiture", "Un avion de chasse", "Un camion-citerne"],
+                correct: 0
+            },
+            {
+                question: "Quel est le nom de la faction ennemie des Autobots ?",
+                answers: ["Dinobots", "Decepticons", "Maximals"],
+                correct: 1
+            },
+            {
+                question: "Quel symbole est associé au pouvoir des chefs Autobots ?",
+                answers: ["La Matrice de Commandement", "Le Cube du Chaos", "L'Étoile Noire"],
+                correct: 0
+            },
+            {
+                question: "Qui est le grand rival d'Optimus Prime ?",
+                answers: ["Soundwave", "Megatron", "Ironhide"],
+                correct: 1
+            }
+        ];
+
+        const questionCount = document.getElementById("question-count");
+        const scoreDisplay = document.getElementById("score");
+        const progressTrack = document.getElementById("progress-track");
+        const progressBar = document.getElementById("progress-bar");
+        const questionTitle = document.getElementById("question");
+        const answersContainer = document.getElementById("answers");
+        const feedback = document.getElementById("feedback");
+        const nextButton = document.getElementById("next-button");
+        const quizContent = document.getElementById("quiz-content");
+        const result = document.getElementById("result");
+        const resultTitle = document.getElementById("result-title");
+        const resultMessage = document.getElementById("result-message");
+        const restartButton = document.getElementById("restart-button");
+        let currentQuestion = 0;
+        let score = 0;
+
+        function showQuestion() {
+            const item = questions[currentQuestion];
+            questionCount.textContent = `Question ${currentQuestion + 1} / ${questions.length}`;
+            scoreDisplay.textContent = score;
+            questionTitle.textContent = item.question;
+            answersContainer.replaceChildren();
+            feedback.textContent = "";
+            feedback.className = "feedback";
+            nextButton.hidden = true;
+            progressTrack.setAttribute("aria-valuenow", currentQuestion);
+            progressBar.style.width = `${(currentQuestion / questions.length) * 100}%`;
+
+            item.answers.forEach((answer, index) => {
+                const button = document.createElement("button");
+                button.className = "answer";
+                button.type = "button";
+                button.textContent = answer;
+                button.addEventListener("click", () => selectAnswer(index));
+                answersContainer.append(button);
+            });
+        }
+
+        function selectAnswer(selectedIndex) {
+            const item = questions[currentQuestion];
+            const answerButtons = answersContainer.querySelectorAll(".answer");
+            answerButtons.forEach((button, index) => {
+                button.disabled = true;
+                if (index === item.correct) {
+                    button.classList.add("is-correct");
+                }
+            });
+
+            if (selectedIndex === item.correct) {
+                score += 1;
+                scoreDisplay.textContent = score;
+                feedback.textContent = "Exact ! Tu connais bien les Autobots.";
+                feedback.classList.add("is-correct");
+            } else {
+                answerButtons[selectedIndex].classList.add("is-wrong");
+                feedback.textContent = `Pas tout à fait. La bonne réponse était : ${item.answers[item.correct]}.`;
+                feedback.classList.add("is-wrong");
+            }
+
+            nextButton.textContent = currentQuestion === questions.length - 1
+                ? "Voir mon résultat"
+                : "Question suivante";
+            nextButton.hidden = false;
+            nextButton.focus();
+        }
+
+        function showResult() {
+            quizContent.hidden = true;
+            result.hidden = false;
+            progressBar.style.width = "100%";
+            progressTrack.setAttribute("aria-valuenow", questions.length);
+            resultTitle.textContent = `${score} / ${questions.length}`;
+            resultMessage.textContent = score === questions.length
+                ? "Impressionnant ! La Matrice de Commandement est entre de bonnes mains."
+                : score >= 4
+                    ? "Bien joué ! Tu es un véritable allié des Autobots."
+                    : "Cybertron compte sur toi : révise tes connaissances et retente ta chance !";
+            restartButton.focus();
+        }
+
+        nextButton.addEventListener("click", () => {
+            currentQuestion += 1;
+            if (currentQuestion === questions.length) {
+                showResult();
+                return;
+            }
+            showQuestion();
+            questionTitle.focus();
+        });
+
+        restartButton.addEventListener("click", () => {
+            currentQuestion = 0;
+            score = 0;
+            result.hidden = true;
+            quizContent.hidden = false;
+            showQuestion();
+            questionTitle.focus();
+        });
+
+        showQuestion();
+    </script>
+</body>
+</html>

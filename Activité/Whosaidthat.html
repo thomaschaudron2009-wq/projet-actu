@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101115">
+    <title>Who said that? — Dossiers Decepticons</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #f3f5ef;
+            background: #111316;
+            font-synthesis: none;
+            --steel-950: #111316;
+            --steel-900: #191b20;
+            --steel-800: #242932;
+            --steel-600: #5b606b;
+            --text: #f3f5ef;
+            --muted: #bec4ce;
+            --wrecker-red: #ef5547;
+            --wrecker-orange: #d99b58;
+            --success: #b9e978;
+            --error: #ff9d91;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            background:
+                linear-gradient(rgb(239 85 71 / 3%) 1px, transparent 1px),
+                linear-gradient(90deg, rgb(239 85 71 / 3%) 1px, transparent 1px),
+                radial-gradient(ellipse at 50% 8%, #29252a, transparent 58%),
+                var(--steel-950);
+            background-size: 38px 38px, 38px 38px, auto, auto;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .site-header {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 1.25rem clamp(1.25rem, 7vw, 7rem);
+            border-bottom: 1px solid var(--steel-600);
+            background: linear-gradient(110deg, #111316 0%, #202127 55%, #111316 100%);
+        }
+
+        .site-header::after {
+            position: absolute;
+            right: clamp(1.25rem, 7vw, 7rem);
+            bottom: -2px;
+            left: clamp(1.25rem, 7vw, 7rem);
+            height: 3px;
+            background: linear-gradient(90deg, var(--wrecker-red) 0 22%, var(--wrecker-orange) 22% 100%);
+            content: "";
+        }
+
+        .logo,
+        .eyebrow,
+        h1,
+        h2,
+        .button {
+            font-family: "Arial Narrow", "Roboto Condensed", "Segoe UI", sans-serif;
+            font-weight: 800;
+            letter-spacing: 0.07em;
+        }
+
+        .logo {
+            color: var(--wrecker-red);
+            font-size: clamp(1.15rem, 3vw, 1.8rem);
+            text-shadow: 2px 2px 0 #30252b;
+        }
+
+        .back-link {
+            padding: 0.65rem 0.9rem;
+            border: 1px solid var(--steel-600);
+            border-radius: 3px;
+            color: var(--text);
+            transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
+        }
+
+        .back-link:hover,
+        .back-link:focus-visible {
+            border-color: var(--wrecker-red);
+            color: var(--wrecker-red);
+            background: #25272d;
+        }
+
+        main {
+            width: min(100% - 2rem, 780px);
+            margin: clamp(2.5rem, 8vh, 5rem) auto;
+        }
+
+        .intro {
+            position: relative;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .intro::before,
+        .intro::after {
+            position: absolute;
+            top: 50%;
+            width: clamp(20px, 10vw, 90px);
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--wrecker-orange));
+            content: "";
+        }
+
+        .intro::before {
+            left: 0;
+        }
+
+        .intro::after {
+            right: 0;
+            transform: rotate(180deg);
+        }
+
+        .eyebrow {
+            margin: 0 0 0.75rem;
+            color: var(--wrecker-orange);
+            font-size: 0.8rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0;
+            color: var(--wrecker-red);
+            font-size: clamp(1.8rem, 6vw, 3.4rem);
+            line-height: 1.15;
+            text-shadow: 2px 2px 0 #30252b;
+        }
+
+        .intro-copy {
+            margin: 0.9rem 0 0;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .dossier {
+            position: relative;
+            padding: clamp(1.25rem, 5vw, 2.5rem);
+            overflow: hidden;
+            border: 1px solid var(--steel-600);
+            border-top: 4px solid var(--wrecker-red);
+            border-radius: 4px;
+            background:
+                linear-gradient(135deg, rgb(239 85 71 / 5%), transparent 42%),
+                repeating-linear-gradient(135deg, rgb(255 255 255 / 1.5%) 0 1px, transparent 1px 9px),
+                linear-gradient(145deg, var(--steel-800), var(--steel-900) 52%, #17181d);
+            box-shadow: 0 22px 65px rgb(0 0 0 / 48%), inset 0 1px 0 rgb(255 255 255 / 5%);
+        }
+
+        .dossier::before {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 72px;
+            height: 28px;
+            background: repeating-linear-gradient(135deg, #17181d 0 8px, var(--wrecker-red) 8px 15px);
+            clip-path: polygon(36% 0, 100% 0, 100% 100%);
+            content: "";
+            pointer-events: none;
+        }
+
+        .quiz-meta {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 0.8rem;
+            color: var(--muted);
+            font-size: 0.85rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .quiz-meta strong {
+            color: var(--wrecker-red);
+        }
+
+        .progress-track {
+            height: 8px;
+            overflow: hidden;
+            border: 1px solid var(--steel-600);
+            background: #0e1014;
+        }
+
+        .progress-bar {
+            width: 0;
+            height: 100%;
+            background: linear-gradient(90deg, var(--wrecker-orange), var(--wrecker-red));
+            box-shadow: 0 0 10px rgb(239 85 71 / 30%);
+            transition: width 250ms ease;
+        }
+
+        .quote-label {
+            margin: 2rem 0 0.75rem;
+            color: var(--wrecker-red);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        blockquote {
+            margin: 0;
+            padding: 1.2rem 1.3rem;
+            border-left: 4px solid var(--wrecker-orange);
+            background: linear-gradient(90deg, rgb(217 155 88 / 8%), transparent);
+            color: #fff;
+            font-size: clamp(1.15rem, 3.5vw, 1.55rem);
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        .answers-label {
+            margin: 1.5rem 0 0.75rem;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .answers {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.75rem;
+        }
+
+        .answer {
+            min-height: 54px;
+            padding: 0.9rem 1rem;
+            border: 1px solid var(--steel-600);
+            border-radius: 3px;
+            color: var(--text);
+            background: linear-gradient(145deg, #292b32, #1a1c22);
+            font: inherit;
+            text-align: left;
+            cursor: pointer;
+            transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
+        }
+
+        .answer:hover:not(:disabled) {
+            border-color: var(--wrecker-red);
+            background: linear-gradient(145deg, #353039, #222329);
+            transform: translateY(-2px);
+        }
+
+        .answer:active:not(:disabled) {
+            background: linear-gradient(145deg, #302a31, #1a1c22);
+            box-shadow: inset 0 2px 7px rgb(0 0 0 / 35%);
+            transform: translateY(1px) scale(0.99);
+        }
+
+        .answer:focus-visible,
+        .button:focus-visible,
+        .back-link:focus-visible {
+            outline: 3px solid #fff;
+            outline-offset: 3px;
+            box-shadow: 0 0 0 5px #191b20;
+        }
+
+        .answer:disabled {
+            cursor: default;
+        }
+
+        .answer.is-correct {
+            border: 2px solid var(--success);
+            background: #26371e;
+        }
+
+        .answer.is-wrong {
+            border: 2px dashed var(--error);
+            background: #3a211e;
+        }
+
+        .quiz-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-top: 1.25rem;
+        }
+
+        .feedback {
+            min-height: 1.5em;
+            margin: 0;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        .feedback.is-correct {
+            color: var(--success);
+        }
+
+        .feedback.is-wrong {
+            color: var(--error);
+        }
+
+        .button {
+            flex: 0 0 auto;
+            padding: 0.8rem 1rem;
+            border: 1px solid var(--wrecker-red);
+            border-radius: 3px;
+            color: #171313;
+            background: linear-gradient(135deg, #f3b66b, var(--wrecker-red));
+            box-shadow: 0 3px 0 #87372e;
+            cursor: pointer;
+            transition: background 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+        }
+
+        .button:hover {
+            background: var(--wrecker-orange);
+            box-shadow: 0 3px 0 #8e5426;
+            transform: translateY(-1px);
+        }
+
+        .button[hidden] {
+            display: none;
+        }
+
+        .result {
+            padding: 1rem 0;
+            text-align: center;
+        }
+
+        .result h2 {
+            margin: 0;
+            color: var(--wrecker-red);
+            font-size: clamp(2rem, 7vw, 3.5rem);
+            text-shadow: 2px 2px 0 #30252b;
+        }
+
+        .result-copy {
+            margin: 0.9rem 0 1.5rem;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .site-footer {
+            padding: 1.5rem 1rem;
+            color: var(--muted);
+            font-size: 0.75rem;
+            letter-spacing: 0.12em;
+            text-align: center;
+        }
+
+        @media (max-width: 560px) {
+            .site-header {
+                padding-inline: 1rem;
+            }
+
+            .site-header::after {
+                right: 1rem;
+                left: 1rem;
+            }
+
+            .intro::before,
+            .intro::after {
+                display: none;
+            }
+
+            .answers {
+                grid-template-columns: 1fr;
+            }
+
+            .quiz-footer {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .button {
+                width: 100%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="../style/activity-intro.css">
+</head>
+<body class="wreckers-page">
+    <div class="site-intro activity-intro activity-intro--wreckers" aria-hidden="true">
+        <span class="activity-intro__crest"></span>
+        <span class="activity-intro__scan"></span>
+        <div class="activity-intro__content">
+            <img class="activity-intro__logo activity-intro__logo--wreckers" src="https://i.pinimg.com/1200x/05/0f/3c/050f3cf5069b325a4c8ad899831343bb.jpg" alt="">
+            <p class="activity-intro__label">ACTIVITÉ 02 · UNITÉ WRECKERS</p>
+            <h1>WRECKERS</h1>
+            <span class="activity-intro__rule"></span>
+            <p class="activity-intro__caption">ARCHIVES INTERCEPTÉES · TRANSMISSION SÉCURISÉE</p>
+        </div>
+    </div>
+    <header class="site-header">
+        <a class="logo" href="../index.html">DECEPTICONS</a>
+        <a class="back-link" href="../index.html#activites">← Retour aux activités</a>
+    </header>
+
+    <main>
+        <section class="intro" aria-labelledby="page-title">
+            <p class="eyebrow">Signal intercepté // Archives Decepticons</p>
+            <h1 id="page-title">Who said that?</h1>
+            <p class="intro-copy">À toi d'identifier le Decepticon derrière chaque message intercepté. Répliques originales en anglais, non tirées des films ou des séries.</p>
+        </section>
+
+        <section class="dossier" aria-label="Jeu Who said that?">
+            <div id="game-content">
+                <div class="quiz-meta">
+                    <span id="question-count">Dossier 01 / 06</span>
+                    <span>Points : <strong id="score">0</strong></span>
+                </div>
+                <div
+                    class="progress-track"
+                    id="progress-track"
+                    role="progressbar"
+                    aria-label="Progression des dossiers"
+                    aria-valuemin="0"
+                    aria-valuemax="6"
+                    aria-valuenow="0">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+                <p class="quote-label">Message vocal intercepté</p>
+                <blockquote id="quote" tabindex="-1"></blockquote>
+                <p class="answers-label">Quel Decepticon a prononcé cette réplique ?</p>
+                <div class="answers" id="answers"></div>
+                <div class="quiz-footer">
+                    <p class="feedback" id="feedback" aria-live="polite"></p>
+                    <button class="button" id="next-button" type="button" hidden>Transmettre au dossier suivant</button>
+                </div>
+            </div>
+            <div class="result" id="result" aria-live="polite" hidden>
+                <p class="eyebrow">Fin de transmission</p>
+                <h2 id="result-title"></h2>
+                <p class="result-copy" id="result-message"></p>
+                <button class="button" id="restart-button" type="button">Relancer l'interception</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">DECEPTICONS // KNOWLEDGE IS POWER</footer>
+
+    <script>
+        const dossiers = [
+            {
+                quote: "A leader doesn't beg for power. He takes it and bends it to his will.",
+                answers: ["Starscream", "Megatron", "Onslaught", "Soundwave"],
+                correct: 1
+            },
+            {
+                quote: "I planned three ways to win this battle. Every one ends with me in command.",
+                answers: ["Shockwave", "Brawl", "Starscream", "Megatron"],
+                correct: 2
+            },
+            {
+                quote: "Signal located. Every secret leaves a trace.",
+                answers: ["Soundwave", "Onslaught", "Megatron", "Thundercracker"],
+                correct: 0
+            },
+            {
+                quote: "Emotion clouds analysis. Facts, on the other hand, are perfectly obedient.",
+                answers: ["Starscream", "Soundwave", "Shockwave", "Brawl"],
+                correct: 2
+            },
+            {
+                quote: "A coordinated squad hits harder than any lone warrior.",
+                answers: ["Onslaught", "Megatron", "Thundercracker", "Soundwave"],
+                correct: 0
+            },
+            {
+                quote: "The battle isn't over while I can still get back up.",
+                answers: ["Shockwave", "Brawl", "Starscream", "Onslaught"],
+                correct: 1
+            }
+        ];
+
+        const questionCount = document.getElementById("question-count");
+        const scoreDisplay = document.getElementById("score");
+        const progressTrack = document.getElementById("progress-track");
+        const progressBar = document.getElementById("progress-bar");
+        const quote = document.getElementById("quote");
+        const answersContainer = document.getElementById("answers");
+        const feedback = document.getElementById("feedback");
+        const nextButton = document.getElementById("next-button");
+        const gameContent = document.getElementById("game-content");
+        const result = document.getElementById("result");
+        const resultTitle = document.getElementById("result-title");
+        const resultMessage = document.getElementById("result-message");
+        const restartButton = document.getElementById("restart-button");
+        let currentDossier = 0;
+        let score = 0;
+
+        function showDossier() {
+            const dossier = dossiers[currentDossier];
+            questionCount.textContent = `Dossier ${String(currentDossier + 1).padStart(2, "0")} / ${String(dossiers.length).padStart(2, "0")}`;
+            scoreDisplay.textContent = score;
+            quote.textContent = `« ${dossier.quote} »`;
+            answersContainer.replaceChildren();
+            feedback.textContent = "";
+            feedback.className = "feedback";
+            nextButton.hidden = true;
+            progressTrack.setAttribute("aria-valuenow", currentDossier);
+            progressBar.style.width = `${(currentDossier / dossiers.length) * 100}%`;
+
+            dossier.answers.forEach((answer, index) => {
+                const button = document.createElement("button");
+                button.className = "answer";
+                button.type = "button";
+                button.textContent = answer;
+                button.addEventListener("click", () => selectAnswer(index));
+                answersContainer.append(button);
+            });
+        }
+
+        function selectAnswer(selectedIndex) {
+            const dossier = dossiers[currentDossier];
+            const answerButtons = answersContainer.querySelectorAll(".answer");
+            answerButtons.forEach((button, index) => {
+                button.disabled = true;
+                if (index === dossier.correct) {
+                    button.classList.add("is-correct");
+                }
+            });
+
+            if (selectedIndex === dossier.correct) {
+                score += 1;
+                scoreDisplay.textContent = score;
+                feedback.textContent = "Identification confirmée. Bonne réponse.";
+                feedback.classList.add("is-correct");
+            } else {
+                answerButtons[selectedIndex].classList.add("is-wrong");
+                feedback.textContent = `Erreur d'identification. C'était ${dossier.answers[dossier.correct]}.`;
+                feedback.classList.add("is-wrong");
+            }
+
+            nextButton.textContent = currentDossier === dossiers.length - 1
+                ? "Consulter le bilan"
+                : "Transmettre au dossier suivant";
+            nextButton.hidden = false;
+            nextButton.focus();
+        }
+
+        function showResult() {
+            gameContent.hidden = true;
+            result.hidden = false;
+            progressBar.style.width = "100%";
+            progressTrack.setAttribute("aria-valuenow", dossiers.length);
+            resultTitle.textContent = `${score} / ${dossiers.length}`;
+            resultMessage.textContent = score === dossiers.length
+                ? "Toutes les voix sont identifiées. Les archives sont sous contrôle."
+                : score >= 4
+                    ? "Bonne analyse. Tu connais bien les forces Decepticons."
+                    : "Transmission incomplète. Révise les dossiers et relance l'interception.";
+            restartButton.focus();
+        }
+
+        nextButton.addEventListener("click", () => {
+            currentDossier += 1;
+            if (currentDossier === dossiers.length) {
+                showResult();
+                return;
+            }
+            showDossier();
+            quote.focus();
+        });
+
+        restartButton.addEventListener("click", () => {
+            currentDossier = 0;
+            score = 0;
+            result.hidden = true;
+            gameContent.hidden = false;
+            showDossier();
+            quote.focus();
+        });
+
+        showDossier();
+    </script>
+</body>
+</html>

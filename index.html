@@ -6,22 +6,17 @@
     <link rel="stylesheet" href="./style/style.css">
     <title>Transformers</title>
 </head>
-<body>
-    
-    <header>
-        <nav>
-            <div class="tr">
-            <h1 href="" class="logo"> TRANSFROMERS</h1>
-            <audio src="./music/slogan.mp3" preload="auto"></audio>
-            </div>
-            <div class="menu">
-                <ul class="link">
-                    <li><a href=""><button href="" class="h">Accueil</button></a></li>
-                    <li><a href="#flagr" ><button class="h">Medias</button></a></li>
-                    <li><a href="#flag"><button  class="h">Faction</button></a></li>
-                    <li><a href="#footer"><button  class="h">Contacts</button></a></li>
-                </ul>
-            </div>
+<body id="top">
+    <header >
+        <nav >
+            <a class="logo" >TRANSFORMERS</a>
+            <ul class="h" >
+                <li><a href="./index.html" aria-current="page">Accueil</a></li>
+                <li><a href="#activites">Activités</a></li>
+                <li><a href="#flagr">Médias</a></li>
+                <li><a href="#flag">Factions</a></li>
+                <li><a href="#footer">Contacts</a></li>
+            </ul>
         </nav>
     </header>
 
@@ -73,6 +68,10 @@
                     </a>
                      <audio src="./music/Untitled.mp3" preload="auto"></audio>
                 </div>
+            </div>
+            <div class="navigation-boutons">
+                <button id="btnMediaReculer" class="btn-navigation">Précédent</button>
+                <button id="btnMediaAvancer" class="btn-navigation">Suivant</button>
             </div>
                 </section> 
             </div> 
@@ -134,16 +133,48 @@
                     </a>
                     <audio src="./music/OnlyMP3.to - The Transformers_ The Movie - Arbluss trial in Quintessons court.mp3" preload="auto"></audio>
                 </div>
+            </div>
 
-                <div class="navigation-boutons">
-                    <button id="btnReculer" class="btn-navigation">Précédent</button>
-                    <button id="btnAvancer" class="btn-navigation">Suivant</button>
-                </div>
+            <div class="navigation-boutons">
+                <button id="btnReculer" class="btn-navigation">Précédent</button>
+                <button id="btnAvancer" class="btn-navigation">Suivant</button>
             </div>
                 </section> 
          </div>
         </section>   
     
+        <section id="activites" class="activities-section" aria-labelledby="activities-title">
+            <div class="activities-section__content">
+                <h2 id="activities-title" class="activities-section__title">Freedom is the right of all sentient beings</h2>
+                <div class="activities-grid">
+                    <article class="activity-card activity-card--quiz">
+                        <span class="activity-card__number">01</span>
+                        <h3>Quiz</h3>
+                        <p>Teste tes connaissances sur l'univers Transformers.</p>
+                        <a href="./Activité/Quiz.html" class="activity-card__action">Commencer</a>
+                    </article>
+                    <article class="activity-card activity-card--quote">
+                        <span class="activity-card__number">02</span>
+                        <h3>Who said that?</h3>
+                        <p>Retrouve le personnage derrière chaque célèbre réplique.</p>
+                        <a href="./Activité/Whosaidthat.html" class="activity-card__action">Commencer</a>
+                    </article>
+                    <article class="activity-card activity-card--character">
+                        <span class="activity-card__number">03</span>
+                        <h3>Guess the character</h3>
+                        <p>Identifie le Transformer à partir des indices proposés.</p>
+                        <a href="./Activité/Who.html" class="activity-card__action">Commencer</a>
+                    </article>
+                    <article class="activity-card activity-card--music">
+                        <span class="activity-card__number">04</span>
+                        <h3>Find the music</h3>
+                        <p>Écoute un extrait et retrouve le morceau Transformers.</p>
+                        <a href="./Activité/Music.html" class="activity-card__action">Commencer</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
     </main>
 
 
@@ -158,12 +189,13 @@
             <nav class="footer-nav" aria-label="Navigation de pied de page">
                 <a href="#flagr">Médias</a>
                 <a href="#flag">Les factions</a>
+                <a href="#activites">Activités</a>
                 <a href="./transition/ensavoirplus.html">En savoir plus</a>
             </nav>
             <a class="footer-top" href="#">Retour en haut <span aria-hidden="true">↑</span></a>
         </div>
         <div class="footer-bottom">
-            <span>&copy;  TRANSFORMERS — MORE THAN MEETS THE EYE - Tous droits réservés. - Dernière mise à jour le 29/11/2026</span>
+            <span>&copy;  TRANSFORMERS — MORE THAN MEETS THE EYE - Tous droits réservés. - Dernière mise à jour le 06/12/2026</span>
             <span>Site fan non officiel</span>
         </div>
     </footer>

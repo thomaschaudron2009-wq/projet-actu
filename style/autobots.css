@@ -124,8 +124,8 @@ body {
 header{
     padding: 3rem 7rem 1.25rem;
     color: #f4f2f2;
-    background: rgb(0, 0, 0);
-    border-top: 3px solid rgb(0, 0, 0);
+    background: rgb(144, 11, 11);
+    border-bottom: 3px solid rgb(255, 0, 0);
     padding: 2rem 0;
 
 }
@@ -668,8 +668,10 @@ body {
 .autobot-team--lieutenants { --team-accent: #5da7ff; }
 .autobot-team--soldats { --team-accent: #f39a53; }
 .autobot-team--eclaireurs { --team-accent: #f2d45c; }
+.autobot-team--dinobots { --team-accent: #d7a550; }
 .autobot-team--combiners { --team-accent: #59cfdf; }
 .autobot-team--scientifiques { --team-accent: #75d49a; }
+.autobot-team--titans { --team-accent: #bb83ff; }
 
 .autobot-team__title {
     margin: 0;
@@ -775,6 +777,19 @@ body {
     height: 100%;
     object-fit: cover;
     opacity: 0.78;
+    transition: opacity 180ms ease;
+}
+
+.autobot-card:hover .autobot-card__image,
+.autobot-card:focus-within .autobot-card__image {
+    object-fit: contain;
+    opacity: 1;
+    background: #101827;
+}
+
+.autobot-card:hover .autobot-card__portrait--with-image::after,
+.autobot-card:focus-within .autobot-card__portrait--with-image::after {
+    opacity: 0;
 }
 
 .autobot-card__portrait--with-image .autobot-card__mark {
@@ -966,7 +981,45 @@ body {
     display: none;
 }
 
+.autobot-dialog__video[hidden] {
+    display: none;
+}
+
+.autobot-dialog__youtube[hidden] {
+    display: none;
+}
+
+.autobot-dialog__video-link {
+    display: inline-flex;
+    margin-top: 0.35rem;
+    color: #8dbdff;
+    font-size: 0.9rem;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.autobot-dialog__video-link[hidden] {
+    display: none;
+}
+
+.autobot-dialog__video-note {
+    margin: 0.65rem 0 0;
+    color: #aebbd2;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
 .autobot-dialog__video {
+    display: block;
+    width: 100%;
+    max-height: 60vh;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    border: 1px solid rgb(255 255 255 / 12%);
+    border-radius: 0.5rem;
+}
+
+.autobot-dialog__youtube {
     display: block;
     width: 100%;
     max-height: 60vh;

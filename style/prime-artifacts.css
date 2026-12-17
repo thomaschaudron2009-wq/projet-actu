@@ -1,0 +1,261 @@
+.prime-artifacts {
+    width: min(100%, 1200px);
+}
+
+.prime-artifacts__title {
+    margin: 0;
+    color: #141622;
+    font-family: "Modern Cybertronic", sans-serif;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    letter-spacing: 0.08em;
+    text-align: center;
+    text-shadow: 0 0 18px rgb(0 217 232 / 35%);
+}
+
+.prime-artifacts__title:hover {
+    font-family: "Courier New", Courier, monospace;
+}
+
+.prime-artifacts__intro {
+    max-width: 760px;
+    margin: 0.75rem auto 1.5rem;
+    color: #263345;
+    font: 1rem/1.6 Arial, sans-serif;
+    text-align: center;
+}
+
+.prime-artifacts__stage {
+    position: relative;
+    min-height: clamp(390px, 48vw, 560px);
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / 28%);
+    border-radius: 1.5rem;
+    background:
+        radial-gradient(ellipse at 75% 48%, var(--artifact-glow, #282047), transparent 42%),
+        linear-gradient(125deg, #090a12, #15121e 57%, #080910);
+    box-shadow: 0 24px 70px rgb(0 0 0 / 30%);
+    isolation: isolate;
+}
+
+.prime-artifacts__stage::before,
+.prime-artifacts__stage::after {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    content: "";
+    pointer-events: none;
+}
+
+.prime-artifacts__stage::before {
+    opacity: 0.3;
+    background-image:
+        radial-gradient(1px 1px at 12% 21%, #fff 50%, transparent 100%),
+        radial-gradient(2px 2px at 34% 72%, #fff 50%, transparent 100%),
+        radial-gradient(1px 1px at 63% 18%, #fff 50%, transparent 100%),
+        radial-gradient(2px 2px at 88% 63%, #fff 50%, transparent 100%),
+        radial-gradient(1px 1px at 78% 85%, #fff 50%, transparent 100%);
+}
+
+.prime-artifacts__stage::after {
+    opacity: 0.5;
+    background: linear-gradient(90deg, #070810 0%, transparent 65%), linear-gradient(0deg, #070810 0%, transparent 22%);
+}
+
+.prime-artifact-slide-wrapper {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(1.025);
+    transition: opacity 450ms ease, transform 650ms ease;
+}
+
+.prime-artifact-slide-wrapper.is-active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1);
+}
+
+.prime-artifact-slide {
+    display: grid;
+    width: 100%;
+    min-height: clamp(390px, 48vw, 560px);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    padding: clamp(2rem, 7vw, 5rem);
+    color: #fff;
+}
+
+.prime-artifact-slide__visual {
+    display: grid;
+    min-width: 0;
+    min-height: 300px;
+    place-items: center;
+    color: var(--artifact-accent);
+    filter: drop-shadow(0 0 26px color-mix(in srgb, var(--artifact-accent) 48%, transparent));
+}
+
+.prime-artifact-slide__visual svg {
+    display: block;
+    width: min(100%, 330px);
+    max-height: 390px;
+    overflow: visible;
+}
+
+.prime-artifact-slide__copy {
+    position: relative;
+    z-index: 1;
+    max-width: 520px;
+}
+
+.prime-artifact-slide__eyebrow {
+    margin: 0 0 1.2rem;
+    color: var(--artifact-accent);
+    font: 700 0.74rem/1.5 Arial, sans-serif;
+    letter-spacing: 0.2em;
+}
+
+.prime-artifact-slide__name {
+    margin: 0;
+    color: #fff;
+    font-family: "Modern Cybertronic", "Arial", sans-serif;
+    font-size: clamp(2.2rem, 5vw, 4.5rem);
+    letter-spacing: 0.03em;
+    line-height: 1.05;
+    text-shadow: 0 0 30px color-mix(in srgb, var(--artifact-accent) 42%, transparent);
+    transition: font-family 180ms ease;
+}
+
+.prime-artifact-slide__name:hover {
+    font-family: "Courier New", Courier, monospace;
+}
+
+.prime-artifact-slide__prime {
+    margin: 1.25rem 0 0;
+    color: var(--artifact-accent);
+    font: 700 0.95rem/1.5 Arial, sans-serif;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.prime-artifact-slide__description {
+    max-width: 440px;
+    margin: 0.8rem 0 0;
+    color: #e0e2ec;
+    font: 1rem/1.7 Arial, sans-serif;
+    text-shadow: 0 2px 12px rgb(0 0 0 / 80%);
+}
+
+.prime-artifacts__controls {
+    position: absolute;
+    inset: 50% 1.25rem auto;
+    z-index: 3;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+    transform: translateY(-50%);
+}
+
+.prime-artifacts__button {
+    display: grid;
+    width: 3.25rem;
+    height: 3.25rem;
+    place-items: center;
+    border: 1px solid rgb(255 255 255 / 55%);
+    border-radius: 50%;
+    color: #fff;
+    background: rgb(5 7 14 / 72%);
+    font-size: 1.7rem;
+    cursor: pointer;
+    pointer-events: auto;
+    backdrop-filter: blur(8px);
+    transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.prime-artifacts__button:hover,
+.prime-artifacts__button:focus-visible {
+    border-color: var(--artifact-accent);
+    background: color-mix(in srgb, var(--artifact-accent) 35%, #080a12);
+    transform: scale(1.08);
+}
+
+.prime-artifacts__button:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+}
+
+.prime-artifacts__counter {
+    min-height: 1.25rem;
+    margin: 0.75rem 0 0;
+    color: #20232f;
+    font: 600 0.85rem/1.4 Arial, sans-serif;
+    letter-spacing: 0.15em;
+    text-align: center;
+}
+
+@media (max-width: 650px) {
+    .prime-artifacts {
+        width: min(100% - 1rem, 1200px);
+    }
+
+    .prime-artifacts__stage,
+    .prime-artifact-slide {
+        min-height: 560px;
+    }
+
+    .prime-artifact-slide {
+        grid-template-columns: 1fr;
+        align-content: center;
+        gap: 0.5rem;
+        padding: 1.5rem 2rem 5rem;
+    }
+
+    .prime-artifact-slide__visual {
+        min-height: 190px;
+    }
+
+    .prime-artifact-slide__visual svg {
+        width: min(60%, 190px);
+        max-height: 190px;
+    }
+
+    .prime-artifact-slide__copy {
+        padding: 0 1rem;
+    }
+
+    .prime-artifact-slide__eyebrow {
+        margin-bottom: 0.65rem;
+        font-size: 0.62rem;
+    }
+
+    .prime-artifact-slide__name {
+        font-size: clamp(1.6rem, 7vw, 2rem);
+    }
+
+    .prime-artifact-slide__prime {
+        margin-top: 0.75rem;
+        font-size: 0.8rem;
+    }
+
+    .prime-artifact-slide__description {
+        margin-top: 0.45rem;
+        font-size: 0.9rem;
+    }
+
+    .prime-artifacts__controls {
+        inset: auto 0.75rem 0.9rem;
+        transform: none;
+    }
+
+    .prime-artifacts__button {
+        width: 2.8rem;
+        height: 2.8rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .prime-artifact-slide-wrapper,
+    .prime-artifacts__button {
+        transition: none;
+    }
+}

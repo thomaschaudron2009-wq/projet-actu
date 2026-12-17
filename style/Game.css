@@ -1,5 +1,29 @@
+@font-face {
+   font-family: "Modern Cybertronic";
+   src: url("../modern_cybertronic/Modern%20Cybertronic.otf") format("opentype");
+   font-style: normal;
+   font-weight: normal;
+   font-display: swap;
+}
+
 body {
-   background: linear-gradient(110deg , #FFFFFF);
+   background:
+      linear-gradient(rgb(0 0 0 / 32%), rgb(0 0 0 / 32%)),
+      linear-gradient(-45deg, #fa150e, #f1441d, #ed7626, #eec752);
+   background-size: 100% 100%, 400% 400%;
+   animation: game-fire-gradient 15s ease infinite;
+}
+
+@keyframes game-fire-gradient {
+   0% {
+      background-position: 0 0, 0% 50%;
+   }
+   50% {
+      background-position: 0 0, 100% 50%;
+   }
+   100% {
+      background-position: 0 0, 0% 50%;
+   }
 }
 
 * {
@@ -178,5 +202,534 @@ header > p:last-child {
    header > p:last-child {
       padding-left: 0;
       border-left: 0;
+   }
+}
+
+.game-search-area {
+   width: min(100% - 2rem, 42rem);
+   margin: 2rem auto;
+}
+
+.game-search {
+   display: block;
+}
+
+.game-search-label {
+   display: block;
+   margin-bottom: 0.5rem;
+   font-weight: 700;
+}
+
+.game-search input {
+   width: 100%;
+   min-height: 3rem;
+   padding: 0.75rem 1rem;
+   border: 1px solid #777;
+   border-radius: 0.25rem;
+   background: #fff;
+   color: #171717;
+   font: inherit;
+}
+
+.game-search input:focus-visible {
+   outline: 2px solid #171717;
+   outline-offset: 2px;
+}
+
+.game-header {
+   min-height: auto;
+   flex-direction: row;
+   align-items: center;
+   justify-content: initial;
+   gap: 0;
+   padding: 1.5rem 0;
+   border-bottom: 3px solid #f04b23;
+   background: #101010;
+   color: #fff;
+   text-align: left;
+}
+
+.game-header::before {
+   content: none;
+}
+
+.game-nav {
+   display: flex;
+   width: min(100% - 3rem, 1200px);
+   align-items: center;
+   justify-content: space-between;
+   gap: 2rem;
+   margin: 0 auto;
+   padding: 0;
+}
+
+.game-logo {
+   position: relative;
+   flex: 0 0 auto;
+   color: #f04b23;
+   font-family: "Modern Cybertronic", "Courier New", monospace;
+   font-size: clamp(1.25rem, 3vw, 2.4rem);
+   font-weight: 700;
+   letter-spacing: 0.08em;
+   text-decoration: none;
+   transform-origin: left center;
+   transition: transform 250ms ease, text-shadow 250ms ease;
+}
+
+.game-logo::after {
+   position: absolute;
+   right: 0;
+   bottom: -0.15em;
+   left: 0;
+   height: 2px;
+   background: currentColor;
+   content: "";
+   transform: scaleX(0);
+   transform-origin: left;
+   transition: transform 250ms ease;
+}
+
+.game-logo:hover,
+.game-logo:focus-visible {
+   font-family: "Courier New", Courier, monospace;
+   transform: scale(1.05);
+   text-shadow: 0 0 12px rgb(240 75 35 / 70%);
+}
+
+.game-logo:hover::after,
+.game-logo:focus-visible::after {
+   transform: scaleX(1);
+}
+
+.game-menu {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+   justify-content: flex-end;
+   gap: 0.7rem;
+   margin: 0;
+   padding: 0;
+   list-style: none;
+}
+
+.game-header .game-menu a {
+   display: inline-block;
+   padding: 0.65rem 0.9rem;
+   border: 0;
+   border-radius: 0.2rem;
+   background: #f04b23;
+   color: #fff;
+   font-family: "Modern Cybertronic", Arial, sans-serif;
+   font-size: 0.85rem;
+   text-decoration: none;
+   transition: transform 180ms ease, background-color 180ms ease;
+}
+
+.game-header .game-menu a:hover,
+.game-header .game-menu a:focus-visible {
+   opacity: 1;
+   transform: scale(1.1);
+   font-family: "Courier New", Courier, monospace;
+}
+
+.game-header .game-menu a[aria-current="page"] {
+   outline: 2px solid #fff;
+   outline-offset: 2px;
+   text-decoration: none;
+}
+
+.site-footer {
+   padding: 3rem 7rem 1.25rem;
+   color: #fff;
+   background: #101010;
+   border-top: 3px solid #f04b23;
+}
+
+.footer-main {
+   display: flex;
+   align-items: flex-start;
+   justify-content: space-between;
+   gap: 2rem;
+   padding-bottom: 2.5rem;
+}
+
+.footer-brand {
+   max-width: 340px;
+}
+
+.footer-logo {
+   color: #f04b23;
+   font-size: 1.5rem;
+   font-weight: 800;
+   letter-spacing: 0.08em;
+   text-decoration: none;
+}
+
+.footer-brand p {
+   margin-top: 0.75rem;
+   color: #fff;
+   font-size: 1rem;
+   line-height: 1.6;
+}
+
+.footer-brand .lati {
+   color: #f04b23;
+   font-family: "Modern Cybertronic", sans-serif;
+}
+
+.footer-brand .lati:hover {
+   color: #ff8a66;
+   font-family: "Courier New", Courier, monospace;
+}
+
+.footer-nav {
+   display: grid;
+   gap: 0.75rem;
+}
+
+.footer-nav a,
+.footer-top {
+   color: #fff;
+   font-size: 0.95rem;
+   text-decoration: none;
+}
+
+.footer-nav a:hover,
+.footer-top:hover {
+   color: #f04b23;
+}
+
+.footer-top span {
+   color: #f04b23;
+   font-size: 1.2rem;
+}
+
+.footer-bottom {
+   display: flex;
+   justify-content: space-between;
+   gap: 1rem;
+   padding-top: 1rem;
+   border-top: 1px solid #393939;
+   color: #fff;
+   font-size: 0.75rem;
+   letter-spacing: 0.06em;
+}
+
+@media (max-width: 700px) {
+   .game-header {
+      padding: 1.25rem 0;
+   }
+
+   .game-nav {
+      flex-direction: column;
+      gap: 1rem;
+   }
+
+   .game-menu {
+      justify-content: center;
+      gap: 0.5rem;
+   }
+
+   .game-header .game-menu a {
+      padding: 0.55rem 0.7rem;
+      font-size: 0.75rem;
+   }
+
+   .site-footer {
+      padding: 2.5rem 1.5rem 1rem;
+   }
+
+   .footer-main,
+   .footer-bottom {
+      flex-direction: column;
+      gap: 1rem;
+   }
+}
+
+.game-search-area {
+   width: min(100% - 2rem, 1200px);
+   margin: 0 auto;
+   padding: clamp(2.5rem, 6vw, 5rem) 0;
+   color: #fff;
+}
+
+.game-kicker,
+.game-card__eyebrow {
+   margin: 0 0 0.75rem;
+   color: #fff;
+   font-family: "Courier New", Courier, monospace;
+   font-size: 0.8rem;
+   font-weight: 700;
+   letter-spacing: 0.16em;
+   text-transform: uppercase;
+}
+
+.game-page-title {
+   margin: 0;
+   color: #fff;
+   font-family: "Modern Cybertronic", "Courier New", monospace;
+   font-size: clamp(2rem, 6vw, 4.5rem);
+   line-height: 1.1;
+   text-transform: uppercase;
+}
+
+.game-page-title:hover {
+   font-family: inherit;
+}
+
+.game-intro {
+   max-width: 46rem;
+   margin: 1rem 0 2rem;
+   color: #fff;
+   font-size: 1.05rem;
+   line-height: 1.65;
+}
+
+.game-search {
+   max-width: 36rem;
+   margin-bottom: 2rem;
+}
+
+.game-search-label {
+   font-family: "Courier New", Courier, monospace;
+   letter-spacing: 0.06em;
+   text-transform: uppercase;
+}
+
+.game-search input {
+   border-color: #b8141b;
+   border-radius: 0.25rem;
+}
+
+.game-search input:focus-visible {
+   outline-color: #b8141b;
+}
+
+.game-carousel {
+   padding: clamp(1rem, 3vw, 2rem);
+   background: #111;
+   border-top: 4px solid #d71920;
+   color: #f4f2f2;
+   box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 16%);
+}
+
+.game-carousel__controls {
+   display: grid;
+   grid-template-columns: 1fr auto 1fr;
+   align-items: center;
+   gap: 1rem;
+   margin-bottom: 1rem;
+}
+
+.game-carousel__button {
+   justify-self: start;
+   min-height: 2.75rem;
+   padding: 0.65rem 0.9rem;
+   border: 1px solid #d71920;
+   border-radius: 0.2rem;
+   background: #1b1b1b;
+   color: #fff;
+   cursor: pointer;
+   font: 700 0.8rem "Courier New", Courier, monospace;
+}
+
+.game-carousel__button:last-child {
+   justify-self: end;
+}
+
+.game-carousel__button:disabled {
+   cursor: not-allowed;
+   opacity: 0.45;
+}
+
+.game-carousel__button:focus-visible,
+.game-carousel__track:focus-visible,
+.game-sources a:focus-visible {
+   outline: 3px solid #ff7479;
+   outline-offset: 3px;
+}
+
+.game-carousel__status {
+   margin: 0;
+   color: #ff6268;
+   font: 700 0.8rem "Courier New", Courier, monospace;
+   letter-spacing: 0.08em;
+}
+
+.game-carousel__track {
+   display: flex;
+   overflow-x: auto;
+   scroll-behavior: smooth;
+   scroll-snap-type: x mandatory;
+   scrollbar-width: none;
+   -ms-overflow-style: none;
+}
+
+.game-carousel__track::-webkit-scrollbar {
+   display: none;
+}
+
+.game-card {
+   display: grid;
+   width: 100%;
+   min-width: 100%;
+   grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+   align-items: center;
+   gap: clamp(1.5rem, 4vw, 3.5rem);
+   padding: clamp(0.25rem, 1vw, 0.75rem);
+   scroll-snap-align: start;
+}
+
+.game-card__video {
+   width: 100%;
+   overflow: hidden;
+   aspect-ratio: 16 / 9;
+   background: #050505;
+   border: 1px solid #4d4d4d;
+}
+
+.game-card__video iframe {
+   display: block;
+   width: 100%;
+   height: 100%;
+   border: 0;
+}
+
+.game-card__details h2 {
+   margin: 0 0 1rem;
+   color: #fff;
+   font-family: "Modern Cybertronic", "Courier New", monospace;
+   font-size: clamp(1.45rem, 3vw, 2.4rem);
+   line-height: 1.2;
+}
+
+.game-card__details h2:hover {
+   font-family: inherit;
+}
+
+.game-card__summary {
+   margin: 0 0 1.25rem;
+   color: #d3d3d3;
+   line-height: 1.65;
+}
+
+.game-facts {
+   display: grid;
+   gap: 0;
+   margin: 0;
+}
+
+.game-facts > div {
+   display: grid;
+   grid-template-columns: minmax(7.5rem, 0.65fr) minmax(0, 1.35fr);
+   gap: 0.75rem;
+   padding: 0.75rem 0;
+   border-top: 1px solid #393939;
+}
+
+.game-facts dt {
+   color: #ff7479;
+   font: 700 0.75rem/1.5 "Courier New", Courier, monospace;
+   text-transform: uppercase;
+}
+
+.game-facts dd {
+   margin: 0;
+   color: #e5e5e5;
+   font-size: 0.9rem;
+   line-height: 1.55;
+}
+
+.game-status {
+   display: inline-block;
+   margin-bottom: 0.2rem;
+   padding: 0.15rem 0.45rem;
+   border: 1px solid #ff7479;
+   color: #ffb6b9;
+   font-size: 0.75rem;
+   font-weight: 700;
+}
+
+.game-sources {
+   margin-top: 1rem;
+   color: #d3d3d3;
+   font-size: 0.82rem;
+   line-height: 1.6;
+}
+
+.game-sources summary {
+   width: fit-content;
+   color: #ff7479;
+   cursor: pointer;
+   font-family: "Courier New", Courier, monospace;
+   font-weight: 700;
+}
+
+.game-sources ul {
+   display: grid;
+   gap: 0.4rem;
+   padding-left: 1.25rem;
+}
+
+.game-sources a {
+   color: #fff;
+   text-underline-offset: 0.2em;
+}
+
+.game-sources p {
+   margin: 0.75rem 0 0;
+   color: #aaa;
+}
+
+.game-empty {
+   width: 100%;
+   padding: 3rem 1rem;
+   color: #f4f2f2;
+   text-align: center;
+}
+
+[hidden] {
+   display: none !important;
+}
+
+@media (max-width: 850px) {
+   .game-card {
+      grid-template-columns: minmax(0, 1fr);
+   }
+}
+
+@media (max-width: 520px) {
+   .game-search-area {
+      width: min(100% - 1.25rem, 1200px);
+   }
+
+   .game-carousel {
+      padding: 0.75rem;
+   }
+
+   .game-card {
+      gap: 1.25rem;
+      padding: 0.25rem;
+   }
+
+   .game-facts > div {
+      grid-template-columns: 1fr;
+      gap: 0.25rem;
+   }
+
+   .game-carousel__button {
+      padding: 0.55rem 0.6rem;
+      font-size: 0.7rem;
+   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+   body {
+      animation: none;
+      background-position: 0 0, 0% 50%;
+   }
+
+   .game-carousel__track {
+      scroll-behavior: auto;
    }
 }

@@ -2,42 +2,56 @@ const servants = [
     {
         name: "Galvatron",
         accent: "#ff3b4d",
+        videoId: "VnpGZ-zsS9s",
+        image: "https://i.pinimg.com/474x/20/89/88/2089889ad7d2a6f78dcfcd91b05eec0d.jpg",
         description: "Reforgé par Unicron à partir de Megatron, Galvatron devient son commandant et mène ses armées. Sa loyauté est souvent mise à l'épreuve par son ambition et sa volonté de régner.",
         abilities: ["Puissance de feu dévastatrice", "Commandement des forces de Unicron", "Grande résistance au combat"],
     },
     {
         name: "Cyclonus",
         accent: "#a77bff",
+        videoId: "OBemXsxoOys",
+        image: "https://i.pinimg.com/474x/e6/e5/c3/e6e5c36363b9b38d5793f815344e7f98.jpg",
         description: "Créé par Unicron pour servir Galvatron, Cyclonus est un guerrier discipliné et un pilote d'élite. Il reste l'un des lieutenants les plus fidèles de son maître.",
         abilities: ["Transformation en intercepteur", "Pilotage et combat aérien", "Stratégie militaire"],
     },
     {
         name: "Scourge",
         accent: "#48c9d8",
+        videoId: "kMhI0UcNSKw",
+        image: "https://i.pinimg.com/474x/6d/81/0d/6d810dd6c8be7023bcd00d823ce4276b.jpg",
         description: "Unicron transforme Scourge en chasseur et lui confie le commandement des Sweeps. Il traque les ennemis de son maître avec une détermination implacable.",
         abilities: ["Transformation en vaisseau de combat", "Commandement des Sweeps", "Pistage de ses cibles"],
     },
     {
         name: "Sideways",
         accent: "#e43d8b",
+        videoId: "rSSNWorxiMQ",
+        image: "https://i.pinimg.com/474x/20/34/b9/2034b91af1f10210d745f261edae38d1.jpg",
         description: "Dans Transformers: Armada, Sideways sert Unicron en attisant le conflit entre les Autobots et les Decepticons. Maître des intrigues, il dissimule ses véritables intentions.",
         abilities: ["Manipulation et tromperie", "Changement d'allégeance apparent", "Combat avec ses deux modes alternatifs"],
     },
     {
         name: "Nemesis Prime",
         accent: "#8c2638",
+        videoId: "V8xGC42Dv6I",
+        image: "https://i.pinimg.com/474x/01/c9/8c/01c98c4b095bbb1fca2ffd093b45e7a5.jpg",
         description: "Dans plusieurs récits, Nemesis Prime est une version corrompue ou un double maléfique d'Optimus Prime, parfois créé ou contrôlé par Unicron.",
         abilities: ["Force comparable à celle d'Optimus Prime", "Arsenal de combat lourd", "Résistance et endurance élevées"],
     },
     {
         name: "Thunderwing",
         accent: "#d39448",
+        videoId: "-0DvOuxstgw",
+        image: "https://i.pinimg.com/474x/af/8b/82/af8b82148c0e260f40815802eadc28db.jpg",
         description: "Guerrier ambitieux et extrêmement puissant, Thunderwing est associé aux machinations d'Unicron dans certains récits des comics Transformers. Son pouvoir le rend aussi dangereux pour ses alliés que pour ses ennemis.",
         abilities: ["Puissance de combat exceptionnelle", "Armure et résistance renforcées", "Grande ambition stratégique"],
     },
     {
         name: "Bludgeon",
         accent: "#66b879",
+        videoId: "X3jSbuzvSmk",
+        image: "https://i.pinimg.com/474x/42/a4/7e/42a47e39d0f985fc41d420993fd98234.jpg",
         description: "Bludgeon est un redoutable maître du combat et un guerrier mystique. Son rôle auprès d'Unicron varie selon les continuités, où il peut être entraîné dans les conflits liés au Chaos Bringer.",
         abilities: ["Maîtrise des arts martiaux cybertroniens", "Expertise au sabre", "Tacticien aguerri"],
     },
@@ -51,6 +65,8 @@ const detailsButton = document.getElementById("evil-details-button");
 const detailsDialog = document.getElementById("evil-details-dialog");
 const detailsTitle = document.getElementById("evil-details-title");
 const detailsImage = document.getElementById("evil-details-image");
+const detailsVideo = document.getElementById("evil-details-video");
+const detailsVideoLink = document.getElementById("evil-details-video-link");
 const detailsDescription = document.getElementById("evil-details-description");
 const detailsAbilities = document.getElementById("evil-details-abilities");
 
@@ -63,6 +79,8 @@ if (
     || !(detailsDialog instanceof HTMLDialogElement)
     || !(detailsTitle instanceof HTMLElement)
     || !(detailsImage instanceof HTMLElement)
+    || !(detailsVideo instanceof HTMLIFrameElement)
+    || !(detailsVideoLink instanceof HTMLAnchorElement)
     || !(detailsDescription instanceof HTMLElement)
     || !(detailsAbilities instanceof HTMLElement)
 ) {
@@ -98,12 +116,47 @@ const portrait = (index, accent, instance = "carousel") => {
     </svg>`;
 };
 
+    const setCharacterPortrait = (container, character) => {
+        const image = document.createElement("img");
+        image.className = "evil-details-photo";
+        image.src = character.image;
+        image.alt = `Image de ${character.name}`;
+        image.loading = "lazy";
+        container.replaceChildren(image);
+    };
+
+const addHoverPhoto = (card, character) => {
+    const showPhoto = () => {
+        if (card.querySelector(".evil-card__photo")) {
+            return;
+        }
+
+        const image = document.createElement("img");
+        image.className = "evil-card__photo";
+        image.src = character.image;
+        image.alt = "";
+        image.setAttribute("aria-hidden", "true");
+        image.loading = "lazy";
+        image.addEventListener("load", () => card.classList.add("has-photo"), { once: true });
+        image.addEventListener("error", () => {
+            console.error(`Impossible de charger l'image de ${character.name}: ${character.image}`);
+            image.remove();
+        }, { once: true });
+        card.insertBefore(image, card.querySelector(".evil-card__name"));
+    };
+
+    card.addEventListener("pointerenter", showPhoto, { once: true });
+    card.addEventListener("focusin", showPhoto, { once: true });
+};
+
 const cards = servants.map((servant, index) => {
     const card = document.createElement("article");
     card.className = "evil-card";
     card.style.setProperty("--evil-accent", servant.accent);
     card.setAttribute("aria-label", `${servant.name}, serviteur ${index + 1} sur ${servants.length}`);
+    card.tabIndex = 0;
     card.innerHTML = `${portrait(index, servant.accent)}<h3 class="evil-card__name">${servant.name}</h3>`;
+    addHoverPhoto(card, servant);
     carousel.append(card);
     return card;
 });
@@ -142,7 +195,11 @@ detailsButton.addEventListener("click", () => {
     const servant = servants[currentIndex];
     detailsTitle.textContent = servant.name;
     detailsImage.style.setProperty("--evil-accent", servant.accent);
-    detailsImage.innerHTML = portrait(currentIndex, servant.accent, "details");
+    setCharacterPortrait(detailsImage, servant);
+    detailsVideo.src = `https://www.youtube-nocookie.com/embed/${servant.videoId}`;
+    detailsVideo.title = `Vidéo sur ${servant.name}`;
+    detailsVideoLink.href = `https://www.youtube.com/watch?v=${servant.videoId}`;
+    detailsVideoLink.textContent = `Voir la vidéo sur YouTube — ${servant.name}`;
     detailsDescription.textContent = servant.description;
     detailsAbilities.replaceChildren(
         ...servant.abilities.map((ability) => {
@@ -156,6 +213,9 @@ detailsButton.addEventListener("click", () => {
 
 detailsDialog.querySelectorAll("[data-evil-dialog-close]").forEach((button) => {
     button.addEventListener("click", () => detailsDialog.close());
+});
+detailsDialog.addEventListener("close", () => {
+    detailsVideo.src = "about:blank";
 });
 
 showServant(currentIndex);

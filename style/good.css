@@ -73,17 +73,20 @@ body {
 
 header{
     padding: 3rem 7rem 1.25rem;
-    background: white;
-    border-bottom: 3px solid rgb(255, 225, 0);
+    color: #e8fbff;
+    background:
+        radial-gradient(ellipse at 78% 0%, rgb(0 203 220 / 13%), transparent 42%),
+        linear-gradient(160deg, #0d0e0e, #080910 58%, #100918);
+    border-bottom: 2px solid #48e4d2;
     padding: 2rem 0;
-
+    box-shadow: 0 8px 28px rgb(0 0 0 / 24%);
 }
 .logo{
     position: relative;
     display: inline-block;
     font-family: "Modern Cybertronic", sans-serif;
     font-size: 50px;
-    color: rgb(238, 255, 0);
+    color: #48e4d2;
     transform-origin: left center;
     transition: transform 250ms ease, text-shadow 250ms ease;
 }
@@ -105,7 +108,8 @@ header{
 .logo:focus-visible {
     font-family: 'Courier New', Courier, monospace;
     transform: scale(1.05);
-    text-shadow: 0 0 12px rgba(0, 170, 255, 0.7);
+    color: #fff;
+    text-shadow: 0 0 12px #48e4d2, 0 0 28px rgb(155 0 221 / 55%);
 }
 
 .logo:hover::after,
@@ -126,24 +130,26 @@ nav{
     align-items: center;
 }
 a{
-    color: rgba(0, 170, 255, 0.7);
+    color: #8cecff;
     text-decoration: none;
 }
 .h{
-
-    background-color:  rgb(238, 255, 0);
-    color:rgba(0, 170, 255, 0.7);
+    padding: 0.45rem 0.8rem;
+    border: 1px solid rgb(72 228 210 / 55%);
+    background: linear-gradient(135deg, rgb(72 228 210 / 12%), rgb(155 0 221 / 12%));
+    color: #dffff8;
     font-size: 25px;
-    border: none;
     border-radius: 1rem;
     font-family: "Modern Cybertronic", sans-serif;
     cursor: pointer;
-    transition: transform 0.3s ease;
+    transition: transform 0.3s ease, color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
 }
 .h:hover{
     transform: scale(1.1);
     font-family: 'Courier New', Courier, monospace;
-
+    color: #fff;
+    border-color: #9b00dd;
+    box-shadow: 0 0 16px rgb(72 228 210 / 28%), 0 0 22px rgb(155 0 221 / 18%);
 }
 
 
@@ -164,9 +170,13 @@ a{
 
 .site-footer {
     padding: 3rem 7rem 1.25rem;
-    color: #04d5ff;
-    background: white;
-    border-top: 3px solid rgb(238, 255, 0) ;
+    color: #e8fbff;
+    background:
+        radial-gradient(ellipse at 12% 100%, rgb(155 0 221 / 13%), transparent 38%),
+        radial-gradient(ellipse at 90% 0%, rgb(0 203 220 / 12%), transparent 42%),
+        linear-gradient(160deg, #0d0e0e, #080910 58%, #100918);
+    border-top: 2px solid #48e4d2;
+    box-shadow: 0 -8px 28px rgb(0 0 0 / 24%);
 }
 
 .footer-main {
@@ -182,15 +192,21 @@ a{
 }
 
 .footer-logo {
-    color: rgb(238, 255, 0);
+    color: #48e4d2;
     font-size: 1.5rem;
     font-weight: 800;
     letter-spacing: 0.08em;
 }
 
+.footer-logo:hover,
+.footer-logo:focus-visible {
+    color: #fff;
+    text-shadow: 0 0 14px #48e4d2, 0 0 24px rgb(155 0 221 / 55%);
+}
+
 .footer-brand p {
     margin-top: 0.75rem;
-    color: rgba(0, 170, 255, 0.7);
+    color: #c9dce6;
     font-size: 1rem;
     line-height: 1.6;
 }
@@ -202,17 +218,21 @@ a{
 
 .footer-nav a,
 .footer-top {
-    color: #00a2ff;
+    color: #8cecff;
     font-size: 0.95rem;
+    transition: color 180ms ease, text-shadow 180ms ease;
 }
 
 .footer-nav a:hover,
-.footer-top:hover {
-    color: rgb(238, 255, 0);
+.footer-nav a:focus-visible,
+.footer-top:hover,
+.footer-top:focus-visible {
+    color: #fff;
+    text-shadow: 0 0 12px #48e4d2;
 }
 
 .footer-top span {
-    color: rgb(238, 255, 0);
+    color: #48e4d2;
     font-size: 1.2rem;
 }
 
@@ -221,8 +241,8 @@ a{
     justify-content: space-between;
     gap: 1rem;
     padding-top: 1rem;
-    border-top: 1px solid #2151ff;
-    color: #00a2ff;
+    border-top: 1px solid rgb(72 228 210 / 32%);
+    color: #a9c5d1;
     font-size: 0.75rem;
     letter-spacing: 0.06em;
 }
@@ -256,9 +276,84 @@ a{
 
 .lati:hover {
     font-family: 'Courier New', Courier, monospace;
-    color: rgb(213, 130, 144);
+    color: #8cecff;
 }
 
+
+.good-core-region {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background:
+        repeating-linear-gradient(90deg, transparent 0 79px, rgb(72 228 210 / 5%) 80px, transparent 81px),
+        repeating-linear-gradient(0deg, transparent 0 79px, rgb(72 228 210 / 5%) 80px, transparent 81px),
+        radial-gradient(ellipse at 72% 27%, rgb(72 228 210 / 16%), transparent 24%),
+        radial-gradient(ellipse at 28% 68%, rgb(155 0 221 / 14%), transparent 28%),
+        linear-gradient(160deg, #0d0e0e, #020509 55%, #000000);
+}
+
+.good-core-region::before,
+.good-core-region::after {
+    position: absolute;
+    z-index: 0;
+    content: "";
+    pointer-events: none;
+}
+
+.good-core-region::before {
+    top: 42%;
+    left: 50%;
+    width: min(74vw, 820px);
+    aspect-ratio: 1;
+    border: 2px solid #a78bfa;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle,
+            #fff 0 3%,
+            #f0f9ff 4% 10%,
+            #e0f2fe 11% 22%,
+            #bfdbfe 23% 38%,
+            #93c5fd 39% 57%,
+            #60a5fa 58% 100%),
+        repeating-radial-gradient(circle,
+            transparent 0 48px,
+            rgb(196 181 253 / 68%) 49px 51px,
+            transparent 52px 70px),
+        conic-gradient(from 18deg,
+            transparent 0 8%,
+            rgb(167 139 250 / 76%) 9% 12%,
+            transparent 13% 24%,
+            rgb(191 219 254 / 68%) 25% 28%,
+            transparent 29% 43%,
+            rgb(167 139 250 / 62%) 44% 47%,
+            transparent 48% 68%,
+            rgb(191 219 254 / 58%) 69% 72%,
+            transparent 73%);
+    box-shadow:
+        0 0 32px rgb(167 139 250 / 58%),
+        0 0 110px rgb(37 99 235 / 42%),
+        0 0 180px rgb(139 92 246 / 28%);
+    opacity: 0.76;
+    transform: translate(-50%, -50%);
+    animation: primus-main-pulse 4.5s ease-in-out infinite;
+}
+
+.good-core-region::after {
+    top: 42%;
+    left: 50%;
+    width: min(88vw, 1080px);
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgb(72 228 210 / 38%), rgb(155 0 221 / 28%), transparent);
+    box-shadow:
+        0 150px rgb(72 228 210 / 12%),
+        0 -150px rgb(72 228 210 / 12%);
+    transform: translate(-50%, -50%);
+}
+
+.good-core-region > * {
+    position: relative;
+    z-index: 1;
+}
 
 .selection-pers{
     width: 100%;
@@ -266,8 +361,35 @@ a{
     padding: 2rem;
     flex: 1;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: 4rem;
+    position: relative;
+}
+
+.selection-pers .prime-carousel__title,
+.selection-pers .prime-artifacts__title {
+    color: #effffb;
+    text-shadow: 0 0 18px rgb(72 228 210 / 55%);
+}
+
+.selection-pers .successor-carousel__intro,
+.selection-pers .prime-artifacts__intro,
+.selection-pers .prime-carousel__counter,
+.selection-pers .prime-artifacts__counter {
+    color: #c9e5df;
+}
+
+@keyframes primus-main-pulse {
+    0%, 100% {
+        transform: translate(-50%, -50%) scale(0.96);
+        filter: brightness(0.88);
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.04);
+        filter: brightness(1.16);
+    }
 }
 
 .prime-carousel {
@@ -288,6 +410,15 @@ a{
     font-family: 'Courier New', Courier, monospace;
     color: #00cbdc;
 }
+
+.successor-carousel__intro {
+    max-width: 760px;
+    margin: -0.5rem auto 1.5rem;
+    color: #28313d;
+    font: 1rem/1.6 Arial, sans-serif;
+    text-align: center;
+}
+
 .prime-carousel__viewport {
     position: relative;
     height: clamp(330px, 42vw, 420px);
@@ -316,6 +447,11 @@ a{
 .prime-card.is-next {
     z-index: 1;
     opacity: 0.62;
+    pointer-events: auto;
+}
+
+.prime-card.is-current {
+    pointer-events: auto;
 }
 
 .prime-card.is-previous {
@@ -339,6 +475,38 @@ a{
     width: 100%;
     height: calc(100% - 4.5rem);
     background: radial-gradient(ellipse at 50% 35%, color-mix(in srgb, var(--prime-accent) 27%, #10121e), #090c15 68%);
+    transition: opacity 300ms ease, transform 300ms ease, filter 300ms ease;
+}
+
+.prime-card__photo {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: calc(100% - 4.5rem);
+    object-fit: cover;
+    object-position: center top;
+    opacity: 0;
+    transform: scale(1.06);
+    transition: opacity 300ms ease, transform 450ms ease;
+}
+
+.prime-card.has-photo:hover .prime-card__photo,
+.prime-card.has-photo:focus-visible .prime-card__photo {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.prime-card.has-photo:hover .prime-card__portrait,
+.prime-card.has-photo:focus-visible .prime-card__portrait {
+    opacity: 0;
+    filter: blur(4px);
+    transform: scale(0.96);
+}
+
+.prime-card:focus-visible {
+    outline: 3px solid var(--prime-accent);
+    outline-offset: 4px;
 }
 
 .prime-card__name {
@@ -352,6 +520,42 @@ a{
     letter-spacing: 0.04em;
     text-align: center;
     text-shadow: 0 0 12px var(--prime-accent);
+}
+
+.successor-card .prime-card__portrait {
+    height: calc(100% - 7rem);
+}
+
+.successor-card .prime-card__photo {
+    height: calc(100% - 7rem);
+}
+
+.successor-card[aria-label^="Nova Prime"] .prime-card__photo {
+    object-position: center;
+}
+
+.successor-card .prime-card__name {
+    min-height: 3.5rem;
+    padding-bottom: 0.25rem;
+}
+
+.successor-card__tag {
+    display: grid;
+    min-height: 3.5rem;
+    place-items: start center;
+    padding: 0 0.65rem 0.65rem;
+    color: #d7e8f2;
+    font: 0.75rem/1.35 Arial, sans-serif;
+    text-align: center;
+}
+
+.successor-details-allegiance {
+    margin: 1.25rem 0 0;
+    padding: 0.85rem 1rem;
+    border-left: 3px solid #00cbdc;
+    color: #d7e8f2;
+    background: rgb(0 203 220 / 8%);
+    font: 0.95rem/1.6 Arial, sans-serif;
 }
 
 
@@ -461,15 +665,42 @@ a{
     background: #090c15;
 }
 
-.prime-details-image .prime-card__portrait {
+.prime-details-image .prime-details-photo {
+    display: block;
     width: 100%;
-    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
 }
 
 .prime-details-description {
     margin: 0;
     color: #e5e9f2;
     font: 1rem/1.7 Arial, sans-serif;
+}
+
+.character-video {
+    display: grid;
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+}
+
+.character-video iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 1px solid #343a4b;
+    border-radius: 0.75rem;
+    background: #090c15;
+}
+
+.character-video a {
+    color: #65f6ff;
+    font: 0.9rem/1.5 Arial, sans-serif;
+}
+
+.character-video a:hover,
+.character-video a:focus-visible {
+    text-decoration: underline;
 }
 
 .prime-details-abilities {
@@ -525,6 +756,13 @@ a{
     .selection-pers {
         min-height: 500px;
         padding: 1.5rem 0;
+        gap: 3rem;
+    }
+
+    .good-core-region::before {
+        top: 38%;
+        width: 520px;
+        opacity: 0.58;
     }
 
     .prime-carousel__viewport {
@@ -535,6 +773,14 @@ a{
         width: 58%;
     }
 
+    .successor-card .prime-card__portrait {
+        height: calc(100% - 7rem);
+    }
+
+    .successor-card .prime-card__photo {
+        height: calc(100% - 7rem);
+    }
+
     .prime-card.is-previous {
         left: 10%;
         transform: translate(-50%, -50%) scale(0.68);
@@ -543,6 +789,12 @@ a{
     .prime-card.is-next {
         left: 90%;
         transform: translate(-50%, -50%) scale(0.68);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .good-core-region::before {
+        animation: none;
     }
 
     .prime-carousel__controls {
@@ -580,6 +832,8 @@ a{
 
 @media (prefers-reduced-motion: reduce) {
     .prime-card,
+    .prime-card__portrait,
+    .prime-card__photo,
     .prime-carousel__button {
         transition: none;
     }

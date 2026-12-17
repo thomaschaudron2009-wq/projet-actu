@@ -74,25 +74,31 @@ a{
     color: white;
     text-decoration: none;
 }
-.h{
+.h{ display: flex;
+    align-items: center;
+    gap: 2rem;
+    list-style-type: none;
+    margin: 0;
+    padding: 0.5rem 1rem;
 
-    background-color:  red;
-    color:white;
-    border: none;
-    font-family: "Modern Cybertronic", sans-serif;
-    cursor: pointer;
-    transition: transform 0.3s ease;
+    
 }
-.h:hover{
+.h li a:hover{
     transform: scale(1.1);
     font-family: 'Courier New', Courier, monospace;
 
 }
-.menu > .link{
-    display: flex;
-    align-items: center;
-    gap: 2rem;
-    list-style-type: none;
+
+.h li a{
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background-color:  red;
+    color:white;
+    border-radius: 7px;
+    font-family: "Modern Cybertronic", sans-serif;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+
 }
 
 main .hero-section{
@@ -161,6 +167,145 @@ p{
     color: red; 
 }
 
+.activities-section {
+    padding: 3rem 7rem;
+    background: linear-gradient(120deg, #090b16 0%, #1b1426 48%, #3c111c 100%);
+    text-align: center;
+}
+
+.activities-section__content {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.activities-section__title {
+    margin-bottom: 2rem;
+    color: #ffffff;
+    font-size: clamp(1.75rem, 4vw, 3rem);
+}
+
+.activities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+}
+
+.activity-card {
+    position: relative;
+    min-height: 320px;
+    padding: 2.25rem 1.75rem;
+    overflow: hidden;
+    --card-accent: var(--activity-accent);
+    border: 1px solid rgb(255 255 255 / 18%);
+    border-top: 3px solid var(--card-accent);
+    border-radius: 16px;
+    background: linear-gradient(145deg, rgb(35 35 35 / 95%), rgb(15 15 15 / 95%));
+    box-shadow: 0 12px 28px rgb(0 0 0 / 28%);
+    text-align: left;
+    transition: transform 250ms ease, border-color 250ms ease, box-shadow 250ms ease;
+}
+
+.activity-card--quiz {
+    --activity-accent: #45a5e5;
+    --activity-accent-soft: rgb(69 165 229 / 14%);
+    --activity-text: #ffffff;
+}
+
+.activity-card--quote {
+    --activity-accent: #ef5547;
+    --activity-accent-soft: rgb(239 85 71 / 14%);
+    --activity-text: #ffffff;
+}
+
+.activity-card--character {
+    --activity-accent: #d7a550;
+    --activity-accent-soft: rgb(215 165 80 / 14%);
+    --activity-text: #101827;
+}
+
+.activity-card--music {
+    --activity-accent: #f0833b;
+    --activity-accent-soft: rgb(240 131 59 / 16%);
+    --activity-text: #ffffff;
+}
+
+.cart:hover,
+.carte:hover,
+.activity-card:hover {
+    border-color: var(--card-accent);
+    box-shadow: 0 18px 35px rgb(0 0 0 / 35%), 0 0 24px var(--activity-accent-soft, rgb(215 25 32 / 14%));
+    transform: translateY(-8px);
+}
+
+.cart:focus-within,
+.carte:focus-within,
+.activity-card:focus-within {
+    border-color: var(--card-accent);
+    box-shadow: 0 0 0 3px var(--activity-accent-soft, rgb(215 25 32 / 20%));
+}
+
+.cart:active,
+.carte:active,
+.activity-card:active {
+    transform: translateY(1px) scale(0.99);
+}
+
+.activity-card__number {
+    display: block;
+    margin-bottom: 3.5rem;
+    color: var(--activity-accent);
+    font-family: "Modern Cybertronic", sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.12em;
+}
+
+.activity-card h3 {
+    margin-bottom: 1rem;
+    color: #f4f2f2;
+    font-family: "Modern Cybertronic", sans-serif;
+    font-size: clamp(1.35rem, 2vw, 2rem);
+}
+
+.activity-card:hover .activity-card__number,
+.activity-card:hover h3,
+.activity-card:hover .activity-card__action {
+    font-family: "Courier New", Courier, monospace;
+}
+
+.activity-card p {
+    min-height: 72px;
+    color: #bdbaba;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.activity-card__action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 130px;
+    margin-top: 1.5rem;
+    padding: 0.7rem 1rem;
+    border: 1px solid var(--activity-accent);
+    border-radius: 5px;
+    color: var(--activity-text);
+    background: var(--activity-accent);
+    font-family: "Modern Cybertronic", sans-serif;
+    font-size: 0.85rem;
+    transition: background 200ms ease, color 200ms ease, transform 200ms ease;
+}
+
+.activity-card__action:hover {
+    background: #f4f2f2;
+    color: var(--activity-accent);
+    transform: scale(1.04);
+}
+
+.activity-card__action:active {
+    box-shadow: inset 0 2px 6px rgb(0 0 0 / 28%);
+    transform: translateY(2px) scale(0.97);
+}
+
 .des {
     color: #2c3e50; 
     font-size: 18px;
@@ -178,7 +323,7 @@ p{
 /* section catégories */
 
 .catégories{
-    padding: 0 7rem;
+    padding: 0 clamp(1rem, 7vw, 7rem);
     justify-content: space-between;
     margin-top: 2rem;
 }
@@ -192,50 +337,75 @@ p{
 }
 .cartes-conteneur{
     display: flex;
-    gap: 20px;
+    gap: 1.25rem;
     overflow-x: auto;
     scroll-behavior: smooth;
-    padding-bottom: 1rem;
+    padding: 0.5rem 0.25rem 1.25rem;
 }
 
 .cartes-conteneur::-webkit-scrollbar{
     display: none;
 }
 
-.carte{
-    min-width: 350px;
-    min-height: 400px;
+.cart,
+.carte {
+    --card-accent: #d71920;
+    flex: 0 0 clamp(250px, 31vw, 350px);
+    min-width: 0;
+    min-height: 390px;
+    padding: 1.25rem;
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / 18%);
+    border-top: 3px solid var(--card-accent);
     border-radius: 16px;
-    padding: 30px;
+    background: linear-gradient(145deg, rgb(35 35 35 / 95%), rgb(15 15 15 / 95%));
+    box-shadow: 0 12px 28px rgb(0 0 0 / 28%);
     text-align: center;
+    transition: transform 250ms ease, border-color 250ms ease, box-shadow 250ms ease;
 }
 
 
+.cart img,
 .carte img{
     width: 100%;
     height: 200px;
     object-fit: cover;
-    border-radius: 8px;
-}
-.carte h3{
-    margin: 10px 0 5px 0;
-    color: red;
-    font-size: 30px;
-
+    border-radius: 10px;
+    transition: transform 250ms ease;
 }
 
-.carte p{
-    font-size: 20px;
-    color:blueviolet;
+.cart:hover img,
+.carte:hover img {
+    transform: scale(1.035);
+}
+
+.cart h3,
+.carte h3 {
+    margin: 0.75rem 0 0.35rem;
+    color: var(--card-accent);
+    font-family: "Modern Cybertronic", sans-serif;
+    font-size: clamp(1.3rem, 2vw, 1.7rem);
+    transition: font-family 200ms ease;
+}
+
+.cart:hover h3,
+.carte:hover h3 {
+    font-family: "Courier New", Courier, monospace;
+}
+
+.cart p,
+.carte p {
+    min-height: 3em;
+    color: #bdbaba;
+    font-size: 1rem;
     line-height: 1.5;
 }
 
 .navigation-boutons{
-    position: absolute;
-    bottom: -1200px;
-    right: 20px;
     display: flex;
     gap: 10px;
+    justify-content: flex-end;
+    margin-top: 1rem;
 }
 
 .btn-navigation{
@@ -245,6 +415,7 @@ p{
     border-radius: 7px;
     cursor: pointer;
     transition: transform 0.3s ease;
+    padding: 0.6rem 1rem;
 }
 .btn-navigation:hover{
     transform: scale(1.1);
@@ -253,7 +424,7 @@ p{
 /* section katégories */
 
 .katégories{
-    padding: 0 7rem;
+    padding: 0 clamp(1rem, 7vw, 7rem);
     justify-content: space-between;
     margin-top: 2rem;
 }
@@ -267,42 +438,14 @@ p{
 }
 .carts-conteneur{
     display: flex;
-    gap: 20px;
+    gap: 1.25rem;
     overflow-x: auto;
     scroll-behavior: smooth;
-    padding-bottom: 1rem;
+    padding: 0.5rem 0.25rem 1.25rem;
 }
 
 .carts-conteneur::-webkit-scrollbar{
     display: none;
-}
-
-.cart{
-    min-width: 450px;
-    min-height: 300px;
-    border-radius: 16px;
-    padding: 30px;
-    text-align: center;
-}
-
-
-.cart img{
-    width: 100%;
-    height: 200px;
-    object-fit: cover;
-    border-radius: 8px;
-}
-.cart h3{
-    margin: 10px 0 5px 0;
-    color: white;
-    font-size: 30px;
-
-}
-
-.cart p{
-    font-size: 20px;
-    color:blueviolet;
-    line-height: 1.5;
 }
 
 /* popup */
@@ -408,6 +551,18 @@ p{
 }
 
 @media (max-width: 700px) {
+    .activities-section {
+        padding: 2rem 1.5rem;
+    }
+
+    .activities-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .activity-card {
+        min-height: 280px;
+    }
+
     .site-footer {
         padding: 2.5rem 1.5rem 1rem;
     }
@@ -423,5 +578,28 @@ p{
     }
 }
 
+@media (prefers-reduced-motion: reduce) {
+    .cart,
+    .carte,
+    .activity-card,
+    .activity-card__action,
+    .cart img,
+    .carte img {
+        transition: none;
+    }
+
+    .cart:hover,
+    .carte:hover,
+    .activity-card:hover,
+    .cart:active,
+    .carte:active,
+    .activity-card:active,
+    .activity-card__action:hover,
+    .activity-card__action:active,
+    .cart:hover img,
+    .carte:hover img {
+        transform: none;
+    }
+}
 
 

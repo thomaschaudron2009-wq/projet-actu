@@ -26,6 +26,95 @@ body {
     background-position: 0% 50%;
   }
 }
+header{
+    padding: 3rem 7rem 1.25rem;
+    color: #f4f2f2;
+    background: #101010;
+    border-bottom: 3px solid #d71920;
+    padding: 2rem 0;
+
+}
+.lati{
+        font-family: "Modern Cybertronic", sans-serif;
+
+}
+.lati:hover{
+     font-family: 'Courier New', Courier, monospace;
+     color: pink;
+
+}
+
+.logo{
+    position: relative;
+    display: inline-block;
+    font-family: "Modern Cybertronic", sans-serif;
+    font-size: 50px;
+    color: red;
+    transform-origin: left center;
+    transition: transform 250ms ease, text-shadow 250ms ease;
+}
+
+.logo::after {
+    position: absolute;
+    right: 0;
+    bottom: -0.15em;
+    left: 0;
+    height: 2px;
+    background: currentColor;
+    content: "";
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 250ms ease;
+}
+
+.logo:hover,
+.logo:focus-visible {
+    font-family: 'Courier New', Courier, monospace;
+    transform: scale(1.05);
+    text-shadow: 0 0 12px rgb(255 0 0/ 70%);
+}
+
+.logo:hover::after,
+.logo:focus-visible::after {
+    transform: scaleX(1);
+}
+
+nav{
+    padding: 0 7rem;
+    display: flex;
+    justify-content:space-between;
+    align-items: center;
+}
+a{
+    color: white;
+    text-decoration: none;
+}
+.h{ display: flex;
+    align-items: center;
+    gap: 2rem;
+    list-style-type: none;
+    margin: 0;
+    padding: 0.5rem 1rem;
+
+    
+}
+.h li a:hover{
+    transform: scale(1.1);
+    font-family: 'Courier New', Courier, monospace;
+
+}
+
+.h li a{
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background-color:  red;
+    color:white;
+    border-radius: 7px;
+    font-family: "Modern Cybertronic", sans-serif;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+
+}
 /* intro */
 .site-intro {
     position: fixed;

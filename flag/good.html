@@ -5,11 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../style/good.css">
     <link rel="stylesheet" href="../style/cosmic-carousel.css">
+    <link rel="stylesheet" href="../style/prime-artifacts.css">
+    <link rel="stylesheet" href="../style/site-nav.css">
     <script src="../js/good-carousel.js" defer></script>
     <script src="../js/cosmic-carousel.js" defer></script>
+    <script src="../js/prime-artifacts.js" defer></script>
     <title>Les héros - Transformers</title>
 </head>
-<body>
+<body class="theme-good">
     <div class="site-intro" aria-hidden="true">
         <div class="intro-sun"></div>
         <div class="intro-content">
@@ -18,22 +21,21 @@
             <span class="intro-horizon"></span>
         </div>
     </div>
-    <header>
+    <header class="site-nav-header">
         <nav>
-            <div class="tr">
-            <h1 href="" class="logo"> TRANSFROMERS</h1>
-            <audio src="../music/slogan.mp3" preload="auto"></audio>
-            </div>
-            <div class="menu">
-                <ul class="link">
-                    <li><a href="../flag/Evils.html"><button class="h">TO THE DARK</button></a></li>
-                    <li><a href="../index.html"><button href="" class="h">Accueil</button></a></li>
-                    <li><a href="#footer"><button  class="h">Contacts</button></a></li>
-                </ul>
-            </div>
+            <a class="logo" href="../index.html">TRANSFORMERS</a>
+            <ul class="h" >
+                <li><a href="../index.html" aria-current="page">Accueil</a></li>
+                <li><a href="../index.html#activites">Activités</a></li>
+                <li><a href="../index.html#flagr">Médias</a></li>
+                <li><a href="../index.html#flag">Factions</a></li>
+                <li><a href="../index.html#footer">Contacts</a></li>
+            </ul>
         </nav>
     </header>
 
+
+    <div class="good-core-region">
     <section class="cosmic-carousel" aria-label="Primus">
         <div class="cosmic-carousel__stage" id="cosmic-carousel" data-figure="primus">
             <div class="cosmic-carousel__controls">
@@ -76,7 +78,35 @@
                 <button class="prime-carousel__button prime-carousel__details" id="prime-details-button" type="button" aria-haspopup="dialog" aria-controls="prime-details-dialog">En savoir plus</button>
             </div>
         </section>
+
+        <section class="prime-artifacts" aria-labelledby="prime-artifacts-title">
+            <h2 class="prime-artifacts__title" id="prime-artifacts-title">LES ARTEFACTS DES PRIMES ET DE PRIMUS</h2>
+            <p class="prime-artifacts__intro">Les douze artefacts des Primes, ainsi que d’autres reliques et sources de pouvoir liées à Primus. Les noms et les liens varient selon les continuités.</p>
+            <div class="prime-artifacts__stage" id="prime-artifacts-carousel" role="group" aria-label="Navigation des artefacts" aria-roledescription="carrousel">
+                <div class="prime-artifacts__controls">
+                    <button class="prime-artifacts__button prime-artifacts__previous" type="button" aria-label="Afficher l’artefact précédent"><span aria-hidden="true">&larr;</span></button>
+                    <button class="prime-artifacts__button prime-artifacts__next" type="button" aria-label="Afficher l’artefact suivant"><span aria-hidden="true">&rarr;</span></button>
+                </div>
+            </div>
+            <p class="prime-artifacts__counter" id="prime-artifacts-counter" aria-live="polite" aria-atomic="true"></p>
+        </section>
+
+        <section class="prime-carousel successor-carousel" aria-label="Successeurs et figures liées aux Primes">
+            <h2 class="prime-carousel__title">HÉRITIERS DU TITRE ET FIGURES INDÉPENDANTES</h2>
+            <p class="successor-carousel__intro">Les détenteurs du titre Prime et les figures indépendantes liées à Primus varient selon les continuités. Leur statut est indiqué pour chacun.</p>
+            <div class="prime-carousel__viewport" id="successor-carousel">
+                <div class="prime-carousel__controls successor-carousel__controls">
+                    <button class="prime-carousel__button successor-carousel__previous" type="button" aria-label="Afficher le personnage précédent"><span aria-hidden="true">&larr;</span></button>
+                    <button class="prime-carousel__button successor-carousel__next" type="button" aria-label="Afficher le personnage suivant"><span aria-hidden="true">&rarr;</span></button>
+                </div>
+            </div>
+            <p class="prime-carousel__counter" id="successor-counter" aria-live="polite" aria-atomic="true"></p>
+            <div class="prime-carousel__actions">
+                <button class="prime-carousel__button" id="successor-details-button" type="button" aria-haspopup="dialog" aria-controls="successor-details-dialog">En savoir plus</button>
+            </div>
+        </section>
     </main>
+    </div>
 
     <dialog class="prime-details-dialog" id="prime-details-dialog" aria-labelledby="prime-details-title">
         <div class="prime-details-header">
@@ -88,6 +118,10 @@
                 <div class="prime-details-image" id="prime-details-image"></div>
                 <p class="prime-details-description" id="prime-details-description"></p>
             </div>
+            <div class="character-video">
+                <iframe id="prime-details-video" title="Vidéo sur le Prime sélectionné" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <a id="prime-details-video-link" target="_blank" rel="noopener noreferrer"></a>
+            </div>
             <section class="prime-details-abilities" aria-labelledby="prime-details-abilities-title">
                 <h3 id="prime-details-abilities-title">Capacités</h3>
                 <ul id="prime-details-abilities"></ul>
@@ -95,6 +129,31 @@
         </div>
         <div class="prime-details-footer">
             <button class="prime-carousel__button" type="button" data-prime-dialog-close>Fermer</button>
+        </div>
+    </dialog>
+
+    <dialog class="prime-details-dialog" id="successor-details-dialog" aria-labelledby="successor-details-title">
+        <div class="prime-details-header">
+            <h2 class="prime-details-title" id="successor-details-title"></h2>
+            <button class="prime-details-close" type="button" data-successor-dialog-close aria-label="Fermer">&times;</button>
+        </div>
+        <div class="prime-details-body">
+            <div class="prime-details-summary">
+                <div class="prime-details-image" id="successor-details-image"></div>
+                <p class="prime-details-description" id="successor-details-description"></p>
+            </div>
+            <div class="character-video">
+                <iframe id="successor-details-video" title="Vidéo sur le personnage sélectionné" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <a id="successor-details-video-link" target="_blank" rel="noopener noreferrer"></a>
+            </div>
+            <p class="successor-details-allegiance" id="successor-details-allegiance"></p>
+            <section class="prime-details-abilities" aria-labelledby="successor-details-abilities-title">
+                <h3 id="successor-details-abilities-title">Capacités</h3>
+                <ul id="successor-details-abilities"></ul>
+            </section>
+        </div>
+        <div class="prime-details-footer">
+            <button class="prime-carousel__button" type="button" data-successor-dialog-close>Fermer</button>
         </div>
     </dialog>
 
@@ -114,10 +173,11 @@
                 <a href="../index.html#factions">Les factions</a>
                 <a href="../transition/ensavoirplus.html">En savoir plus</a>
             </nav>
-            <a class="footer-top" href="#">Retour en haut <span aria-hidden="true">↑</span></a>
+            <a class="footer-top" href="#main">Retour en haut <span aria-hidden="true">↑</span></a>
+            <a class="footer-rival" href="./Evils.html">Face the fallen <span aria-hidden="true">➔</span></a>
         </div>
         <div class="footer-bottom">
-            <span>&copy;  TRANSFORMERS — MORE THAN MEETS THE EYE - Tous droits réservés. - Dernière mise à jour le 29/11/2026</span>
+            <span>&copy;  TRANSFORMERS — MORE THAN MEETS THE EYE - Tous droits réservés. - Dernière mise à jour le 06/12/2026</span>
             <span>Site fan non officiel</span>
         </div>
     </footer>

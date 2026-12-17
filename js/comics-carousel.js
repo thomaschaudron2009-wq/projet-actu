@@ -57,3 +57,31 @@ if (carousel instanceof HTMLElement) {
         startAutoAdvance();
     }
 }
+
+document.querySelectorAll('[data-bs-toggle="dialog"]').forEach((trigger) => {
+    const target = trigger.getAttribute("data-bs-target");
+    const dialog = target ? document.querySelector(target) : null;
+
+    if (dialog instanceof HTMLDialogElement) {
+        trigger.addEventListener("click", () => {
+            dialog.showModal();
+        });
+    }
+});
+
+document.querySelectorAll('[data-bs-dismiss="dialog"]').forEach((button) => {
+    button.addEventListener("click", () => {
+        const dialog = button.closest("dialog");
+        if (dialog instanceof HTMLDialogElement) {
+            dialog.close();
+        }
+    });
+});
+
+document.querySelectorAll("dialog.dialog-fullscreen").forEach((dialog) => {
+    dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) {
+            dialog.close();
+        }
+    });
+});

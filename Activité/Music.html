@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#100b08">
+    <title>Find the music | Transformers</title>
+    <link rel="stylesheet" href="../style/Music.css">
+    <link rel="stylesheet" href="../style/activity-intro.css">
+</head>
+<body class="music-page">
+    <div class="site-intro activity-intro activity-intro--maximals" aria-hidden="true">
+        <span class="activity-intro__crest"></span>
+        <span class="activity-intro__scan"></span>
+        <div class="activity-intro__content">
+            <img class="activity-intro__logo activity-intro__logo--maximals" src="https://i.pinimg.com/1200x/79/83/45/7983457e6c6c216302fc58cdc3c73f5a.jpg" alt="">
+            <p class="activity-intro__label">ACTIVITÉ 04 · PEUPLE MAXIMAL</p>
+            <h1>MAXIMALS</h1>
+            <span class="activity-intro__rule"></span>
+            <p class="activity-intro__caption">SIGNAL AUDIO CAPTÉ · TRANSMISSION EN COURS</p>
+        </div>
+    </div>
+    <header class="music-header">
+        <a class="music-logo" href="../index.html" aria-label="Retour à l'accueil Transformers">TRANSFORMERS</a>
+        <a class="music-home" href="../index.html">Accueil</a>
+    </header>
+
+    <main class="music-main">
+        <a class="music-back" href="../index.html#activites">&larr; Retour aux activités</a>
+
+        <section class="music-game" aria-labelledby="music-title">
+            <div class="music-intro">
+                <p class="music-eyebrow">ACTIVITÉ 04 · TERRITOIRE MAXIMAL</p>
+                <h1 id="music-title">Find the music</h1>
+                <p>Écoute l'extrait et retrouve le titre ainsi que son compositeur parmi les quatre propositions.</p>
+            </div>
+
+            <div class="music-status" aria-label="Progression">
+                <span>PISTE À IDENTIFIER</span>
+                <span>Score : <strong id="music-score">0</strong> / 1</span>
+            </div>
+
+            <section class="music-player" aria-label="Extrait musical">
+                <div class="music-player__heading">
+                    <span class="music-player__signal" aria-hidden="true"></span>
+                    <span>TRANSMISSION AUDIO CAPTÉE</span>
+                </div>
+                <audio id="music-audio" controls preload="metadata">
+                    <source src="../music/OnlyMP3.to - Transformers G1 season 1 intro Ai upscale.mp3" type="audio/mpeg">
+                    Votre navigateur ne prend pas en charge la lecture audio.
+                </audio>
+            </section>
+
+            <fieldset class="music-answers">
+                <legend>Quel est le titre et qui a composé cette musique ?</legend>
+                <div id="music-options" class="music-options"></div>
+            </fieldset>
+
+            <p id="music-feedback" class="music-feedback" aria-live="polite"></p>
+
+            <section id="music-result" class="music-result" aria-labelledby="music-result-title" hidden>
+                <p class="music-eyebrow">MISSION VALIDÉE</p>
+                <h2 id="music-result-title">Bien joué, combattant !</h2>
+                <p id="music-answer"></p>
+                <button id="music-replay" class="music-replay" type="button">Réécouter et rejouer</button>
+            </section>
+        </section>
+    </main>
+
+    <script src="../js/Music.js"></script>
+</body>
+</html>

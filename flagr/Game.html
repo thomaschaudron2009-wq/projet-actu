@@ -4,8 +4,455 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../style/Game.css">
+    <link rel="stylesheet" href="../style/site-nav.css">
     <title>Jeux - Transformers</title>
 </head>
-<body>
+<body id="top" class="theme-game">
+    <header class="site-nav-header">
+        <nav>
+            <a class="logo" href="../index.html">TRANSFORMERS</a>
+            <ul class="h">
+                <li><a href="../index.html" aria-current="page">Accueil</a></li>
+                <li><a href="../index.html#activites">Activités</a></li>
+                <li><a href="../index.html#flagr">Médias</a></li>
+                <li><a href="../index.html#flag">Factions</a></li>
+                <li><a href="../index.html#footer">Contacts</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main class="game-search-area" id="game-search">
+        <p class="game-kicker">Archives de combat · Cybertron</p>
+        <h1 class="game-page-title">Jeux Transformers</h1>
+        <p class="game-intro">Explorez les jeux de l’univers Transformers. Chaque dossier rassemble une bande-annonce, les informations essentielles et ses sources.</p>
+        <label class="game-search">
+            <span class="game-search-label">Rechercher par jeu, année ou plateforme</span>
+            <input id="game-search-input" type="search" placeholder="Ex. Devastation, 2015, PS4..." aria-label="Rechercher par jeu, année ou plateforme">
+        </label>
+
+        <section class="game-carousel" aria-label="Catalogue des jeux Transformers">
+            <div class="game-carousel__controls">
+                <button class="game-carousel__button" type="button" data-game-prev aria-label="Jeu précédent" disabled>← Précédent</button>
+                <p class="game-carousel__status" id="game-carousel-status" aria-live="polite">01 / 01</p>
+                <button class="game-carousel__button" type="button" data-game-next aria-label="Jeu suivant" disabled>Suivant →</button>
+            </div>
+            <div class="game-carousel__track" id="game-carousel-track" aria-label="Faites défiler horizontalement pour parcourir les jeux">
+                <article class="game-card" data-game-card data-search="transformers war for cybertron autobots decepticons high moon studios">
+                    <div class="game-card__video">
+                        <iframe
+                            src="https://www.youtube-nocookie.com/embed/QFZrL0x63c8"
+                            title="Bande-annonce officielle de Transformers: War for Cybertron"
+                            loading="lazy"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+
+                    <div class="game-card__details">
+                        <p class="game-card__eyebrow">Dossier 01 · High Moon Studios</p>
+                        <h2>Transformers: War for Cybertron</h2>
+                        <p class="game-card__summary">Avant leur arrivée sur Terre, Autobots et Decepticons s’affrontent dans une guerre totale sur Cybertron. Jouez les deux campagnes et découvrez les origines du conflit autour de l’Énergon noir.</p>
+
+                        <dl class="game-facts">
+                            <div>
+                                <dt>Date de sortie</dt>
+                                <dd>22 juin 2010 (Amérique du Nord) · 25 juin 2010 (Europe)</dd>
+                            </div>
+                            <div>
+                                <dt>Plateformes</dt>
+                                <dd>PlayStation 3 · Xbox 360 · Windows (PC)</dd>
+                            </div>
+                            <div>
+                                <dt>Prix indicatif</dt>
+                                <dd>Environ 10–30 € d’occasion pour l’édition standard; le prix varie selon la plateforme, l’état et la région.</dd>
+                            </div>
+                            <div>
+                                <dt>Serveurs officiels</dt>
+                                <dd><span class="game-status game-status--offline">Arrêtés en 2020</span> · Les modes multijoueurs officiels ne sont plus disponibles. La campagne solo reste jouable.</dd>
+                            </div>
+                        </dl>
+
+                        <details class="game-sources">
+                            <summary>Sources et vérification</summary>
+                            <ul>
+                                <li><a href="https://www.youtube.com/watch?v=QFZrL0x63c8" target="_blank" rel="noopener noreferrer">Bande-annonce complète — chaîne TransformersGame</a></li>
+                                <li><a href="https://en.wikipedia.org/wiki/Transformers:_War_for_Cybertron" target="_blank" rel="noopener noreferrer">Fiche du jeu — dates, plateformes, histoire et arrêt des serveurs (Wikipedia, avec références)</a></li>
+                                <li><a href="https://www.pricecharting.com/game/xbox-360/transformers-war-for-cybertron" target="_blank" rel="noopener noreferrer">PriceCharting — suivi des prix d’occasion sur Xbox 360</a></li>
+                                <li><a href="https://www.ebay.fr/sch/i.html?_nkw=Transformers+War+for+Cybertron" target="_blank" rel="noopener noreferrer">Annonces d’occasion — eBay France</a></li>
+                            </ul>
+                            <p>Le prix est une estimation indicative du marché de l’occasion, pas un tarif officiel; les annonces et les valeurs évoluent.</p>
+                        </details>
+                    </div>
+                </article>
+                <article class="game-card" data-game-card data-search="fall chute cybertron grimlock dinobots metroplex high moon studios xbox one playstation 4 pc windows">
+                    <div class="game-card__video">
+                        <iframe
+                            src="https://www.youtube-nocookie.com/embed/C3E358n7pcI"
+                            title="Bande-annonce officielle de Transformers: Fall of Cybertron"
+                            loading="lazy"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="game-card__details">
+                        <p class="game-card__eyebrow">Dossier 02 · High Moon Studios</p>
+                        <h2>Transformers: Fall of Cybertron</h2>
+                        <p class="game-card__summary">Dans la suite de War for Cybertron, les Autobots et les Decepticons livrent la bataille finale pour leur planète. Le jeu raconte aussi l’origine de cette version des Dinobots, dont Grimlock.</p>
+                        <dl class="game-facts">
+                            <div><dt>Date de sortie</dt><dd>21 août 2012 (Amérique du Nord) · 24 août (Europe); réédition PS4 et Xbox One en 2016.</dd></div>
+                            <div><dt>Plateformes</dt><dd>Windows (PC) · PlayStation 3 · Xbox 360 · PlayStation 4 · Xbox One (réédition)</dd></div>
+                            <div><dt>Prix indicatif</dt><dd>Environ 10–30 € d’occasion; les éditions et plateformes plus rares peuvent coûter davantage.</dd></div>
+                            <div><dt>Serveurs officiels</dt><dd><span class="game-status game-status--offline">Indisponibles</span> · Les modes multijoueurs en ligne ne sont plus accessibles sur les serveurs officiels; la campagne solo reste jouable.</dd></div>
+                        </dl>
+                        <details class="game-sources">
+                            <summary>Sources et vérification</summary>
+                            <ul>
+                                <li><a href="https://www.youtube.com/watch?v=C3E358n7pcI" target="_blank" rel="noopener noreferrer">Bande-annonce cinématique officielle — TransformersGame</a></li>
+                                <li><a href="https://en.wikipedia.org/wiki/Transformers:_Fall_of_Cybertron" target="_blank" rel="noopener noreferrer">Dates, plateformes, histoire et modes de jeu — Wikipedia, avec références</a></li>
+                                <li><a href="https://en.wikipedia.org/wiki/Transformers:_War_for_Cybertron" target="_blank" rel="noopener noreferrer">Historique de l’arrêt des serveurs des jeux Transformers Activision — Wikipedia, avec références</a></li>
+                                <li><a href="https://www.pricecharting.com/game/playstation-3/transformers-fall-of-cybertron" target="_blank" rel="noopener noreferrer">Valeurs d’occasion — PriceCharting (PS3)</a></li>
+                                <li><a href="https://www.ebay.fr/sch/i.html?_nkw=Transformers+Fall+of+Cybertron" target="_blank" rel="noopener noreferrer">Annonces d’occasion — eBay France</a></li>
+                            </ul>
+                            <p>Prix indicatif non officiel : il varie selon la plateforme, la région, l’état et le contenu de l’édition.</p>
+                        </details>
+                    </div>
+                </article>
+                <article class="game-card" data-game-card data-search="rise dark spark guerre cybertron earth terre lock down escalation 3ds wii u xbox one ps4 xbox 360 ps3 pc">
+                    <div class="game-card__video">
+                        <iframe
+                            src="https://www.youtube-nocookie.com/embed/t55iiDDCh7M"
+                            title="Bande-annonce de lancement officielle de Transformers: Rise of the Dark Spark"
+                            loading="lazy"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="game-card__details">
+                        <p class="game-card__eyebrow">Dossier 03 · Edge of Reality</p>
+                        <h2>Transformers: Rise of the Dark Spark</h2>
+                        <p class="game-card__summary">Cette aventure croise les univers des films et des jeux Cybertron autour de la Dark Spark. Alternez entre les deux récits et affrontez les vagues ennemies du mode Escalation sur les versions compatibles.</p>
+                        <dl class="game-facts">
+                            <div><dt>Date de sortie</dt><dd>24 juin 2014 (Amérique du Nord) · 27 juin (Europe)</dd></div>
+                            <div><dt>Plateformes</dt><dd>Windows (PC) · Nintendo 3DS · Wii U · PlayStation 3 et 4 · Xbox 360 et One</dd></div>
+                            <div><dt>Prix indicatif</dt><dd>Environ 10–25 € d’occasion pour les éditions physiques standard; prix variable selon la version.</dd></div>
+                            <div><dt>Serveurs officiels</dt><dd><span class="game-status game-status--offline">Indisponibles</span> · Les modes en ligne des versions PC/PlayStation/Xbox ne sont plus accessibles sur les serveurs officiels. Wii U et 3DS n’ont pas le mode Escalation.</dd></div>
+                        </dl>
+                        <details class="game-sources">
+                            <summary>Sources et vérification</summary>
+                            <ul>
+                                <li><a href="https://www.youtube.com/watch?v=t55iiDDCh7M" target="_blank" rel="noopener noreferrer">Bande-annonce de lancement — chaîne TransformersGame</a></li>
+                                <li><a href="https://en.wikipedia.org/wiki/Transformers:_Rise_of_the_Dark_Spark" target="_blank" rel="noopener noreferrer">Dates, plateformes et modes multijoueurs — Wikipedia, avec références</a></li>
+                                <li><a href="https://en.wikipedia.org/wiki/Transformers:_War_for_Cybertron" target="_blank" rel="noopener noreferrer">Historique de l’arrêt des serveurs des jeux Transformers Activision — Wikipedia, avec références</a></li>
+                                <li><a href="https://www.pricecharting.com/game/xbox-360/transformers-rise-of-the-dark-spark" target="_blank" rel="noopener noreferrer">Valeurs d’occasion — PriceCharting (Xbox 360)</a></li>
+                                <li><a href="https://www.ebay.fr/sch/i.html?_nkw=Transformers+Rise+of+the+Dark+Spark" target="_blank" rel="noopener noreferrer">Annonces d’occasion — eBay France</a></li>
+                            </ul>
+                            <p>Prix indicatif non officiel : il varie selon la plateforme, la région, l’état et le contenu de l’édition.</p>
+                        </details>
+                    </div>
+                </article>
+                <article class="game-card" data-game-card data-search="devastation platinumgames optimus prime bumblebee grimlock sideswipe wheeljack ps4 ps3 xbox one xbox 360 pc windows">
+                    <div class="game-card__video">
+                        <iframe
+                            src="https://www.youtube-nocookie.com/embed/4DwCDhM3uYM"
+                            title="Bande-annonce de lancement de Transformers: Devastation"
+                            loading="lazy"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="game-card__details">
+                        <p class="game-card__eyebrow">Dossier 04 · PlatinumGames</p>
+                        <h2>Transformers: Devastation</h2>
+                        <p class="game-card__summary">Un jeu d’action au style animé inspiré de G1. Incarnez cinq Autobots, enchaînez les combats au corps à corps et transformez-vous au milieu de l’action pour contrer le plan de Megatron.</p>
+                        <dl class="game-facts">
+                            <div><dt>Date de sortie</dt><dd>6 octobre 2015 (Amérique du Nord) · 9 octobre (Europe)</dd></div>
+                            <div><dt>Plateformes</dt><dd>Windows (PC) · PlayStation 3 et 4 · Xbox 360 et Xbox One</dd></div>
+                            <div><dt>Prix indicatif</dt><dd>Environ 15–35 € d’occasion; le jeu a été retiré des boutiques numériques et les prix varient.</dd></div>
+                            <div><dt>Serveurs officiels</dt><dd><span class="game-status">Sans objet</span> · Jeu solo : aucun serveur multijoueur n’est nécessaire à la campagne.</dd></div>
+                        </dl>
+                        <details class="game-sources">
+                            <summary>Sources et vérification</summary>
+                            <ul>
+                                <li><a href="https://www.youtube.com/watch?v=4DwCDhM3uYM" target="_blank" rel="noopener noreferrer">Bande-annonce de lancement — PlayStation</a></li>
+                                <li><a href="https://en.wikipedia.org/wiki/Transformers:_Devastation" target="_blank" rel="noopener noreferrer">Dates, plateformes et mode solo — Wikipedia, avec références</a></li>
+                                <li><a href="https://www.pricecharting.com/game/playstation-4/transformers-devastation" target="_blank" rel="noopener noreferrer">Valeurs d’occasion — PriceCharting (PS4)</a></li>
+                                <li><a href="https://www.ebay.fr/sch/i.html?_nkw=Transformers+Devastation+PS4" target="_blank" rel="noopener noreferrer">Annonces d’occasion — eBay France</a></li>
+                            </ul>
+                            <p>Prix indicatif non officiel : il varie selon la plateforme, la région, l’état et le contenu de l’édition.</p>
+                        </details>
+                    </div>
+                </article>
+                <article class="game-card" data-game-card data-search="transformers the game 2007 film movie allspark autobots decepticons ps2 ps3 xbox 360 psp wii pc windows nintendo ds">
+                    <div class="game-card__video">
+                        <iframe
+                            src="https://www.youtube-nocookie.com/embed/3lz-nYezmqo"
+                            title="Bande-annonce de Transformers: The Game (2007)"
+                            loading="lazy"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="game-card__details">
+                        <p class="game-card__eyebrow">Dossier 05 · Traveller’s Tales</p>
+                        <h2>Transformers: The Game (2007)</h2>
+                        <p class="game-card__summary">Revivez le film de 2007 avec deux campagnes distinctes : défendez la Terre avec les Autobots ou aidez les Decepticons à s’emparer de l’AllSpark. Les versions portables sont adaptées différemment.</p>
+                        <dl class="game-facts">
+                            <div><dt>Date de sortie</dt><dd>19 juin 2007 (versions portables) · 26 juin (consoles, Amérique du Nord) · 20 juillet (Europe)</dd></div>
+                            <div><dt>Plateformes</dt><dd>Windows (PC) · PlayStation 2 et 3 · Xbox 360 · Wii · PSP · Nintendo DS</dd></div>
+                            <div><dt>Prix indicatif</dt><dd>Environ 5–20 € d’occasion pour les éditions standard; les versions complètes et en bon état varient.</dd></div>
+                            <div><dt>Serveurs officiels</dt><dd><span class="game-status">Non répertoriés</span> · La campagne solo reste jouable; les fonctionnalités multijoueurs dépendent de la version et de la plateforme.</dd></div>
+                        </dl>
+                        <details class="game-sources">
+                            <summary>Sources et vérification</summary>
+                            <ul>
+                                <li><a href="https://www.youtube.com/watch?v=3lz-nYezmqo" target="_blank" rel="noopener noreferrer">Bande-annonce de lancement — IGN</a></li>
+                                <li><a href="https://en.wikipedia.org/wiki/Transformers:_The_Game" target="_blank" rel="noopener noreferrer">Dates, plateformes et différences entre versions — Wikipedia, avec références</a></li>
+                                <li><a href="https://www.pricecharting.com/game/xbox-360/transformers-the-game" target="_blank" rel="noopener noreferrer">Valeurs d’occasion — PriceCharting (Xbox 360)</a></li>
+                                <li><a href="https://www.ebay.fr/sch/i.html?_nkw=Transformers+The+Game+2007" target="_blank" rel="noopener noreferrer">Annonces d’occasion — eBay France</a></li>
+                            </ul>
+                            <p>Prix indicatif non officiel : il varie selon la plateforme, la région, l’état et le contenu de l’édition.</p>
+                        </details>
+                    </div>
+                </article>
+                <article class="game-card" data-game-card data-search="transformers 2004 armada ps2 atari melbourne house optimus prime red alert hot shot minicons mini-cons">
+                    <div class="game-card__video">
+                        <iframe
+                            src="https://www.youtube-nocookie.com/embed/ft-W960oR68"
+                            title="Bande-annonce du jeu Transformers de 2004"
+                            loading="lazy"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="game-card__details">
+                        <p class="game-card__eyebrow">Dossier 06 · Atari Melbourne House</p>
+                        <h2>Transformers (2004) — Armada</h2>
+                        <p class="game-card__summary">Dans l’univers d’Armada, Optimus Prime, Red Alert et Hot Shot recherchent les Mini-Cons sur Terre. Ces petits robots débloquent des armes et capacités pour les Autobots.</p>
+                        <dl class="game-facts">
+                            <div><dt>Date de sortie</dt><dd>7 mai 2004 (Europe) · 11 mai (Amérique du Nord)</dd></div>
+                            <div><dt>Plateformes</dt><dd>PlayStation 2</dd></div>
+                            <div><dt>Prix indicatif</dt><dd>Prix d’occasion variable selon la région, l’état et la version.</dd></div>
+                            <div><dt>Mode de jeu</dt><dd><span class="game-status">Solo</span> · Campagne solo, sans serveur en ligne.</dd></div>
+                        </dl>
+                        <details class="game-sources">
+                            <summary>Sources et vérification</summary>
+                            <ul>
+                                <li><a href="https://en.wikipedia.org/wiki/Transformers_(2004_video_game)" target="_blank" rel="noopener noreferrer">Dates, plateforme et histoire — Transformers (2004), Wikipedia avec références</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=ft-W960oR68" target="_blank" rel="noopener noreferrer">Bande-annonce PS2 — Seibertron.com</a></li>
+                            </ul>
+                        </details>
+                    </div>
+                </article>
+                <article class="game-card" data-game-card data-search="transformers revenge of the fallen la revanche 2009 luxoflux beenox autobots decepticons ps2 ps3 xbox 360 wii psp ds pc windows">
+                    <div class="game-card__video">
+                        <iframe
+                            src="https://www.youtube-nocookie.com/embed/ja5SaX2ZeTg"
+                            title="Bande-annonce de Transformers: Revenge of the Fallen"
+                            loading="lazy"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="game-card__details">
+                        <p class="game-card__eyebrow">Dossier 07 · Luxoflux / Beenox</p>
+                        <h2>Transformers: Revenge of the Fallen</h2>
+                        <p class="game-card__summary">Choisissez les Autobots ou les Decepticons dans deux campagnes inspirées du film. Les versions console et PC proposent des combats à grande échelle, avec des adaptations différentes sur les consoles portables.</p>
+                        <dl class="game-facts">
+                            <div><dt>Date de sortie</dt><dd>23 juin 2009 (Amérique du Nord) · 26 juin (Europe)</dd></div>
+                            <div><dt>Plateformes</dt><dd>Windows (PC) · PlayStation 2 et 3 · Xbox 360 · Wii · PSP · Nintendo DS</dd></div>
+                            <div><dt>Prix indicatif</dt><dd>Prix d’occasion variable selon la plateforme, l’état et l’édition.</dd></div>
+                            <div><dt>Jeu en ligne</dt><dd><span class="game-status game-status--offline">Disponibilité non garantie</span> · Le jeu solo reste accessible; les modes en ligne dépendent des anciens services et de la plateforme.</dd></div>
+                        </dl>
+                        <details class="game-sources">
+                            <summary>Sources et vérification</summary>
+                            <ul>
+                                <li><a href="https://en.wikipedia.org/wiki/Transformers:_Revenge_of_the_Fallen_(video_game)" target="_blank" rel="noopener noreferrer">Dates, développeurs, plateformes et modes — Wikipedia avec références</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=ja5SaX2ZeTg" target="_blank" rel="noopener noreferrer">Bande-annonce de lancement</a></li>
+                            </ul>
+                        </details>
+                    </div>
+                </article>
+                <article class="game-card" data-game-card data-search="transformers dark of the moon face cachee lune 2011 high moon studios autobots decepticons wii 3ds ds ps3 xbox 360 ios blackberry symbian">
+                    <div class="game-card__video">
+                        <iframe
+                            src="https://www.youtube-nocookie.com/embed/aC9e9kHEkzo"
+                            title="Bande-annonce de lancement de Transformers: Dark of the Moon"
+                            loading="lazy"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="game-card__details">
+                        <p class="game-card__eyebrow">Dossier 08 · High Moon Studios</p>
+                        <h2>Transformers: Dark of the Moon</h2>
+                        <p class="game-card__summary">Cette histoire originale précède le film et alterne entre Autobots et Decepticons. Sur les versions principales, le mode Stealth Force permet de combattre en restant à mi-chemin entre robot et véhicule.</p>
+                        <dl class="game-facts">
+                            <div><dt>Date de sortie</dt><dd>14 juin 2011 (Amérique du Nord) · 24 juin (Europe)</dd></div>
+                            <div><dt>Plateformes</dt><dd>PlayStation 3 · Xbox 360 · Wii · Nintendo 3DS et DS · iOS · BlackBerry · Symbian</dd></div>
+                            <div><dt>Prix indicatif</dt><dd>Prix d’occasion variable selon la plateforme, l’état et l’édition.</dd></div>
+                            <div><dt>Jeu en ligne</dt><dd><span class="game-status game-status--offline">Disponibilité non garantie</span> · La campagne solo reste jouable; les fonctionnalités en ligne d’origine peuvent ne plus être accessibles.</dd></div>
+                        </dl>
+                        <details class="game-sources">
+                            <summary>Sources et vérification</summary>
+                            <ul>
+                                <li><a href="https://en.wikipedia.org/wiki/Transformers:_Dark_of_the_Moon_(video_game)" target="_blank" rel="noopener noreferrer">Versions, dates, plateformes et modes — Wikipedia avec références</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=aC9e9kHEkzo" target="_blank" rel="noopener noreferrer">Bande-annonce de lancement</a></li>
+                            </ul>
+                        </details>
+                    </div>
+                </article>
+                <article class="game-card" data-game-card data-search="transformers prime the game 2012 now production autobots decepticons wii wii u nintendo ds 3ds">
+                    <div class="game-card__video">
+                        <iframe
+                            src="https://www.youtube-nocookie.com/embed/0byjpAkGIUs"
+                            title="Bande-annonce de lancement de Transformers Prime: The Game"
+                            loading="lazy"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="game-card__details">
+                        <p class="game-card__eyebrow">Dossier 09 · Now Production</p>
+                        <h2>Transformers Prime: The Game</h2>
+                        <p class="game-card__summary">Rejoignez Team Prime dans une aventure d’action inspirée de la série animée. Les Autobots affrontent les Decepticons au fil de missions et de combats adaptés aux différentes consoles Nintendo.</p>
+                        <dl class="game-facts">
+                            <div><dt>Date de sortie</dt><dd>Octobre–novembre 2012, selon la version et la région</dd></div>
+                            <div><dt>Plateformes</dt><dd>Wii · Wii U · Nintendo 3DS · Nintendo DS</dd></div>
+                            <div><dt>Prix indicatif</dt><dd>Prix d’occasion variable selon la console, l’état et l’édition.</dd></div>
+                            <div><dt>Mode de jeu</dt><dd><span class="game-status">Solo et multijoueur</span> · Les modes disponibles varient selon la console.</dd></div>
+                        </dl>
+                        <details class="game-sources">
+                            <summary>Sources et vérification</summary>
+                            <ul>
+                                <li><a href="https://en.wikipedia.org/wiki/Transformers:_Prime_%E2%80%93_The_Game" target="_blank" rel="noopener noreferrer">Développeur, plateformes, dates et modes — Wikipedia avec références</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=0byjpAkGIUs" target="_blank" rel="noopener noreferrer">Bande-annonce de lancement officielle</a></li>
+                            </ul>
+                        </details>
+                    </div>
+                </article>
+                <article class="game-card" data-game-card data-search="transformers battlegrounds 2020 coatsink outright games autobots decepticons switch nintendo ps4 playstation xbox one pc windows local multiplayer">
+                    <div class="game-card__video">
+                        <iframe
+                            src="https://www.youtube-nocookie.com/embed/jxw9FcMixws"
+                            title="Bande-annonce de Transformers: Battlegrounds"
+                            loading="lazy"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="game-card__details">
+                        <p class="game-card__eyebrow">Dossier 10 · Coatsink</p>
+                        <h2>Transformers: Battlegrounds</h2>
+                        <p class="game-card__summary">Prenez le commandement d’une escouade Autobot dans un jeu tactique au tour par tour. La campagne mène des rues de Central City jusqu’à Cybertron; l’arcade propose aussi des affrontements locaux.</p>
+                        <dl class="game-facts">
+                            <div><dt>Date de sortie</dt><dd>23 octobre 2020</dd></div>
+                            <div><dt>Plateformes</dt><dd>Windows (PC) · PlayStation 4 · Xbox One · Nintendo Switch</dd></div>
+                            <div><dt>Prix indicatif</dt><dd>Prix variable selon la plateforme, les promotions et l’édition.</dd></div>
+                            <div><dt>Multijoueur</dt><dd><span class="game-status">Local</span> · Batailles d’arcade locales; campagne jouable en solo.</dd></div>
+                        </dl>
+                        <details class="game-sources">
+                            <summary>Sources et vérification</summary>
+                            <ul>
+                                <li><a href="https://outrightgames.com/game/transformers-battlegrounds/" target="_blank" rel="noopener noreferrer">Présentation, modes locaux et bande-annonce — Outright Games</a></li>
+                                <li><a href="https://store.steampowered.com/app/1177000/TRANSFORMERS_BATTLEGROUNDS/" target="_blank" rel="noopener noreferrer">Fiche PC — Steam</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=jxw9FcMixws" target="_blank" rel="noopener noreferrer">Bande-annonce officielle — Outright Games</a></li>
+                            </ul>
+                        </details>
+                    </div>
+                </article>
+                <article class="game-card" data-game-card data-search="transformers earthspark expedition 2023 earthspark expédition bumblebee mandroid tessera studios outright games nintendo switch ps4 ps5 xbox one series pc steam">
+                    <div class="game-card__video">
+                        <iframe
+                            src="https://www.youtube-nocookie.com/embed/PcWMyJauk6w"
+                            title="Bande-annonce de Transformers: EarthSpark - Expedition"
+                            loading="lazy"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="game-card__details">
+                        <p class="game-card__eyebrow">Dossier 11 · Tessera Studios</p>
+                        <h2>Transformers: EarthSpark — Expedition</h2>
+                        <p class="game-card__summary">Incarnez Bumblebee dans une aventure d’action où il explore plusieurs régions pour retrouver une technologie Cybertronienne et empêcher Mandroid de menacer la Terre.</p>
+                        <dl class="game-facts">
+                            <div><dt>Date de sortie</dt><dd>13 octobre 2023</dd></div>
+                            <div><dt>Plateformes</dt><dd>Windows (PC) · Nintendo Switch · PlayStation 4 et 5 · Xbox One et Series X|S</dd></div>
+                            <div><dt>Prix indicatif</dt><dd>Prix variable selon la plateforme, les promotions et l’édition.</dd></div>
+                            <div><dt>Mode de jeu</dt><dd><span class="game-status">Solo</span> · Aventure solo, sans serveur en ligne requis.</dd></div>
+                        </dl>
+                        <details class="game-sources">
+                            <summary>Sources et vérification</summary>
+                            <ul>
+                                <li><a href="https://outrightgames.com/game/transformers-earthspark-expedition/" target="_blank" rel="noopener noreferrer">Présentation, plateformes et bande-annonce — Outright Games</a></li>
+                                <li><a href="https://store.steampowered.com/app/1955800/TRANSFORMERS_EARTHSPARK__Expedition/" target="_blank" rel="noopener noreferrer">Date, développeur et fiche PC — Steam</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=PcWMyJauk6w" target="_blank" rel="noopener noreferrer">Bande-annonce officielle — Outright Games</a></li>
+                            </ul>
+                        </details>
+                    </div>
+                </article>
+                <article class="game-card" data-game-card data-search="transformers galactic trials 2024 3dclouds outright games prime relics nemesis prime autobots decepticons switch nintendo ps4 ps5 xbox series pc steam">
+                    <div class="game-card__video">
+                        <iframe
+                            src="https://www.youtube-nocookie.com/embed/PUyrbP9fOdc"
+                            title="Bande-annonce de Transformers: Galactic Trials"
+                            loading="lazy"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="game-card__details">
+                        <p class="game-card__eyebrow">Dossier 12 · 3DClouds</p>
+                        <h2>Transformers: Galactic Trials</h2>
+                        <p class="game-card__summary">Mêlant course arcade et combats de robots, le jeu oppose Autobots et Decepticons dans la chasse aux reliques des Primes, dérobées par Nemesis Prime.</p>
+                        <dl class="game-facts">
+                            <div><dt>Date de sortie</dt><dd>11 octobre 2024</dd></div>
+                            <div><dt>Plateformes</dt><dd>Windows (PC) · Nintendo Switch · PlayStation 4 et 5 · Xbox One et Series X|S</dd></div>
+                            <div><dt>Prix indicatif</dt><dd>Prix variable selon la plateforme, les promotions et l’édition.</dd></div>
+                            <div><dt>Multijoueur</dt><dd><span class="game-status">Local</span> · Modes solo et affrontements PvP en écran partagé.</dd></div>
+                        </dl>
+                        <details class="game-sources">
+                            <summary>Sources et vérification</summary>
+                            <ul>
+                                <li><a href="https://outrightgames.com/game/transformers-galactic-trials/" target="_blank" rel="noopener noreferrer">Présentation, plateformes et bande-annonce — Outright Games</a></li>
+                                <li><a href="https://store.steampowered.com/app/2324210/TRANSFORMERS_Galactic_Trials/" target="_blank" rel="noopener noreferrer">Date, développeur et modes — Steam</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=PUyrbP9fOdc" target="_blank" rel="noopener noreferrer">Bande-annonce officielle — Outright Games</a></li>
+                            </ul>
+                        </details>
+                    </div>
+                </article>
+                <p class="game-empty" id="game-empty" hidden>Aucun jeu ne correspond à cette recherche.</p>
+            </div>
+        </section>
+    </main>
+    <footer class="site-footer" id="footer">
+        <div class="footer-main">
+            <div class="footer-brand">
+                <a class="footer-logo" href="../index.html">TRANSFORMERS</a>
+                <p class="lati">NUMBER 0777202049</p>
+            </div>
+            <nav class="footer-nav" aria-label="Navigation de pied de page">
+                <a href="../index.html#flagr">Médias</a>
+                <a href="../index.html#flag">Les factions</a>
+                <a href="../transition/ensavoirplus.html">En savoir plus</a>
+            </nav>
+            <a class="footer-top" href="#top">Retour en haut <span aria-hidden="true">↑</span></a>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; TRANSFORMERS — MORE THAN MEETS THE EYE - Tous droits réservés. - Dernière mise à jour le 06/12/2026</span>
+            <span>Site fan non officiel</span>
+        </div>
+    </footer>
+    <script src="../js/games.js" defer></script>
 </body>
 </html>

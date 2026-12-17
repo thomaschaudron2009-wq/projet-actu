@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101014">
+    <title>Guess the character | Transformers</title>
+    <link rel="stylesheet" href="../style/style.css">
+    <link rel="stylesheet" href="../style/Who.css">
+    <link rel="stylesheet" href="../style/activity-intro.css">
+</head>
+<body class="character-page">
+    <div class="site-intro activity-intro activity-intro--dinobots" aria-hidden="true">
+        <span class="activity-intro__crest"></span>
+        <span class="activity-intro__scan"></span>
+        <div class="activity-intro__content">
+            <img class="activity-intro__logo activity-intro__logo--dinobots" src="https://i.pinimg.com/736x/ae/11/40/ae1140a2abdfbab770b3de5a0b32fccb.jpg" alt="">
+            <p class="activity-intro__label">ACTIVITÉ 03 · PISTE DE CHASSE</p>
+            <h1>DINOBOTS</h1>
+            <span class="activity-intro__rule"></span>
+            <p class="activity-intro__caption">ANALYSE LES INDICES · IDENTIFIE LA CIBLE</p>
+        </div>
+    </div>
+    <header class="character-header">
+        <a class="character-logo" href="../index.html" aria-label="Retour à l'accueil Transformers">TRANSFORMERS</a>
+        <a class="character-home" href="../index.html">Accueil</a>
+    </header>
+
+    <main class="character-main">
+        <a class="character-back" href="../index.html#activites">&larr; Retour aux activités</a>
+
+        <section class="character-game" aria-labelledby="game-title">
+            <div class="character-game__intro">
+                <p class="character-eyebrow">ACTIVITÉ 03 · À TOI DE JOUER</p>
+                <h1 id="game-title">Guess the character</h1>
+                <p>Lis l'indice, choisis le bon personnage et passe au suivant. Les indices sont en français, les citations restent en version originale.</p>
+            </div>
+
+            <div class="character-scoreboard" aria-label="Progression">
+                <p id="round-status">Indice 1 sur 5</p>
+                <p>Score : <span id="score">0</span> / 5 personnages</p>
+            </div>
+
+            <div id="game-panel" class="character-game__panel">
+                <div class="character-clue">
+                    <span class="character-clue__label">INDICE</span>
+                    <p id="clue-text" class="character-clue__text" tabindex="-1"></p>
+                </div>
+                <div id="extra-clue" class="character-clue character-clue--extra" hidden>
+                    <span class="character-clue__label">INDICE SUPPLÉMENTAIRE</span>
+                    <p id="extra-clue-text" class="character-clue__text" tabindex="-1"></p>
+                </div>
+                <button id="reveal-clue-button" class="character-hint-button" type="button" aria-controls="extra-clue" aria-expanded="false">
+                    Afficher un second indice
+                </button>
+
+                <fieldset class="character-choices">
+                    <legend>Qui est-ce ?</legend>
+                    <div id="choices" class="character-choices__list"></div>
+                </fieldset>
+
+                <p id="answer-feedback" class="character-feedback" aria-live="polite"></p>
+                <button id="next-button" class="character-next" type="button" hidden>Indice suivant <span aria-hidden="true">&rarr;</span></button>
+            </div>
+
+            <div id="result-panel" class="character-result" hidden>
+                <p class="character-eyebrow">MISSION ACCOMPLIE</p>
+                <h2>Bien joué, Cybertronien !</h2>
+                <p id="final-score"></p>
+                <button id="restart-button" class="character-next" type="button">Rejouer</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="../js/Who.js"></script>
+</body>
+</html>

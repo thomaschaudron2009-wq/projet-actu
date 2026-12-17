@@ -4,10 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../style/autobots.css">
+    <link rel="stylesheet" href="../style/site-nav.css">
     <script src="../js/autobots.js" defer></script>
     <title>Les Autobots - Transformers</title>
 </head>
-<body>
+<body class="theme-autobots">
     <div class="site-intro" aria-hidden="true">
         <div class="intro-emblem">
             <img src="https://1000logos.net/wp-content/uploads/2018/04/Autobots-Logo.png" alt="">
@@ -19,15 +20,16 @@
         </div>
     </div>
 
-    <header class="site-header">
-        <nav class="site-nav" aria-label="Navigation principale">
+    <header class="site-nav-header">
+        <nav>
             <a class="logo" href="../index.html">TRANSFORMERS</a>
-            <div class="menu">
-                <ul class="link">
-                    <li><a class="h" href="../index.html">Accueil</a></li>
-                    <li><a class="h" href="#footer">Contacts</a></li>
-                </ul>
-            </div>
+            <ul class="h" >
+                <li><a href="../index.html" aria-current="page">Accueil</a></li>
+                <li><a href="../index.html#activites">Activités</a></li>
+                <li><a href="../index.html#flagr">Médias</a></li>
+                <li><a href="../index.html#flag">Factions</a></li>
+                <li><a href="../index.html#footer">Contacts</a></li>
+            </ul>
         </nav>
     </header>
 
@@ -68,6 +70,9 @@
             <div class="autobot-dialog__video-panel" id="autobot-dialog-video-panel" hidden>
                 <h3>Vidéo</h3>
                 <video class="autobot-dialog__video" id="autobot-dialog-video" controls preload="metadata" playsinline></video>
+                <iframe class="autobot-dialog__youtube" id="autobot-dialog-youtube" title="Vidéo de transformation YouTube" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy" hidden></iframe>
+                <p class="autobot-dialog__video-note" id="autobot-dialog-video-note" hidden>Le lecteur intégré nécessite d’ouvrir cette page via un serveur web. Sinon, ouvre la vidéo sur YouTube.</p>
+                <a class="autobot-dialog__video-link" id="autobot-dialog-video-link" target="_blank" rel="noopener noreferrer" hidden>Regarder la transformation sur YouTube</a>
             </div>
         </div>
         <div class="autobot-dialog__footer">
@@ -87,9 +92,10 @@
                 <a href="../transition/ensavoirplus.html">En savoir plus</a>
             </nav>
             <a class="footer-top" href="#main">Retour en haut <span aria-hidden="true">↑</span></a>
+            <a class="footer-rival" href="./decepticon.html">Rise up <span aria-hidden="true">➔</span></a>
         </div>
         <div class="footer-bottom">
-            <span>&copy; TRANSFORMERS — MORE THAN MEETS THE EYE - Tous droits réservés. - Dernière mise à jour le 29/11/2026</span>
+            <span>&copy; TRANSFORMERS — MORE THAN MEETS THE EYE - Tous droits réservés. - Dernière mise à jour le 06/12/2026</span>
             <span>Site fan non officiel</span>
         </div>
     </footer>

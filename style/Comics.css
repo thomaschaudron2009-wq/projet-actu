@@ -24,7 +24,7 @@ body {
 
 .lati:hover {
     font-family: 'Courier New', Courier, monospace;
-    color: pink;
+    color: #fff;
 }
 
 
@@ -32,7 +32,7 @@ header{
     padding: 3rem 7rem 1.25rem;
     color: #f4f2f2;
     background: rgb(0, 145, 255);
-    border-top: 3px solid rgb(0, 145, 255);
+    border-bottom: 3px solid rgb(255, 255, 255);
     padding: 2rem 0;
 
 }
@@ -192,6 +192,116 @@ main .hero-section{
 
 }
 
+.btn-solid{
+    width: auto;
+    min-width: 175px;
+    padding: 0.75rem 1rem;
+    border: 0;
+    border-radius: 0.5rem;
+    color: #fff;
+    font-weight: 700;
+}
+
+.theme-primary{
+    background: #d71920;
+}
+
+.theme-secondary{
+    background: #333;
+}
+
+.dialog-fullscreen{
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    max-width: none;
+    height: 100vh;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 1.5rem 2rem;
+    border: 0;
+    background: #101010;
+    color: #f4f2f2;
+    overflow-y: auto;
+}
+
+.dialog-fullscreen::backdrop{
+    background: rgb(0 0 0 / 80%);
+}
+
+.dialog-header,
+.dialog-footer{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.dialog-title{
+    color: #fff;
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.dialog-body{
+    width: min(100%, 900px);
+    margin: 2rem auto;
+}
+
+.dialog-details{
+    display: grid;
+    gap: 1rem;
+}
+
+.dialog-details > div{
+    padding: 1rem;
+    border-left: 4px solid #d71920;
+    background: #222;
+}
+
+.dialog-details dt{
+    margin-bottom: 0.35rem;
+    color: #ff8f00;
+    font-weight: 700;
+}
+
+.dialog-details dd{
+    color: #f4f2f2;
+    line-height: 1.5;
+}
+
+.btn-close{
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 1px solid #fff;
+    border-radius: 50%;
+    background: transparent;
+    color: #fff;
+    font-size: 1.75rem;
+}
+
+.btn-close::before{
+    content: "×";
+}
+
+.dialog-footer{
+    justify-content: flex-end;
+}
+
+@media (max-width: 700px){
+    .dialog-fullscreen{
+        padding: 1rem;
+    }
+
+    .dialog-header{
+        align-items: flex-start;
+    }
+}
+
 button{
     width: 175px;
     padding: 0.5rem 1rem;
@@ -220,8 +330,9 @@ p{
 .site-footer {
     padding: 3rem 7rem 1.25rem;
     color: #f4f2f2;
-    background: #101010;
-    border-top: 3px solid #d71920;
+    background: rgb(0, 145, 255);
+    border: 1px solid #fff;
+    border-top-width: 3px;
 }
 
 .footer-main {
@@ -237,7 +348,8 @@ p{
 }
 
 .footer-logo {
-    color: #f02a32;
+    color: #fff;
+    font-family: "Modern Cybertronic", sans-serif;
     font-size: 1.5rem;
     font-weight: 800;
     letter-spacing: 0.08em;
@@ -245,7 +357,7 @@ p{
 
 .footer-brand p {
     margin-top: 0.75rem;
-    color: #c6c3c3;
+    color: #fff;
     font-size: 1rem;
     line-height: 1.6;
 }
@@ -257,17 +369,29 @@ p{
 
 .footer-nav a,
 .footer-top {
-    color: #f4f2f2;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    width: fit-content;
+    padding: 0.55rem 1rem;
+    border-radius: 1rem;
+    color: #111;
+    background: #fbf8f8;
+    font-family: "Modern Cybertronic", sans-serif;
     font-size: 0.95rem;
+    transition: transform 200ms ease, font-family 200ms ease;
 }
 
 .footer-nav a:hover,
-.footer-top:hover {
-    color: #f02a32;
+.footer-top:hover,
+.footer-nav a:focus-visible,
+.footer-top:focus-visible {
+    font-family: "Courier New", Courier, monospace;
+    transform: scale(1.05);
 }
 
 .footer-top span {
-    color: #f02a32;
+    color: #0011d0;
     font-size: 1.2rem;
 }
 
@@ -276,8 +400,8 @@ p{
     justify-content: space-between;
     gap: 1rem;
     padding-top: 1rem;
-    border-top: 1px solid #393939;
-    color: #9d9999;
+    border-top: 1px solid rgb(255 255 255 / 45%);
+    color: #fff;
     font-size: 0.75rem;
     letter-spacing: 0.06em;
 }
@@ -295,5 +419,19 @@ p{
     .footer-bottom {
         flex-direction: column;
         gap: 0.5rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .footer-nav a,
+    .footer-top {
+        transition: none;
+    }
+
+    .footer-nav a:hover,
+    .footer-top:hover,
+    .footer-nav a:focus-visible,
+    .footer-top:focus-visible {
+        transform: none;
     }
 }

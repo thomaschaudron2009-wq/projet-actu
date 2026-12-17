@@ -1,0 +1,358 @@
+@font-face {
+    font-family: "Modern Cybertronic";
+    src: url("../modern_cybertronic/Modern%20Cybertronic.otf") format("opentype");
+    font-display: swap;
+}
+
+:root {
+    color-scheme: dark;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #f0f2eb;
+    background: #100b08;
+    font-synthesis: none;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    overflow-x: hidden;
+    background:
+        radial-gradient(ellipse at 18% 30%, rgb(220 102 44 / 17%), transparent 40%),
+        radial-gradient(ellipse at 90% 80%, rgb(240 163 77 / 12%), transparent 42%),
+        #100b08;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.music-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.1rem clamp(1.25rem, 7vw, 7rem);
+    border-bottom: 2px solid #dc662c;
+    background:
+        linear-gradient(135deg, transparent 0 82%, rgb(240 163 77 / 20%) 82% 86%, transparent 86%),
+        #17100c;
+}
+
+.music-logo {
+    color: #f0833b;
+    font-family: "Modern Cybertronic", "Courier New", monospace;
+    font-size: clamp(1.1rem, 3vw, 1.7rem);
+    line-height: 1.2;
+}
+
+.music-logo:hover,
+.music-intro h1:hover,
+.music-result h2:hover {
+    font-family: "Courier New", Courier, monospace;
+}
+
+.music-home,
+.music-back {
+    color: #d3d8cc;
+}
+
+.music-home:hover,
+.music-back:hover {
+    color: #ffb467;
+}
+
+.music-main {
+    width: min(calc(100% - 2rem), 840px);
+    margin: 0 auto;
+    padding: 2rem 0 5rem;
+}
+
+.music-back {
+    display: inline-block;
+    margin-bottom: 1.5rem;
+}
+
+.music-game {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(1.25rem, 5vw, 3rem);
+    border: 1px solid rgb(220 102 44 / 28%);
+    border-top: 3px solid #dc662c;
+    border-radius: 12px;
+    background: linear-gradient(145deg, rgb(43 29 21 / 97%), rgb(18 14 12 / 99%));
+    box-shadow: 0 24px 70px rgb(0 0 0 / 40%);
+}
+
+.music-game::before {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 112px;
+    height: 12px;
+    background: repeating-linear-gradient(135deg, #f0a34d 0 9px, #17100c 9px 18px);
+    content: "";
+    opacity: 0.8;
+}
+
+.music-intro {
+    text-align: center;
+}
+
+.music-eyebrow {
+    margin: 0 0 0.75rem;
+    color: #f0a34d;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+}
+
+.music-intro h1,
+.music-result h2 {
+    margin: 0;
+    color: #fff;
+    font-family: "Modern Cybertronic", "Courier New", monospace;
+    font-size: clamp(1.7rem, 5vw, 2.8rem);
+    line-height: 1.2;
+}
+
+.music-intro > p:last-child {
+    max-width: 590px;
+    margin: 1rem auto 0;
+    color: #c7cdc1;
+    font-size: 1rem;
+    line-height: 1.65;
+}
+
+.music-status {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 2rem 0 1rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid rgb(220 102 44 / 22%);
+    border-radius: 6px;
+    color: #dce1d4;
+    background: rgb(9 13 10 / 65%);
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+}
+
+.music-status strong {
+    color: #f0a34d;
+}
+
+.music-player {
+    padding: 1.25rem;
+    border: 1px solid rgb(220 102 44 / 35%);
+    border-left: 4px solid #dc662c;
+    border-radius: 7px;
+    background: linear-gradient(120deg, rgb(220 102 44 / 14%), rgb(18 14 12 / 65%));
+}
+
+.music-player__heading {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 1rem;
+    color: #f2c08a;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+}
+
+.music-player__signal {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #f0833b;
+    box-shadow: 0 0 12px rgb(240 131 59 / 80%);
+}
+
+.music-player audio {
+    display: block;
+    width: 100%;
+    accent-color: #e77a35;
+}
+
+.music-answers {
+    min-width: 0;
+    margin: 1.75rem 0 0;
+    padding: 0;
+    border: 0;
+}
+
+.music-answers legend {
+    margin-bottom: 0.9rem;
+    color: #f1f2eb;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.music-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+.music-choice {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-width: 0;
+    min-height: 76px;
+    padding: 0.9rem 1rem;
+    border: 1px solid #624b3d;
+    border-left: 3px solid #a9502b;
+    border-radius: 6px;
+    color: #f0f2eb;
+    background: #211710;
+    cursor: pointer;
+    font: inherit;
+    text-align: left;
+    transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
+}
+
+.music-choice:hover:not(:disabled),
+.music-choice:focus-visible {
+    border-color: #f0833b;
+    background: #302017;
+    transform: translateY(-2px);
+}
+
+.music-choice:active:not(:disabled) {
+    background: #291b13;
+    box-shadow: inset 0 2px 8px rgb(0 0 0 / 38%);
+    transform: translateY(1px) scale(0.99);
+}
+
+.music-choice:focus-visible,
+.music-replay:focus-visible,
+.music-home:focus-visible,
+.music-back:focus-visible,
+.music-logo:focus-visible {
+    outline: 3px solid #ffb467;
+    outline-offset: 3px;
+}
+
+.music-choice:disabled {
+    cursor: default;
+    opacity: 0.68;
+}
+
+.music-choice.is-correct {
+    border-color: #f0a34d;
+    border-left-color: #f0a34d;
+    background: #382417;
+    opacity: 1;
+}
+
+.music-choice.is-incorrect {
+    border-color: #cd7272;
+    border-left-color: #cd7272;
+    background: #341f20;
+    opacity: 1;
+}
+
+.music-choice__title {
+    display: block;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.music-choice__author {
+    display: block;
+    margin-top: 0.25rem;
+    color: #b8c0b1;
+    font-size: 0.84rem;
+}
+
+.music-choice__number {
+    flex: 0 0 auto;
+    color: #f0833b;
+    font: 700 0.8rem/1 "Courier New", monospace;
+}
+
+.music-feedback {
+    min-height: 1.5em;
+    margin: 1rem 0 0;
+    color: #e2c2a0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.music-feedback.is-correct {
+    color: #f4c27f;
+}
+
+.music-result {
+    padding-top: 1.75rem;
+    text-align: center;
+}
+
+.music-result h2 {
+    color: #f4b36e;
+}
+
+.music-result > p:not(.music-eyebrow) {
+    margin: 1rem 0;
+    color: #d1d8ca;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.music-replay {
+    min-height: 46px;
+    margin-top: 0.5rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid #d3753b;
+    border-radius: 5px;
+    color: #fff;
+    background: #8f3c1f;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+}
+
+.music-replay:hover {
+    background: #aa4b22;
+}
+
+.music-result[hidden] {
+    display: none;
+}
+
+@media (max-width: 560px) {
+    .music-header {
+        padding-inline: 1rem;
+    }
+
+    .music-main {
+        width: min(calc(100% - 2rem), 840px);
+        padding-top: 1.25rem;
+    }
+
+    .music-options {
+        grid-template-columns: 1fr;
+    }
+
+    .music-status {
+        flex-direction: column;
+        gap: 0.4rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}

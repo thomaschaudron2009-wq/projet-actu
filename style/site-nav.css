@@ -1,0 +1,496 @@
+/* ============================================================
+   site-nav.css — Barre de navigation commune
+   Reproduit le style du header de index.html (style/style.css)
+   pour toutes les pages des dossiers flag/ et flagr/.
+   ============================================================ */
+
+@font-face {
+    font-family: "Modern Cybertronic";
+    src: url("../modern_cybertronic/Modern%20Cybertronic.otf") format("opentype");
+    font-style: normal;
+    font-weight: normal;
+    font-display: swap;
+}
+
+/* ---------- Header (fond noir, bordure rouge comme index) ---------- */
+
+.site-nav-header,
+header {
+    padding: 1.25rem 0;
+    color: #f4f2f2;
+    background: #101010;
+    border-bottom: 3px solid #d71920;
+    box-shadow: 0 8px 28px rgb(0 0 0 / 35%);
+}
+
+.site-nav-header nav,
+header nav {
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* ---------- Logo ---------- */
+
+.site-nav-logo,
+header .logo,
+header .game-logo {
+    position: relative;
+    display: inline-block;
+    font-family: "Modern Cybertronic", sans-serif;
+    font-size: 50px;
+    color: #d71920;
+    text-decoration: none;
+    white-space: nowrap;
+    transform-origin: left center;
+    transition: transform 250ms ease, text-shadow 250ms ease;
+}
+
+.site-nav-logo::after,
+header .logo::after,
+header .game-logo::after {
+    position: absolute;
+    right: 0;
+    bottom: -0.15em;
+    left: 0;
+    height: 2px;
+    background: currentColor;
+    content: "";
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 250ms ease;
+}
+
+.site-nav-logo:hover,
+.site-nav-logo:focus-visible,
+header .logo:hover,
+header .logo:focus-visible,
+header .game-logo:hover,
+header .game-logo:focus-visible {
+    font-family: 'Courier New', Courier, monospace;
+    transform: scale(1.05);
+    color: #ff2a31;
+    text-shadow: 0 0 12px rgb(255 0 0 / 70%);
+}
+
+.site-nav-logo:hover::after,
+.site-nav-logo:focus-visible::after,
+header .logo:hover::after,
+header .logo:focus-visible::after,
+header .game-logo:hover::after,
+header .game-logo:focus-visible::after {
+    transform: scaleX(1);
+}
+
+/* ---------- Menu ---------- */
+
+.site-nav-menu,
+header nav ul,
+header .h,
+header .game-menu {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    list-style-type: none;
+    margin: 0;
+    padding: 0.5rem 1rem;
+    flex-wrap: wrap;
+}
+
+.site-nav-menu li a,
+header .h li a,
+header .game-menu li a {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background-color: #d71920;
+    color: #fff;
+    border-radius: 7px;
+    font-family: "Modern Cybertronic", sans-serif;
+    font-size: 1rem;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.site-nav-menu li a:hover,
+.site-nav-menu li a:focus-visible,
+header .h li a:hover,
+header .h li a:focus-visible,
+header .game-menu li a:hover,
+header .game-menu li a:focus-visible {
+    transform: scale(1.1);
+    font-family: 'Courier New', Courier, monospace;
+    box-shadow: 0 0 12px rgb(215 25 32 / 60%);
+}
+
+/* Lien de la page courante : plus sombre, non cliquable visuellement */
+.site-nav-menu li a[aria-current="page"],
+header .h li a[aria-current="page"],
+header .game-menu li a[aria-current="page"] {
+    background-color: #7a0d12;
+    cursor: default;
+    box-shadow: inset 0 0 8px rgb(0 0 0 / 45%);
+}
+
+/* ============================================================
+   Thèmes par page (couleurs de la classe posée sur <body>)
+   ============================================================ */
+
+/* ============================================================
+   Thèmes par page — les couleurs sont celles du .footer-logo
+   de la feuille de style de chaque page, pour rester cohérent.
+   ============================================================ */
+
+/* Autobots — footer-logo: #f02a32 (style/autobots.css) */
+body.theme-autobots header,
+body.theme-autobots .site-nav-header {
+    border-bottom-color: #f02a32;
+}
+body.theme-autobots .logo,
+body.theme-autobots header .logo,
+body.theme-autobots header .game-logo {
+    color: #f02a32;
+}
+body.theme-autobots header .h li a,
+body.theme-autobots header .site-nav-menu li a,
+body.theme-autobots header .game-menu li a {
+    background-color: #f02a32;
+}
+body.theme-autobots header .h li a[aria-current="page"],
+body.theme-autobots header .site-nav-menu li a[aria-current="page"],
+body.theme-autobots header .game-menu li a[aria-current="page"] {
+    background-color: #8a1219;
+}
+
+/* Decepticons — footer-logo: #b12be0 (style/decepticon.css) */
+body.theme-decepticons header,
+body.theme-decepticons .site-nav-header {
+    border-bottom-color: #b12be0;
+}
+body.theme-decepticons .logo,
+body.theme-decepticons header .logo,
+body.theme-decepticons header .game-logo {
+    color: #b12be0;
+}
+body.theme-decepticons header .h li a,
+body.theme-decepticons header .site-nav-menu li a,
+body.theme-decepticons header .game-menu li a {
+    background-color: #7a1ca0;
+}
+body.theme-decepticons header .h li a[aria-current="page"],
+body.theme-decepticons header .site-nav-menu li a[aria-current="page"],
+body.theme-decepticons header .game-menu li a[aria-current="page"] {
+    background-color: #4a0f61;
+}
+
+/* The Fallen / antagonistes — bleu deep space (thème demandé) */
+body.theme-evils header,
+body.theme-evils .site-nav-header {
+    border-bottom-color: #1e3a8a;
+}
+body.theme-evils .logo,
+body.theme-evils header .logo,
+body.theme-evils header .game-logo {
+    color: #6d9eff;
+}
+body.theme-evils header .h li a,
+body.theme-evils header .site-nav-menu li a,
+body.theme-evils header .game-menu li a {
+    background-color: #1e3a8a;
+}
+body.theme-evils header .h li a[aria-current="page"],
+body.theme-evils header .site-nav-menu li a[aria-current="page"],
+body.theme-evils header .game-menu li a[aria-current="page"] {
+    background-color: #122148;
+}
+
+/* Les héros / Primus — footer-logo: #48e4d2 (style/good.css) */
+body.theme-good header,
+body.theme-good .site-nav-header {
+    border-bottom-color: #48e4d2;
+}
+body.theme-good .logo,
+body.theme-good header .logo,
+body.theme-good header .game-logo {
+    color: #48e4d2;
+}
+body.theme-good header .h li a,
+body.theme-good header .site-nav-menu li a,
+body.theme-good header .game-menu li a {
+    background-color: #2ba396;
+}
+body.theme-good header .h li a[aria-current="page"],
+body.theme-good header .site-nav-menu li a[aria-current="page"],
+body.theme-good header .game-menu li a[aria-current="page"] {
+    background-color: #17625b;
+}
+
+/* Humains — footer-logo: #f02a32 (style/Human.css, comme autobots) */
+body.theme-human header,
+body.theme-human .site-nav-header {
+    border-bottom-color: #f02a32;
+}
+body.theme-human .logo,
+body.theme-human header .logo,
+body.theme-human header .game-logo {
+    color: #f02a32;
+}
+body.theme-human header .h li a,
+body.theme-human header .site-nav-menu li a,
+body.theme-human header .game-menu li a {
+    background-color: #b31f26;
+}
+body.theme-human header .h li a[aria-current="page"],
+body.theme-human header .site-nav-menu li a[aria-current="page"],
+body.theme-human header .game-menu li a[aria-current="page"] {
+    background-color: #6d1216;
+}
+
+/* Aliens — footer-logo: #c5ff42 (style/Alien.css) */
+body.theme-alien header,
+body.theme-alien .site-nav-header {
+    border-bottom-color: #c5ff42;
+}
+body.theme-alien .logo,
+body.theme-alien header .logo,
+body.theme-alien header .game-logo {
+    color: #c5ff42;
+}
+body.theme-alien header .h li a,
+body.theme-alien header .site-nav-menu li a,
+body.theme-alien header .game-menu li a {
+    background-color: #86b52c;
+}
+body.theme-alien header .h li a[aria-current="page"],
+body.theme-alien header .site-nav-menu li a[aria-current="page"],
+body.theme-alien header .game-menu li a[aria-current="page"] {
+    background-color: #546e1a;
+}
+
+/* Films — accent or/cinéma (film.css ne définit pas de .footer-logo) */
+body.theme-film header,
+body.theme-film .site-nav-header {
+    border-bottom-color: #ffc42e;
+}
+body.theme-film .logo,
+body.theme-film header .logo,
+body.theme-film header .game-logo {
+    color: #ffc42e;
+}
+body.theme-film header .h li a,
+body.theme-film header .site-nav-menu li a,
+body.theme-film header .game-menu li a {
+    background-color: #b8860b;
+}
+body.theme-film header .h li a[aria-current="page"],
+body.theme-film header .site-nav-menu li a[aria-current="page"],
+body.theme-film header .game-menu li a[aria-current="page"] {
+    background-color: #6e5106;
+}
+
+/* Séries — footer-logo: var(--series-accent) = #34d7ff (style/Série.css) */
+body.theme-serie header,
+body.theme-serie .site-nav-header {
+    border-bottom-color: #34d7ff;
+}
+body.theme-serie .logo,
+body.theme-serie header .logo,
+body.theme-serie header .game-logo {
+    color: #34d7ff;
+}
+body.theme-serie header .h li a,
+body.theme-serie header .site-nav-menu li a,
+body.theme-serie header .game-menu li a {
+    background-color: #1a9bc4;
+}
+body.theme-serie header .h li a[aria-current="page"],
+body.theme-serie header .site-nav-menu li a[aria-current="page"],
+body.theme-serie header .game-menu li a[aria-current="page"] {
+    background-color: #0f5e77;
+}
+
+/* Jeux — footer-logo: #f04b23 (style/Game.css) */
+body.theme-game header,
+body.theme-game .site-nav-header {
+    border-bottom-color: #f04b23;
+}
+body.theme-game .logo,
+body.theme-game header .logo,
+body.theme-game header .game-logo {
+    color: #f04b23;
+}
+body.theme-game header .h li a,
+body.theme-game header .site-nav-menu li a,
+body.theme-game header .game-menu li a {
+    background-color: #b53a1a;
+}
+body.theme-game header .h li a[aria-current="page"],
+body.theme-game header .site-nav-menu li a[aria-current="page"],
+body.theme-game header .game-menu li a[aria-current="page"] {
+    background-color: #6f2410;
+}
+
+/* Comics — couleurs du footer de Comics.css :
+   fond bleu rgb(0,145,255), bordure blanche, logo blanc,
+   boutons blancs à texte noir (comme les liens du footer) */
+body.theme-comics header,
+body.theme-comics .site-nav-header {
+    background: rgb(0, 145, 255);
+    border-bottom: 3px solid #fff;
+}
+body.theme-comics .logo,
+body.theme-comics header .logo,
+body.theme-comics header .game-logo {
+    color: #fff;
+}
+body.theme-comics header .h li a,
+body.theme-comics header .site-nav-menu li a,
+body.theme-comics header .game-menu li a {
+    background-color: #fbf8f8;
+    color: #111;
+}
+body.theme-comics header .h li a:hover,
+body.theme-comics header .site-nav-menu li a:hover,
+body.theme-comics header .game-menu li a:hover {
+    color: #0011d0;
+}
+body.theme-comics header .h li a[aria-current="page"],
+body.theme-comics header .site-nav-menu li a[aria-current="page"],
+body.theme-comics header .game-menu li a[aria-current="page"] {
+    background-color: #0011d0;
+    color: #fff;
+}
+
+/* ---------- Bouton rival (lien vers la page opposée) ----------
+   Couleur de base = thème de la page courante (--rival-current)
+   Au survol = thème de la page de destination (--rival-target) */
+
+.footer-rival,
+.site-footer .footer-rival {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 1rem;
+    border: 2px solid var(--rival-current, currentColor);
+    border-radius: 7px;
+    background: transparent;
+    color: var(--rival-current, inherit);
+    font-family: "Modern Cybertronic", sans-serif;
+    font-size: 1rem;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease,
+                background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.footer-rival span {
+    transition: transform 0.3s ease;
+}
+
+.footer-rival:hover,
+.footer-rival:focus-visible {
+    font-family: 'Courier New', Courier, monospace;
+    transform: scale(1.08);
+    border-color: var(--rival-target, currentColor);
+    color: var(--rival-target-text, #fff);
+    background-color: var(--rival-target, currentColor);
+    box-shadow: 0 0 16px var(--rival-target-glow, rgb(255 255 255 / 25%));
+}
+
+.footer-rival:hover span,
+.footer-rival:focus-visible span {
+    transform: translateX(3px);
+}
+
+/* Palette de chaque page : --rival-current = sa propre couleur,
+   --rival-target = couleur de la page opposée pointée par le bouton */
+
+/* Autobots (rouge) → Decepticons (violet #b12be0) */
+body.theme-autobots .footer-rival {
+    --rival-current: #f02a32;
+    --rival-target: #b12be0;
+    --rival-target-text: #fff;
+    --rival-target-glow: rgb(177 43 224 / 55%);
+}
+
+/* Decepticons (violet) → Autobots (rouge #f02a32) */
+body.theme-decepticons .footer-rival {
+    --rival-current: #b12be0;
+    --rival-target: #f02a32;
+    --rival-target-text: #fff;
+    --rival-target-glow: rgb(240 42 50 / 55%);
+}
+
+/* Evils (bleu deep space) → good (cyan #48e4d2) */
+body.theme-evils .footer-rival {
+    --rival-current: #1e3a8a;
+    --rival-target: #48e4d2;
+    --rival-target-text: #08211d;
+    --rival-target-glow: rgb(72 228 210 / 55%);
+}
+
+/* Good (cyan) → Evils (bleu deep space #1e3a8a) */
+body.theme-good .footer-rival {
+    --rival-current: #48e4d2;
+    --rival-target: #1e3a8a;
+    --rival-target-text: #fff;
+    --rival-target-glow: rgb(30 58 138 / 65%);
+}
+
+/* Alien (vert acide #c5ff42) → Human (rouge #f02a32) */
+body.theme-alien .footer-rival {
+    --rival-current: #c5ff42;
+    --rival-target: #f02a32;
+    --rival-target-text: #fff;
+    --rival-target-glow: rgb(240 42 50 / 55%);
+}
+
+/* Human (rouge) → Alien (vert acide #c5ff42) */
+body.theme-human .footer-rival {
+    --rival-current: #f02a32;
+    --rival-target: #c5ff42;
+    --rival-target-text: #1c2606;
+    --rival-target-glow: rgb(197 255 66 / 55%);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 900px) {
+    .site-nav-header nav,
+    header nav {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .site-nav-logo,
+    header .logo,
+    header .game-logo {
+        font-size: 36px;
+    }
+
+    .site-nav-menu,
+    header nav ul,
+    header .h,
+    header .game-menu {
+        justify-content: center;
+        gap: 0.6rem;
+        padding: 0.25rem 0;
+    }
+
+    .site-nav-menu li a,
+    header .h li a,
+    header .game-menu li a,
+    .site-footer .footer-rival {
+        padding: 0.4rem 0.7rem;
+        font-size: 0.9rem;
+    }
+}
+
+@media print {
+    .site-nav-header,
+    header {
+        display: none;
+    }
+}

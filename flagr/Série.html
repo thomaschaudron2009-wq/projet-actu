@@ -3,11 +3,220 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Découvrez une sélection de séries animées Transformers, de la génération G1 à EarthSpark.">
     <link rel="stylesheet" href="../style/Série.css">
+    <link rel="stylesheet" href="../style/site-nav.css">
+    <script src="../js/comics-carousel.js" defer></script>
     <title>Séries - Transformers</title>
 </head>
-<body>
+<body id="top" class="media-page series-page theme-serie">
+    <header class="site-nav-header">
+        <nav>
+            <a class="logo" href="../index.html">TRANSFORMERS</a>
+            <ul class="h">
+                <li><a href="../index.html" aria-current="page">Accueil</a></li>
+                <li><a href="../index.html#activites">Activités</a></li>
+                <li><a href="../index.html#flagr">Médias</a></li>
+                <li><a href="../index.html#flag">Factions</a></li>
+                <li><a href="../index.html#footer">Contacts</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+   <div class="hero-carousel" aria-label="Histoire des comics Transformers">
+            <div class="hero-track">
+                <section class="hero-section hero-section-1">
+                    <div class="hero">
+                        <div class="btn-hero-action">
+                            <button type="button" class="btn-solid theme-primary" data-bs-toggle="dialog" data-bs-target="#comicsDialogMarvel" aria-haspopup="dialog">Découvrir</button>
+                        </div>
+                    </div>
+                </section>
+                <section class="hero-section hero-section-2">
+                    <div class="hero">
+                        <div class="btn-hero-action">
+                            <button type="button" class="btn-solid theme-primary" data-bs-toggle="dialog" data-bs-target="#comicsDialogDreamwave" aria-haspopup="dialog">Découvrir</button>
+                        </div>
+                    </div>
+                </section>
+                <section class="hero-section hero-section-3">
+                    <div class="hero">
+                        <div class="btn-hero-action">
+                            <button type="button" class="btn-solid theme-primary" data-bs-toggle="dialog" data-bs-target="#comicsDialogIdw" aria-haspopup="dialog">Découvrir</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            <button class="carousel-control carousel-previous" type="button" aria-label="Slide précédente">‹</button>
+            <button class="carousel-control carousel-next" type="button" aria-label="Slide suivante">›</button>
+        </div>
 
+        <section class="series-catalogue" id="catalogue" aria-labelledby="catalogue-title">
+            <div class="series-section-heading">
+                <div>
+                    <p class="series-eyebrow">LA SÉLECTION</p>
+                    <h2 id="catalogue-title">Séries incontournables</h2>
+                </div>
+                <p class="series-count" id="series-count" aria-live="polite">9 séries</p>
+            </div>
 
+            <form class="series-filters" id="series-filters">
+                <label class="series-search">
+                    <span>Rechercher</span>
+                    <input id="series-search" type="search" placeholder="Ex. Beast Wars" autocomplete="off">
+                </label>
+                <label>
+                    <span>Période</span>
+                    <select id="series-period">
+                        <option value="all">Toutes les années</option>
+                        <option value="before-2000">Avant 2000</option>
+                        <option value="2000s">2000–2009</option>
+                        <option value="2010s">2010–2019</option>
+                        <option value="2020s">2020 et après</option>
+                    </select>
+                </label>
+                <label>
+                    <span>Animation</span>
+                    <select id="series-format">
+                        <option value="all">Tous les styles</option>
+                        <option value="2d">Animation 2D</option>
+                        <option value="cgi">Images de synthèse</option>
+                        <option value="anime">Style anime</option>
+                    </select>
+                </label>
+                <button class="series-reset" id="series-reset" type="button">Réinitialiser</button>
+            </form>
+
+            <div class="series-grid" id="series-grid">
+                <article class="series-card" data-year="1984" data-format="2d">
+                    <div class="series-card__art">
+                        <img src="https://tfwiki.net/mediawiki/images2/thumb/7/73/Autobot_roll_call-panning_shot_stitched-MTMTE1.jpg/700px-Autobot_roll_call-panning_shot_stitched-MTMTE1.jpg" alt="Les Autobots de la série animée originale" loading="lazy">
+                        <span class="series-card__tag">La série originale</span>
+                    </div>
+                    <div class="series-card__body">
+                        <p class="series-card__year">1984 — 1987</p>
+                        <h3>The Transformers</h3>
+                        <p>La série qui a lancé la légende : Autobots et Decepticons poursuivent leur guerre sur Terre.</p>
+                    </div>
+                </article>
+
+                <article class="series-card" data-year="1996" data-format="cgi">
+                    <div class="series-card__art">
+                        <img src="https://tfwiki.net/mediawiki/images2/4/4c/Alliance_Beast_Wars_Vol1_DVD.jpg" alt="Visuel de la série Beast Wars" loading="lazy">
+                        <span class="series-card__tag">Les guerres des bêtes</span>
+                    </div>
+                    <div class="series-card__body">
+                        <p class="series-card__year">1996 — 1999</p>
+                        <h3>Beast Wars</h3>
+                        <p>Maximaux et Predacons s'affrontent sur une Terre préhistorique dans une aventure en images de synthèse.</p>
+                    </div>
+                </article>
+
+                <article class="series-card" data-year="1999" data-format="cgi">
+                    <div class="series-card__art">
+                        <img src="https://tfwiki.net/mediawiki/images2/d/dc/Beast-Machines-cartoon-poster.jpg" alt="Affiche de Beast Machines" loading="lazy">
+                        <span class="series-card__tag">La suite de Beast Wars</span>
+                    </div>
+                    <div class="series-card__body">
+                        <p class="series-card__year">1999 — 2000</p>
+                        <h3>Beast Machines</h3>
+                        <p>De retour sur Cybertron, les héros doivent libérer leur planète d'une nouvelle menace.</p>
+                    </div>
+                </article>
+
+                <article class="series-card" data-year="2002" data-format="anime">
+                    <div class="series-card__art">
+                        <img src="https://tfwiki.net/mediawiki/images2/f/f6/Armada-DVD-TFouVideo-Vol3.jpg" alt="Visuel de Transformers: Armada" loading="lazy">
+                        <span class="series-card__tag">La trilogie Unicron</span>
+                    </div>
+                    <div class="series-card__body">
+                        <p class="series-card__year">2002 — 2003</p>
+                        <h3>Transformers: Armada</h3>
+                        <p>La quête des Mini-Cons entraîne les Autobots et les Decepticons dans une bataille décisive.</p>
+                    </div>
+                </article>
+
+                <article class="series-card" data-year="2007" data-format="2d">
+                    <div class="series-card__art">
+                        <img src="https://tfwiki.net/mediawiki/images2/a/a3/TransformersAnimatedPoster.jpg" alt="Affiche de Transformers Animated" loading="lazy">
+                        <span class="series-card__tag">Une nouvelle génération</span>
+                    </div>
+                    <div class="series-card__body">
+                        <p class="series-card__year">2007 — 2009</p>
+                        <h3>Transformers: Animated</h3>
+                        <p>Une équipe d'Autobots découvre la Terre et se retrouve face à un Megatron plus dangereux que jamais.</p>
+                    </div>
+                </article>
+
+                <article class="series-card" data-year="2010" data-format="cgi">
+                    <div class="series-card__art">
+                        <img src="https://tfwiki.net/mediawiki/images2/9/96/TransformersPrimePremierePoster.jpg" alt="Affiche de Transformers: Prime" loading="lazy">
+                        <span class="series-card__tag">La saga Prime</span>
+                    </div>
+                    <div class="series-card__body">
+                        <p class="series-card__year">2010 — 2013</p>
+                        <h3>Transformers: Prime</h3>
+                        <p>Optimus Prime et son équipe protègent les humains tandis que la guerre fait rage sur Terre.</p>
+                    </div>
+                </article>
+
+                <article class="series-card" data-year="2011" data-format="cgi">
+                    <div class="series-card__art">
+                        <img src="https://tfwiki.net/mediawiki/images2/thumb/2/2b/Rescue_Bots_cartoon_title_screen.jpg/700px-Rescue_Bots_cartoon_title_screen.jpg" alt="Visuel de Transformers: Rescue Bots" loading="lazy">
+                        <span class="series-card__tag">Les héros du secours</span>
+                    </div>
+                    <div class="series-card__body">
+                        <p class="series-card__year">2011 — 2016</p>
+                        <h3>Transformers: Rescue Bots</h3>
+                        <p>Une équipe de secouristes robots apprend à travailler avec une famille humaine sur l'île de Griffin Rock.</p>
+                    </div>
+                </article>
+
+                <article class="series-card" data-year="2018" data-format="cgi">
+                    <div class="series-card__art">
+                        <img src="https://tfwiki.net/mediawiki/images2/thumb/0/0b/Cyberverse_show_promo_image.jpg/700px-Cyberverse_show_promo_image.jpg" alt="Visuel promotionnel de Transformers: Cyberverse" loading="lazy">
+                        <span class="series-card__tag">La mémoire de Bumblebee</span>
+                    </div>
+                    <div class="series-card__body">
+                        <p class="series-card__year">2018 — 2021</p>
+                        <h3>Transformers: Cyberverse</h3>
+                        <p>Bumblebee part à la recherche de ses souvenirs et retrouve ses alliés au fil d'une aventure sur Cybertron et la Terre.</p>
+                    </div>
+                </article>
+
+                <article class="series-card" data-year="2022" data-format="cgi">
+                    <div class="series-card__art">
+                        <img src="https://tfwiki.net/mediawiki/images2/thumb/1/1c/Transformers-EarthSpark-Poster-Nick.jpg/700px-Transformers-EarthSpark-Poster-Nick.jpg" alt="Affiche de Transformers: EarthSpark" loading="lazy">
+                        <span class="series-card__tag">La nouvelle génération</span>
+                    </div>
+                    <div class="series-card__body">
+                        <p class="series-card__year">2022 — 2024</p>
+                        <h3>Transformers: EarthSpark</h3>
+                        <p>Les premiers Transformers nés sur Terre trouvent leur place auprès d'une nouvelle famille d'alliés.</p>
+                    </div>
+                </article>
+            </div>
+            <p class="series-empty" id="series-empty" hidden>Aucune série ne correspond à ces filtres.</p>
+        </section>
+    </main>
+    <footer class="site-footer" id="footer">
+        <div class="footer-main">
+            <div class="footer-brand">
+                <a class="footer-logo" href="../index.html">TRANSFORMERS</a>
+                <p class="lati">NUMBER 0777202049</p>
+            </div>
+            <nav class="footer-nav" aria-label="Navigation de pied de page">
+                <a href="../index.html#flagr">Médias</a>
+                <a href="../index.html#flag">Les factions</a>
+                <a href="../transition/ensavoirplus.html">En savoir plus</a>
+            </nav>
+            <a class="footer-top" href="#top">Retour en haut <span aria-hidden="true">↑</span></a>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; TRANSFORMERS — MORE THAN MEETS THE EYE - Tous droits réservés. - Dernière mise à jour le 06/12/2026</span>
+            <span>Site fan non officiel</span>
+        </div>
+    </footer>
+    <script src="../js/series-catalog.js" defer></script>
 </body>
 </html>

@@ -6,11 +6,12 @@
     <link rel="stylesheet" href="../style/Alien.css">
     <link rel="stylesheet" href="../style/quintesson-tribunal.css">
     <link rel="stylesheet" href="../style/alien-species.css">
+    <link rel="stylesheet" href="../style/site-nav.css">
     <script src="../js/quintesson-tribunal.js" defer></script>
     <script src="../js/alien-species.js" defer></script>
     <title>Les aliens - Transformers</title>
 </head>
-<body>
+<body class="theme-alien">
     <div class="site-intro" aria-hidden="true">
  <div class="intro-content">
 <span class="intro-beam"></span>
@@ -18,34 +19,30 @@
  <h1 class="intro-tagline">GUILTY OR INNOCENT</h1>
 </div>
 </div>
-    <header>
+    <header class="site-nav-header">
         <nav>
-            <div class="tr">
-            <h1 href="" class="logo"> TRANSFROMERS</h1>
-            <audio src="../music/slogan.mp3" preload="auto"></audio>
-            </div>
-            <div class="menu">
-                <ul class="link">
-                    <li><a href="../index.html"><button class="h">Accueil</button></a></li>
-                    <li><a href="#footer"><button  class="h">Contacts</button></a></li>
-                </ul>
-            </div>
+            <a class="logo" href="../index.html">TRANSFORMERS</a>
+            <ul class="h" >
+                <li><a href="../index.html" aria-current="page">Accueil</a></li>
+                <li><a href="../index.html#flagr">Médias</a></li>
+                <li><a href="../index.html#flag">Factions</a></li>
+                <li><a href="../index.html#activites">Activités</a></li>
+                <li><a href="../index.html#footer">Contacts</a></li>
+            </ul>
         </nav>
     </header>
-
-
 
 
 
     <main class="quintesson-selection">
         <section class="alien-archive-carousel" aria-label="Archives des peuples extraterrestres">
             <div class="alien-archive__controls">
-                <button class="alien-archive__button" type="button" data-archive-prev aria-controls="alien-archive-track" aria-label="Afficher le tribunal Quintesson" disabled>
-                    <span aria-hidden="true">←</span> Tribunal Quintesson
+                <button class="alien-archive__button" type="button" data-archive-prev aria-controls="alien-archive-track" aria-label="Afficher l’archive précédente" disabled>
+                    <span aria-hidden="true">←</span> Archive précédente
                 </button>
-                <p class="alien-archive__status" id="alien-archive-status" aria-live="polite">01 / 02 · Tribunal Quintesson</p>
-                <button class="alien-archive__button" type="button" data-archive-next aria-controls="alien-archive-track" aria-label="Afficher l’archive galactique">
-                    Archive galactique <span aria-hidden="true">→</span>
+                <p class="alien-archive__status" id="alien-archive-status" aria-live="polite">01 / 03 · Tribunal Quintesson</p>
+                <button class="alien-archive__button" type="button" data-archive-next aria-controls="alien-archive-track" aria-label="Afficher l’archive suivante">
+                    Archive suivante <span aria-hidden="true">→</span>
                 </button>
             </div>
             <div class="alien-archive__track" id="alien-archive-track" tabindex="0" aria-label="Faites défiler horizontalement pour passer d’une archive à l’autre">
@@ -78,6 +75,33 @@
                         <div id="alien-species-grid"></div>
                     </section>
                 </section>
+                <section class="alien-archive__slide" aria-label="Vidéos des espèces extraterrestres">
+                    <section class="alien-video-archive" id="alien-video-archive" aria-labelledby="alien-video-title">
+                        <header class="alien-video__header">
+                            <p class="alien-video__kicker">VISIONNAGE PAR ESPÈCE</p>
+                            <h2 class="alien-video__title" id="alien-video-title">Vidéos des peuples extraterrestres</h2>
+                            <p class="alien-video__intro">Choisissez une espèce pour afficher une vidéo liée à son histoire dans Transformers.</p>
+                        </header>
+                        <div class="alien-video__layout">
+                            <div class="alien-video__selection">
+                                <label class="alien-video__label" for="alien-video-species">Choisir une espèce</label>
+                                <select class="alien-video__select" id="alien-video-species"></select>
+                                <p class="alien-video__caption" id="alien-video-caption" aria-live="polite"></p>
+                                <a class="alien-video__link" id="alien-video-link" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">Ouvrir cette vidéo sur YouTube</a>
+                            </div>
+                            <div class="alien-video__player">
+                                <iframe
+                                    id="alien-species-video"
+                                    title="Vidéo sur l’espèce sélectionnée"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    referrerpolicy="strict-origin-when-cross-origin"
+                                    allowfullscreen
+                                    loading="lazy"
+                                ></iframe>
+                            </div>
+                        </div>
+                    </section>
+                </section>
             </div>
         </section>
     </main>
@@ -96,10 +120,11 @@
                 <a href="../index.html#factions">Les factions</a>
                 <a href="../transition/ensavoirplus.html">En savoir plus</a>
             </nav>
-            <a class="footer-top" href="#">Retour en haut <span aria-hidden="true">↑</span></a>
+            <a class="footer-top" href="#main">Retour en haut <span aria-hidden="true">↑</span></a>
+            <a class="footer-rival" href="./Human.html">Back to Earth <span aria-hidden="true">➔</span></a>
         </div>
         <div class="footer-bottom">
-            <span>&copy;  TRANSFORMERS — MORE THAN MEETS THE EYE - Tous droits réservés. - Dernière mise à jour le 29/11/2026</span>
+            <span>&copy;  TRANSFORMERS — MORE THAN MEETS THE EYE - Tous droits réservés. - Dernière mise à jour le 06/12/2026</span>
             <span>Site fan non officiel</span>
         </div>
     </footer>

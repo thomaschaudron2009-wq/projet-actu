@@ -1,6 +1,9 @@
 const conteneurCartes = document.getElementById("conteneurCartes");
 const btnPrecedent = document.getElementById("btnReculer");
 const btnSuivant = document.getElementById("btnAvancer");
+const conteneurMedias = document.getElementById("Carts");
+const btnMediaPrecedent = document.getElementById("btnMediaReculer");
+const btnMediaSuivant = document.getElementById("btnMediaAvancer");
 
 let audioActif;
 
@@ -33,5 +36,13 @@ btnAvancer.onclick = function () {
 
 btnReculer.onclick = function () {
   conteneurCartes.scrollLeft -= 270;
+};
+
+btnMediaSuivant.onclick = function () {
+  conteneurMedias.scrollLeft += 270;
+};
+
+btnMediaPrecedent.onclick = function () {
+  conteneurMedias.scrollLeft -= 270;
 };
 

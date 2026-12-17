@@ -5,11 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../style/Evils.css">
     <link rel="stylesheet" href="../style/cosmic-carousel.css">
+    <link rel="stylesheet" href="../style/prime-artifacts.css">
+    <link rel="stylesheet" href="../style/site-nav.css">
     <script src="../js/evil-carousel.js" defer></script>
     <script src="../js/cosmic-carousel.js" defer></script>
+    <script src="../js/prime-artifacts.js" defer></script>
     <title>Les antagonistes - Transformers</title>
 </head>
-<body>
+<body class="theme-evils">
     <div class="site-intro" aria-hidden="true">
         <span class="intro-door intro-door-left"></span>
         <span class="intro-door intro-door-right"></span>
@@ -18,19 +21,16 @@
             <p class="intro-count">LES DESTRUCTEURS D'ESPOIR</p>
         </div>
     </div>
-    <header>
+    <header class="site-nav-header">
         <nav>
-            <div class="tr">
-            <h1 href="" class="logo"> TRANSFROMERS</h1>
-            <audio src="../music/slogan.mp3" preload="auto"></audio>
-            </div>
-            <div class="menu">
-                <ul class="link">
-                    <li><a href="../flag/good.html"><button class="h">TO THE LIGHT</button></a></li>
-                    <li><a href="../index.html"><button class="h">Accueil</button></a></li>
-                    <li><a href="#footer"><button  class="h">Contacts</button></a></li>
-                </ul>
-            </div>
+            <a class="logo" href="../index.html">TRANSFORMERS</a>
+            <ul class="h" >
+                <li><a href="../index.html" aria-current="page">Accueil</a></li>
+                <li><a href="../index.html#activites">Activités</a></li>
+                <li><a href="../index.html#flagr">Médias</a></li>
+                <li><a href="../index.html#flag">Factions</a></li>
+                <li><a href="../index.html#footer">Contacts</a></li>
+            </ul>
         </nav>
     </header>
 
@@ -75,6 +75,18 @@
                 <button class="evil-carousel__button evil-carousel__details" id="evil-details-button" type="button" aria-haspopup="dialog" aria-controls="evil-details-dialog">En savoir plus</button>
             </div>
         </section>
+
+        <section class="prime-artifacts unicron-artifacts" aria-labelledby="unicron-artifacts-title">
+            <h2 class="prime-artifacts__title" id="unicron-artifacts-title">LES ARTEFACTS LIÉS À UNICRON</h2>
+            <p class="prime-artifacts__intro">Reliques et énergies associées à Unicron dans différentes continuités, dont certaines ont aussi des liens avec Primus.</p>
+            <div class="prime-artifacts__stage" id="unicron-artifacts-carousel" role="group" aria-label="Navigation des artefacts d'Unicron" aria-roledescription="carrousel">
+                <div class="prime-artifacts__controls">
+                    <button class="prime-artifacts__button prime-artifacts__previous" type="button" aria-label="Afficher l’artefact précédent"><span aria-hidden="true">&larr;</span></button>
+                    <button class="prime-artifacts__button prime-artifacts__next" type="button" aria-label="Afficher l’artefact suivant"><span aria-hidden="true">&rarr;</span></button>
+                </div>
+            </div>
+            <p class="prime-artifacts__counter" id="unicron-artifacts-counter" aria-live="polite" aria-atomic="true"></p>
+        </section>
     </main>
 
     <dialog class="evil-details-dialog" id="evil-details-dialog" aria-labelledby="evil-details-title">
@@ -86,6 +98,10 @@
             <div class="evil-details-summary">
                 <div class="evil-details-image" id="evil-details-image"></div>
                 <p class="evil-details-description" id="evil-details-description"></p>
+            </div>
+            <div class="evil-details-video">
+                <iframe id="evil-details-video" title="Vidéo sur le personnage sélectionné" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <a id="evil-details-video-link" target="_blank" rel="noopener noreferrer"></a>
             </div>
             <section class="evil-details-abilities" aria-labelledby="evil-details-abilities-title">
                 <h3 id="evil-details-abilities-title">Capacités</h3>
@@ -112,10 +128,11 @@
                 <a href="../index.html#factions">Les factions</a>
                 <a href="../transition/ensavoirplus.html">En savoir plus</a>
             </nav>
-            <a class="footer-top" href="#">Retour en haut <span aria-hidden="true">↑</span></a>
+            <a class="footer-top" href="#main">Retour en haut <span aria-hidden="true">↑</span></a>
+            <a class="footer-rival" href="./good.html">Choose the light <span aria-hidden="true">➔</span></a>
         </div>
         <div class="footer-bottom">
-            <span>&copy;  TRANSFORMERS — MORE THAN MEETS THE EYE - Tous droits réservés. - Dernière mise à jour le 29/11/2026</span>
+            <span>&copy;  TRANSFORMERS — MORE THAN MEETS THE EYE - Tous droits réservés. - Dernière mise à jour le 06/12/2026</span>
             <span>Site fan non officiel</span>
         </div>
     </footer>

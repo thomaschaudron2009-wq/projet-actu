@@ -4,61 +4,59 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../style/Comics.css">
+    <link rel="stylesheet" href="../style/site-nav.css">
     <script src="../js/comics-carousel.js" defer></script>
     <title>Comics - Transformers</title>
 </head>
-<body>
-         <header>
+<body class="theme-comics">
+    <header class="site-nav-header">
         <nav>
-            <div class="tr">
-            <h1 href="" class="logo"> TRANSFROMERS</h1>
-            <audio src="../music/slogan.mp3" preload="auto"></audio>
-            </div>
-            <div class="menu">
-                <ul class="link">
-                    <li><a href="../index.html"><button href="" class="h">Accueil</button></a></li>
-                    <li><a href="../index.html#flagr"><button href="" class="h">Choix</button></a></li>
-                    <li><a href="../index.html#footer"><button  class="h">Contact</button></a></li>
-                </ul>
-            </div>
+            <a class="logo" href="../index.html">TRANSFORMERS</a>
+            <ul class="h">
+                <li><a href="../index.html" aria-current="page">Accueil</a></li>
+                <li><a href="../index.html#activites">Activités</a></li>
+                <li><a href="../index.html#flagr">Médias</a></li>
+                <li><a href="../index.html#flag">Factions</a></li>
+                <li><a href="../index.html#footer">Contacts</a></li>
+            </ul>
         </nav>
-    </header> 
+    </header>
     <main>
         <div class="hero-carousel" aria-label="Histoire des comics Transformers">
             <div class="hero-track">
                 <section class="hero-section hero-section-1">
                     <div class="hero">
-                        <h1>MARVEL COMISC(1984-1994)</h1>
-                        <p>La première arriver des transformers sur Terre!</p>
+                        <h1>MARVEL COMICS (1984-1991)</h1>
+                        <p>La première apparition des Transformers sur Terre !</p>
                         <div class="btn-hero-action">
-                            <a href=""><button>Découvrir</button></a>
+                            <button type="button" class="btn-solid theme-primary" data-bs-toggle="dialog" data-bs-target="#comicsDialogMarvel" aria-haspopup="dialog">Découvrir</button>
                         </div>
                     </div>
                 </section>
                 <section class="hero-section hero-section-2">
                     <div class="hero">
-                        <h1>DREAMWAVE(1994-2005)</h1>
-                        <p>Les prémise de l'aire moderne de transformers!</p>
+                        <h1>DREAMWAVE (2002-2004)</h1>
+                        <p>Les prémices de l’ère moderne des Transformers !</p>
                         <div class="btn-hero-action">
-                            <a href=""><button>Découvrir</button></a>
+                            <button type="button" class="btn-solid theme-primary" data-bs-toggle="dialog" data-bs-target="#comicsDialogDreamwave" aria-haspopup="dialog">Découvrir</button>
                         </div>
                     </div>
                 </section>
                 <section class="hero-section hero-section-3">
                     <div class="hero">
-                        <h1>IDW(2005-2022)</h1>
-                        <p>L'histoire la plus développer parmi tous!</p>
+                        <h1>IDW (2005-2022)</h1>
+                        <p>Une saga ambitieuse, racontée à travers plusieurs séries !</p>
                         <div class="btn-hero-action">
-                            <a href=""><button>Découvrir</button></a>
+                            <button type="button" class="btn-solid theme-primary" data-bs-toggle="dialog" data-bs-target="#comicsDialogIdw" aria-haspopup="dialog">Découvrir</button>
                         </div>
                     </div>
                 </section>
                 <section class="hero-section hero-section-4">
                     <div class="hero">
-                        <h1>IMAGE COMISC</h1>
-                        <p>Une toute nouvelle avanture!</p>
+                        <h1>SKYBOUND / IMAGE (2023-EN COURS)</h1>
+                        <p>Une toute nouvelle aventure !</p>
                         <div class="btn-hero-action">
-                            <a href=""><button>Découvrir</button></a>
+                            <button type="button" class="btn-solid theme-primary" data-bs-toggle="dialog" data-bs-target="#comicsDialogSkybound" aria-haspopup="dialog">Découvrir</button>
                         </div>
                     </div>
                 </section>
@@ -66,6 +64,82 @@
             <button class="carousel-control carousel-previous" type="button" aria-label="Slide précédente">‹</button>
             <button class="carousel-control carousel-next" type="button" aria-label="Slide suivante">›</button>
         </div>
+        <dialog class="dialog dialog-fullscreen" id="comicsDialogMarvel" aria-labelledby="comicsDialogMarvelLabel">
+            <div class="dialog-header">
+                <h2 class="dialog-title" id="comicsDialogMarvelLabel">Marvel Comics — repères de publication</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Fermer"></button>
+            </div>
+            <div class="dialog-body">
+                <dl class="dialog-details">
+                    <div><dt>Éditeur</dt><dd>Marvel Comics (édition américaine)</dd></div>
+                    <div><dt>Période</dt><dd>1984–1991</dd></div>
+                    <div><dt>Série principale</dt><dd>80 numéros</dd></div>
+                    <div><dt>Publications liées</dt><dd>4 annuals et plusieurs mini-séries. L’édition britannique est distincte.</dd></div>
+                    <div><dt>Albums reliés</dt><dd>Le nombre de volumes varie selon les rééditions et les collections.</dd></div>
+                    <div><dt>Continuité</dt><dd>La première continuité Marvel originale des Transformers.</dd></div>
+                </dl>
+            </div>
+            <div class="dialog-footer">
+                <button type="button" class="btn-solid theme-secondary" data-bs-dismiss="dialog">Fermer</button>
+            </div>
+        </dialog>
+        <dialog class="dialog dialog-fullscreen" id="comicsDialogDreamwave" aria-labelledby="comicsDialogDreamwaveLabel">
+            <div class="dialog-header">
+                <h2 class="dialog-title" id="comicsDialogDreamwaveLabel">Dreamwave — repères de publication</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Fermer"></button>
+            </div>
+            <div class="dialog-body">
+                <dl class="dialog-details">
+                    <div><dt>Éditeur</dt><dd>Dreamwave Productions</dd></div>
+                    <div><dt>Période</dt><dd>2002–2004</dd></div>
+                    <div><dt>Séries</dt><dd>Plusieurs titres, dont Generation One, Armada, Energon et The War Within.</dd></div>
+                    <div><dt>Exemple de série</dt><dd>Transformers: Armada compte 18 numéros; son récit se poursuit dans Energon.</dd></div>
+                    <div><dt>Albums reliés</dt><dd>Le nombre dépend des titres et des éditions compilées; la publication Dreamwave s’est arrêtée en 2004.</dd></div>
+                    <div><dt>Continuité</dt><dd>Plusieurs univers et séries, dont une nouvelle version de Generation One et l’univers Armada.</dd></div>
+                </dl>
+            </div>
+            <div class="dialog-footer">
+                <button type="button" class="btn-solid theme-secondary" data-bs-dismiss="dialog">Fermer</button>
+            </div>
+        </dialog>
+        <dialog class="dialog dialog-fullscreen" id="comicsDialogIdw" aria-labelledby="comicsDialogIdwLabel">
+            <div class="dialog-header">
+                <h2 class="dialog-title" id="comicsDialogIdwLabel">IDW Publishing — repères de publication</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Fermer"></button>
+            </div>
+            <div class="dialog-body">
+                <dl class="dialog-details">
+                    <div><dt>Éditeur</dt><dd>IDW Publishing</dd></div>
+                    <div><dt>Période</dt><dd>2005–décembre 2022</dd></div>
+                    <div><dt>Séries</dt><dd>Deux grandes continuités (lancées en 2005 et 2019), racontées dans de nombreuses séries, mini-séries et numéros spéciaux.</dd></div>
+                    <div><dt>Titres connus</dt><dd>More Than Meets the Eye, Robots in Disguise, Lost Light et Transformers.</dd></div>
+                    <div><dt>Volumes reliés</dt><dd>Plusieurs collections; le total varie selon la continuité et les titres inclus.</dd></div>
+                    <div><dt>Fin de licence</dt><dd>IDW a publié les comics Transformers jusqu’en décembre 2022.</dd></div>
+                </dl>
+            </div>
+            <div class="dialog-footer">
+                <button type="button" class="btn-solid theme-secondary" data-bs-dismiss="dialog">Fermer</button>
+            </div>
+        </dialog>
+        <dialog class="dialog dialog-fullscreen" id="comicsDialogSkybound" aria-labelledby="comicsDialogSkyboundLabel">
+            <div class="dialog-header">
+                <h2 class="dialog-title" id="comicsDialogSkyboundLabel">Skybound / Image Comics — repères de publication</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Fermer"></button>
+            </div>
+            <div class="dialog-body">
+                <dl class="dialog-details">
+                    <div><dt>Éditeur</dt><dd>Skybound Entertainment, publié sous le label Image Comics</dd></div>
+                    <div><dt>Période</dt><dd>Depuis 2023 — en cours</dd></div>
+                    <div><dt>Série principale</dt><dd>The Transformers (2023), série en cours; le nombre de numéros évolue avec les parutions.</dd></div>
+                    <div><dt>Univers partagé</dt><dd>Fait partie de l’Energon Universe, avec notamment Void Rivals et les séries G.I. Joe.</dd></div>
+                    <div><dt>Volumes reliés</dt><dd>Les recueils sont publiés au fil de la série; leur nombre est donc susceptible de changer.</dd></div>
+                    <div><dt>Continuité</dt><dd>Nouvelle continuité indépendante des séries Marvel, Dreamwave et IDW.</dd></div>
+                </dl>
+            </div>
+            <div class="dialog-footer">
+                <button type="button" class="btn-solid theme-secondary" data-bs-dismiss="dialog">Fermer</button>
+            </div>
+        </dialog>
     </main>
      <section id="footer">
     <footer class="site-footer" id="contact">
@@ -75,14 +149,14 @@
                 <p class="lati">NUMBER 0777202049</p>
             </div>
             <nav class="footer-nav" aria-label="Navigation de pied de page">
-                <a href="../index.html">Médias</a>
-                <a href="../index.html">Les factions</a>
+                <a href="../index.html#flagr">Médias</a>
+                <a href="../index.html#flag">Les factions</a>
                 <a href="../transition/ensavoirplus.html">En savoir plus</a>
             </nav>
             <a class="footer-top" href="#">Retour en haut <span aria-hidden="true">↑</span></a>
         </div>
         <div class="footer-bottom">
-            <span>&copy;  TRANSFORMERS — MORE THAN MEETS THE EYE - Tous droits réservés. - Dernière mise à jour le 29/11/2026</span>
+            <span>&copy;  TRANSFORMERS — MORE THAN MEETS THE EYE - Tous droits réservés. - Dernière mise à jour le 06/12/2026</span>
             <span>Site fan non officiel</span>
         </div>
     </footer>

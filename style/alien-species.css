@@ -69,8 +69,11 @@
     overscroll-behavior-x: contain;
     scroll-behavior: smooth;
     scroll-snap-type: x mandatory;
-    scrollbar-color: rgba(197, 255, 66, 0.7) rgba(16, 21, 11, 0.8);
-    scrollbar-width: thin;
+    scrollbar-width: none;
+}
+
+.alien-archive__track::-webkit-scrollbar {
+    display: none;
 }
 
 .alien-archive__slide {
@@ -317,6 +320,140 @@
     outline-offset: 4px;
 }
 
+.alien-video-archive {
+    --species-ink: #edf2e4;
+    --species-muted: #bdc8ae;
+    --species-line: rgba(215, 231, 191, 0.2);
+    --species-accent: #c5ff42;
+    width: 100%;
+    padding: clamp(1.25rem, 4vw, 3rem);
+    overflow: hidden;
+    color: var(--species-ink);
+    background:
+        radial-gradient(ellipse at 86% 0%, rgba(119, 148, 72, 0.15), transparent 34rem),
+        linear-gradient(145deg, #171c14, #0c100b 72%);
+    border: 1px solid rgba(220, 237, 197, 0.2);
+    border-top: 3px solid var(--species-accent);
+    border-radius: 22px;
+    box-shadow: 0 24px 60px rgba(8, 15, 5, 0.24);
+}
+
+.alien-video-archive *,
+.alien-video-archive *::before,
+.alien-video-archive *::after {
+    box-sizing: border-box;
+}
+
+.alien-video__header {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--species-line);
+}
+
+.alien-video__kicker {
+    margin: 0 0 0.65rem;
+    color: var(--species-accent);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+}
+
+.alien-video__title {
+    margin: 0;
+    color: var(--species-ink);
+    font-family: "Courier New", Courier, monospace;
+    font-size: clamp(1.6rem, 4vw, 2.6rem);
+    line-height: 1.12;
+}
+
+.alien-video__intro {
+    margin: 0.8rem 0 0;
+    color: #d3ddc7;
+    font-size: 0.98rem;
+    line-height: 1.65;
+}
+
+.alien-video__layout {
+    display: grid;
+    grid-template-columns: minmax(210px, 0.72fr) minmax(0, 1.8fr);
+    align-items: start;
+    gap: 1.25rem;
+}
+
+.alien-video__selection {
+    display: flex;
+    min-width: 0;
+    padding: 1.1rem;
+    flex-direction: column;
+    align-items: flex-start;
+    background: rgba(20, 26, 17, 0.92);
+    border: 1px solid var(--species-line);
+    border-radius: 14px;
+}
+
+.alien-video__label {
+    margin-bottom: 0.55rem;
+    color: var(--species-accent);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.alien-video__select {
+    width: 100%;
+    min-height: 2.9rem;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid rgba(197, 255, 66, 0.48);
+    border-radius: 0.55rem;
+    color: var(--species-ink);
+    background: #10150b;
+    font: 0.9rem/1.4 "Courier New", Courier, monospace;
+}
+
+.alien-video__select:focus-visible,
+.alien-video__link:focus-visible {
+    outline: 3px solid #f4ffd8;
+    outline-offset: 3px;
+}
+
+.alien-video__caption {
+    min-height: 3.2rem;
+    margin: 1rem 0;
+    color: #d0d9c5;
+    font-size: 0.88rem;
+    line-height: 1.55;
+}
+
+.alien-video__link {
+    margin-top: auto;
+    color: var(--species-accent);
+    font-size: 0.82rem;
+    font-weight: 700;
+    line-height: 1.5;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.alien-video__player {
+    min-width: 0;
+    min-height: 220px;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    background: #050705;
+    border: 1px solid rgba(197, 255, 66, 0.3);
+    border-radius: 14px;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.28);
+}
+
+.alien-video__player iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 220px;
+    border: 0;
+}
+
 @media (max-width: 760px) {
     #alien-species-catalog .alien-species__header {
         grid-template-columns: 1fr;
@@ -334,6 +471,20 @@
 
     #alien-species-catalog .alien-species__entry:last-child {
         grid-column: 1 / -1;
+    }
+
+    .alien-video__layout {
+        grid-template-columns: 1fr;
+    }
+
+    .alien-video__player {
+        height: clamp(200px, 56vw, 360px);
+        min-height: 0;
+        aspect-ratio: auto;
+    }
+
+    .alien-video__player iframe {
+        min-height: 0;
     }
 }
 
@@ -380,6 +531,15 @@
         flex-direction: column;
         gap: 0.25rem;
     }
+
+    .alien-video-archive {
+        padding: 1rem;
+        border-radius: 16px;
+    }
+
+    .alien-video__player iframe {
+        min-height: 200px;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -398,4 +558,5 @@
     #alien-species-catalog .alien-species__entry:hover {
         transform: none;
     }
+
 }

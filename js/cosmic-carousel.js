@@ -5,6 +5,7 @@ const allCosmicFigures = [
         description: "Le créateur des Transformers et l'architecte de leur monde.",
         accent: "#48e4d2",
         glow: "#176fc4",
+        hoverSound: "https://cdn.freesound.org/previews/877/877982_19512113-lq.mp3",
         image: "https://i.pinimg.com/736x/60/9d/95/609d95e4ff8ae5dbad527a776c2b74ef.jpg",
         videoId: "TqvxKVqi2RA",
         abilities: ["Création des Transformers", "Transformation en planète Cybertron", "Pouvoirs cosmiques liés à la Matrice"],
@@ -15,6 +16,7 @@ const allCosmicFigures = [
         description: "Le colosse du Chaos, menace de tous les univers.",
         accent: "#ff3b50",
         glow: "#861344",
+        hoverSound: "https://cdn.freesound.org/previews/879/879267_19512113-lq.mp3",
         image: "https://i.pinimg.com/1200x/6c/e8/76/6ce876edb4fd5cbede2994356a530ae5.jpg",
         videoId: "VKqaHbRB_AQ",
         abilities: ["Transformation en planète", "Dévoration de mondes", "Création et commandement de serviteurs"],
@@ -57,13 +59,33 @@ const figureMarkup = (figure) => `
             <p class="cosmic-slide__title">${figure.title}</p>
             <p class="cosmic-slide__description">${figure.description}</p>
         </div>
+        <audio class="cosmic-slide__audio" src="${figure.hoverSound}" preload="auto"></audio>
     </article>`;
 
+let activeCosmicAudio;
 const cosmicSlides = cosmicFigures.map((figure) => {
     const slide = document.createElement("div");
     slide.className = "cosmic-slide-wrapper";
     slide.innerHTML = figureMarkup(figure);
     cosmicCarousel.append(slide);
+
+    const nameButton = slide.querySelector(".cosmic-slide__name");
+    const audio = slide.querySelector(".cosmic-slide__audio");
+
+    nameButton.addEventListener("mouseenter", () => {
+        if (activeCosmicAudio) {
+            activeCosmicAudio.pause();
+        }
+
+        activeCosmicAudio = audio;
+        audio.currentTime = 0;
+        audio.play().catch((error) => {
+            if (error.name !== "AbortError") {
+                console.error(`Impossible de lancer l'audio de ${figure.name} :`, error);
+            }
+        });
+    });
+
     return slide;
 });
 

@@ -1,6 +1,10 @@
 
 body {
-    background: linear-gradient(220deg,  blueviolet, black);
+    background:
+        linear-gradient(rgb(25 121 96 / 48%) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(25 121 96 / 48%) 1px, transparent 1px),
+        linear-gradient(220deg, blueviolet, black);
+    background-size: 48px 48px, 48px 48px, 100% 100%;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -286,8 +290,10 @@ a{
     padding: 2rem;
     flex: 1;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: 4rem;
 }
 
 .evil-carousel {
@@ -337,6 +343,11 @@ a{
 .evil-card.is-next {
     z-index: 1;
     opacity: 0.62;
+    pointer-events: auto;
+}
+
+.evil-card.is-current {
+    pointer-events: auto;
 }
 
 .evil-card.is-previous {
@@ -360,6 +371,38 @@ a{
     width: 100%;
     height: calc(100% - 4.5rem);
     background: radial-gradient(ellipse at 50% 35%, color-mix(in srgb, var(--evil-accent) 27%, #10121e), #09070c 68%);
+    transition: opacity 300ms ease, transform 300ms ease, filter 300ms ease;
+}
+
+.evil-card__photo {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: calc(100% - 4.5rem);
+    object-fit: cover;
+    object-position: center top;
+    opacity: 0;
+    transform: scale(1.06);
+    transition: opacity 300ms ease, transform 450ms ease;
+}
+
+.evil-card.has-photo:hover .evil-card__photo,
+.evil-card.has-photo:focus-visible .evil-card__photo {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.evil-card.has-photo:hover .evil-card__portrait,
+.evil-card.has-photo:focus-visible .evil-card__portrait {
+    opacity: 0;
+    filter: blur(4px);
+    transform: scale(0.96);
+}
+
+.evil-card:focus-visible {
+    outline: 3px solid var(--evil-accent);
+    outline-offset: 4px;
 }
 
 .evil-card__name {
@@ -480,15 +523,42 @@ a{
     background: #09070c;
 }
 
-.evil-details-image .evil-card__portrait {
+.evil-details-image .evil-details-photo {
+    display: block;
     width: 100%;
-    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
 }
 
 .evil-details-description {
     margin: 0;
     color: #e5e0e8;
     font: 1rem/1.7 Arial, sans-serif;
+}
+
+.evil-details-video {
+    display: grid;
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+}
+
+.evil-details-video iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 1px solid #49313f;
+    border-radius: 0.75rem;
+    background: #09070c;
+}
+
+.evil-details-video a {
+    color: #ff5963;
+    font: 0.9rem/1.5 Arial, sans-serif;
+}
+
+.evil-details-video a:hover,
+.evil-details-video a:focus-visible {
+    text-decoration: underline;
 }
 
 .evil-details-abilities {
@@ -514,6 +584,19 @@ a{
 .evil-details-footer {
     justify-content: flex-end;
     border-top: 1px solid #49313f;
+}
+
+.unicron-artifacts .prime-artifacts__title {
+    color: #f4edf7;
+    text-shadow: 0 0 18px rgb(215 25 32 / 45%);
+}
+
+.unicron-artifacts .prime-artifacts__intro {
+    color: #e5e0e8;
+}
+
+.unicron-artifacts .prime-artifacts__counter {
+    color: #eee5ef;
 }
 
 .evil-carousel__button {
@@ -544,6 +627,7 @@ a{
     .evil-selection {
         min-height: 500px;
         padding: 1.5rem 0;
+        gap: 3rem;
     }
 
     .evil-carousel__viewport {
@@ -592,6 +676,8 @@ a{
 
 @media (prefers-reduced-motion: reduce) {
     .evil-card,
+    .evil-card__portrait,
+    .evil-card__photo,
     .evil-carousel__button {
         transition: none;
     }
